@@ -1,9 +1,9 @@
 # 画皮 · Painted Skin — 作画技巧总览
 
-> **截至**：本地 `Moon_R70`（2026-12-16 21:12 归档）· 4245 笔 · 62 tests OK · 冷重放哈希 `2883b1fc…`
+> **截至**：`Moon_R70`（2026-12-16 21:12 归档；仓库与本地均已收录）· 4245 笔 · 62 tests OK · 冷重放哈希 `2883b1fc…`
 > **依据**：R63–R70 的 `plan.json` / `events.jsonl`、报告、审计与脚本；只整理**本项目实际用过、有归档证据**的技法。数值是同一张参考图上的局部拟合结果，不是通用绘画定律，也不能反推原作者的笔刷设置。
 > 配套：[README.md](../README.md) · [PROMPT_GUIDE.md](../PROMPT_GUIDE.md) · [CODE_MAP.md](CODE_MAP.md) · [ASSETS_GUIDE.md](ASSETS_GUIDE.md)
-> 仓库快照：GitHub [`sanshanya/painted-skin`](https://github.com/sanshanya/painted-skin) 为 **Moon_R69** 快照；R70 归档在本地 `runs/Moon_R70/` 与 `reports/moon_ink/`，本文档同时覆盖 R70。
+> 仓库：GitHub [`sanshanya/painted-skin`](https://github.com/sanshanya/painted-skin)（`main` 快照 **Moon_R70**；R69 为上一版）。
 
 ---
 
@@ -315,4 +315,4 @@ cmp /tmp/R70.png runs/Moon_R70/final.png
 
 ---
 
-*最后更新：2026-12-16 21:30 HKT · 覆盖 R63–R70 · 数据来自归档计划和报告；R70 归档在本地，仓库快照为 R69。*
+*最后更新：2026-12-16 21:35 HKT · 覆盖 R63–R70 · 数据来自归档计划和报告；仓库快照为 Moon_R70。*
