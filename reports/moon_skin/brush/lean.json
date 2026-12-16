@@ -1,0 +1,194 @@
+{
+ "operations": [
+  {
+   "op": "insert",
+   "after": "stream_fade",
+   "gap_ms": 420,
+   "event": {
+    "id": "skin_slope_blur",
+    "op": "stroke",
+    "preset": "blur",
+    "layer": "detail13",
+    "diameter_px": 26,
+    "control_points": [
+     [
+      784,
+      2209,
+      0.11
+     ],
+     [
+      854,
+      2124,
+      0.83
+     ],
+     [
+      910,
+      2067,
+      0.92
+     ],
+     [
+      956,
+      2023,
+      0.93
+     ],
+     [
+      1016,
+      1970,
+      0.53
+     ],
+     [
+      1048,
+      1951,
+      0.1
+     ]
+    ],
+    "sample_step_px": 1.5,
+    "hardness": 0.14,
+    "strength": 0.93,
+    "intent": "斜前臂柔化明暗交界",
+    "group": "肤色过渡",
+    "tags": [
+     "皮肤"
+    ],
+    "blur_radius_px": 2.5
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0421",
+   "values": {
+    "hardness": 0.8
+   }
+  },
+  {
+   "op": "insert",
+   "after": "s0422",
+   "gap_ms": 420,
+   "event": {
+    "id": "skin_right_blur",
+    "op": "stroke",
+    "preset": "blur",
+    "layer": "arms",
+    "diameter_px": 53,
+    "control_points": [
+     [
+      1513,
+      1038,
+      0.08
+     ],
+     [
+      1525,
+      1092,
+      0.85
+     ],
+     [
+      1548,
+      1210,
+      0.96
+     ],
+     [
+      1576,
+      1350,
+      0.8
+     ],
+     [
+      1581,
+      1427,
+      0.13
+     ]
+    ],
+    "sample_step_px": 1.5,
+    "hardness": 0.14,
+    "strength": 0.93,
+    "intent": "抬起的前臂柔化明暗交界",
+    "group": "肤色过渡",
+    "tags": [
+     "皮肤"
+    ],
+    "blur_radius_px": 9
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0102",
+   "values": {
+    "hardness": 0.94
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0093",
+   "values": {
+    "hardness": 0.94
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0234",
+   "values": {
+    "hardness": 0.72
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0241",
+   "values": {
+    "hardness": 0.72
+   }
+  },
+  {
+   "op": "insert",
+   "after": "s0241",
+   "gap_ms": 420,
+   "event": {
+    "id": "skin_upper_blur",
+    "op": "stroke",
+    "preset": "blur",
+    "layer": "clothes",
+    "diameter_px": 40,
+    "control_points": [
+     [
+      390,
+      1670,
+      0.1
+     ],
+     [
+      398,
+      1710,
+      0.74
+     ],
+     [
+      410,
+      1757,
+      0.84
+     ],
+     [
+      418,
+      1790,
+      0.15
+     ]
+    ],
+    "sample_step_px": 1.5,
+    "hardness": 0.14,
+    "strength": 0.93,
+    "intent": "银饰旁上臂柔化明暗交界",
+    "group": "肤色过渡",
+    "tags": [
+     "皮肤"
+    ],
+    "blur_radius_px": 9
+   }
+  },
+  {
+   "op": "delete",
+   "ids": [
+    "s3039",
+    "R36_0041",
+    "s3089",
+    "s3161",
+    "R36_0001"
+   ]
+  }
+ ],
+ "base": "Moon_R66"
+}

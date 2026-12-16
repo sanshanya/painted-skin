@@ -1,0 +1,6975 @@
+{
+ "areas": {
+  "下颌悬滴": [
+   788,
+   837,
+   846,
+   887
+  ],
+  "下巴与发梢": [
+   540,
+   742,
+   868,
+   915
+  ],
+  "刘海尖影": [
+   631,
+   379,
+   781,
+   511
+  ],
+  "左侧发影": [
+   452,
+   652,
+   658,
+   848
+  ],
+  "右侧发影": [
+   866,
+   621,
+   1020,
+   789
+  ],
+  "锁骨反光": [
+   710,
+   1082,
+   1038,
+   1278
+  ],
+  "胸前明暗": [
+   778,
+   1280,
+   1269,
+   1610
+  ],
+  "弧面光晕": [
+   810,
+   1340,
+   957,
+   1441
+  ],
+  "内侧阴影": [
+   1039,
+   1389,
+   1184,
+   1556
+  ],
+  "弧形水痕": [
+   982,
+   1444,
+   1074,
+   1552
+  ],
+  "垂落水珠": [
+   1123,
+   1364,
+   1180,
+   1556
+  ],
+  "上臂水痕": [
+   346,
+   1505,
+   542,
+   1890
+  ],
+  "前臂光泽": [
+   1506,
+   1057,
+   1724,
+   1531
+  ],
+  "分叉水痕": [
+   636,
+   2056,
+   718,
+   2262
+  ],
+  "斜前臂": [
+   625,
+   1958,
+   992,
+   2264
+  ]
+ },
+ "report": {
+  "R67": {
+   "下颌悬滴": {
+    "rgb": 9.425057479656976,
+    "tone": 1.8156885712722253,
+    "detail": 5.411065252896013,
+    "p95": 32.33333206176758,
+    "miss": 22,
+    "extra": 26,
+    "noisy": 136,
+    "ref_edges": 175,
+    "image_edges": 165,
+    "flat": 1441,
+    "miss_pct": 12.571428571428571,
+    "extra_pct": 15.757575757575758,
+    "noisy_pct": 9.437890353920888,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         815,
+         869
+        ],
+        "reference": 88.84,
+        "observed": 0.0,
+        "nearby": 0.74,
+        "priority": 55.411
+       },
+       {
+        "point": [
+         807,
+         876
+        ],
+        "reference": 38.96,
+        "observed": 10.86,
+        "nearby": 14.47,
+        "priority": 9.385
+       },
+       {
+        "point": [
+         815,
+         881
+        ],
+        "reference": 6.62,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 4.149
+       }
+      ],
+      "error": 1.3802
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         815,
+         866
+        ],
+        "reference": 98.42,
+        "observed": 0.0,
+        "nearby": 17.21,
+        "priority": 49.478
+       },
+       {
+        "point": [
+         811,
+         886
+        ],
+        "reference": 43.27,
+        "observed": 3.51,
+        "nearby": 9.53,
+        "priority": 24.264
+       },
+       {
+        "point": [
+         810,
+         878
+        ],
+        "reference": 30.39,
+        "observed": 1.11,
+        "nearby": 2.52,
+        "priority": 17.236
+       }
+      ],
+      "error": 1.785
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         821,
+         866
+        ],
+        "reference": 20.17,
+        "observed": 0.0,
+        "nearby": 0.82,
+        "priority": 8.389
+       },
+       {
+        "point": [
+         806,
+         884
+        ],
+        "reference": 12.69,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 5.794
+       }
+      ],
+      "error": 0.9836
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         810,
+         874
+        ],
+        "reference": 44.83,
+        "observed": 0.68,
+        "nearby": 4.56,
+        "priority": 30.01
+       },
+       {
+        "point": [
+         829,
+         856
+        ],
+        "reference": 24.18,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 14.405
+       },
+       {
+        "point": [
+         840,
+         886
+        ],
+        "reference": 4.57,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.502
+       }
+      ],
+      "error": 1.6947
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [],
+      "error": 0.8833
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [],
+      "error": 0.8755
+     }
+    ]
+   },
+   "下巴与发梢": {
+    "rgb": 4.714295789460239,
+    "tone": 1.4196010146173994,
+    "detail": 2.4742394036842,
+    "p95": 20.66666603088379,
+    "miss": 203,
+    "extra": 57,
+    "noisy": 190,
+    "ref_edges": 2456,
+    "image_edges": 2130,
+    "flat": 36703,
+    "miss_pct": 8.265472312703583,
+    "extra_pct": 2.676056338028169,
+    "noisy_pct": 0.517668855406915,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         815,
+         869
+        ],
+        "reference": 88.84,
+        "observed": 0.0,
+        "nearby": 0.74,
+        "priority": 55.411
+       },
+       {
+        "point": [
+         543,
+         877
+        ],
+        "reference": 67.7,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 38.359
+       },
+       {
+        "point": [
+         860,
+         914
+        ],
+        "reference": 48.03,
+        "observed": 1.17,
+        "nearby": 2.19,
+        "priority": 34.932
+       }
+      ],
+      "error": 0.6847
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         815,
+         866
+        ],
+        "reference": 98.42,
+        "observed": 0.0,
+        "nearby": 17.21,
+        "priority": 49.478
+       },
+       {
+        "point": [
+         559,
+         895
+        ],
+        "reference": 49.75,
+        "observed": 0.0,
+        "nearby": 1.92,
+        "priority": 30.526
+       },
+       {
+        "point": [
+         604,
+         811
+        ],
+        "reference": 82.8,
+        "observed": 26.86,
+        "nearby": 29.55,
+        "priority": 29.216
+       }
+      ],
+      "error": 0.8892
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         566,
+         812
+        ],
+        "reference": 61.25,
+        "observed": 4.06,
+        "nearby": 13.78,
+        "priority": 33.154
+       },
+       {
+        "point": [
+         563,
+         893
+        ],
+        "reference": 43.14,
+        "observed": 4.1,
+        "nearby": 15.49,
+        "priority": 20.465
+       },
+       {
+        "point": [
+         609,
+         807
+        ],
+        "reference": 30.89,
+        "observed": 5.86,
+        "nearby": 8.68,
+        "priority": 14.521
+       }
+      ],
+      "error": 0.8137
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         563,
+         900
+        ],
+        "reference": 52.33,
+        "observed": 7.47,
+        "nearby": 9.99,
+        "priority": 33.984
+       },
+       {
+        "point": [
+         810,
+         874
+        ],
+        "reference": 44.83,
+        "observed": 0.68,
+        "nearby": 4.56,
+        "priority": 30.01
+       },
+       {
+        "point": [
+         855,
+         911
+        ],
+        "reference": 33.25,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 23.057
+       }
+      ],
+      "error": 1.0196
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         625,
+         881
+        ],
+        "reference": 4.88,
+        "observed": 0.0,
+        "nearby": 0.41,
+        "priority": 2.78
+       },
+       {
+        "point": [
+         620,
+         771
+        ],
+        "reference": 5.38,
+        "observed": 0.43,
+        "nearby": 0.65,
+        "priority": 2.064
+       },
+       {
+        "point": [
+         641,
+         817
+        ],
+        "reference": 3.2,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 1.924
+       }
+      ],
+      "error": 0.5982
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         641,
+         838
+        ],
+        "reference": 3.71,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.79
+       },
+       {
+        "point": [
+         647,
+         881
+        ],
+        "reference": 4.96,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.761
+       },
+       {
+        "point": [
+         819,
+         899
+        ],
+        "reference": 28.58,
+        "observed": 21.89,
+        "nearby": 22.26,
+        "priority": 1.937
+       }
+      ],
+      "error": 0.6952
+     }
+    ]
+   },
+   "刘海尖影": {
+    "rgb": 5.93612795040463,
+    "tone": 1.9274800109863282,
+    "detail": 3.286588607556892,
+    "p95": 21.0,
+    "miss": 39,
+    "extra": 15,
+    "noisy": 0,
+    "ref_edges": 1010,
+    "image_edges": 1004,
+    "flat": 8490,
+    "miss_pct": 3.8613861386138613,
+    "extra_pct": 1.4940239043824701,
+    "noisy_pct": 0.0,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         696,
+         510
+        ],
+        "reference": 26.07,
+        "observed": 1.01,
+        "nearby": 1.28,
+        "priority": 16.151
+       },
+       {
+        "point": [
+         645,
+         409
+        ],
+        "reference": 20.2,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 11.714
+       },
+       {
+        "point": [
+         655,
+         431
+        ],
+        "reference": 31.51,
+        "observed": 2.37,
+        "nearby": 7.13,
+        "priority": 11.231
+       }
+      ],
+      "error": 0.7499
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         653,
+         439
+        ],
+        "reference": 55.54,
+        "observed": 1.55,
+        "nearby": 1.75,
+        "priority": 32.386
+       },
+       {
+        "point": [
+         656,
+         447
+        ],
+        "reference": 36.46,
+        "observed": 1.37,
+        "nearby": 1.6,
+        "priority": 17.591
+       },
+       {
+        "point": [
+         699,
+         509
+        ],
+        "reference": 27.54,
+        "observed": 0.1,
+        "nearby": 0.41,
+        "priority": 17.491
+       }
+      ],
+      "error": 1.2117
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         647,
+         445
+        ],
+        "reference": 56.88,
+        "observed": 19.81,
+        "nearby": 22.82,
+        "priority": 25.823
+       },
+       {
+        "point": [
+         663,
+         442
+        ],
+        "reference": 17.59,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 15.482
+       },
+       {
+        "point": [
+         766,
+         426
+        ],
+        "reference": 15.28,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 13.102
+       }
+      ],
+      "error": 1.3544
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         653,
+         439
+        ],
+        "reference": 58.92,
+        "observed": 9.61,
+        "nearby": 12.41,
+        "priority": 36.899
+       },
+       {
+        "point": [
+         632,
+         422
+        ],
+        "reference": 94.64,
+        "observed": 32.48,
+        "nearby": 35.35,
+        "priority": 33.494
+       },
+       {
+        "point": [
+         659,
+         454
+        ],
+        "reference": 39.78,
+        "observed": 10.87,
+        "nearby": 11.42,
+        "priority": 17.496
+       }
+      ],
+      "error": 1.6778
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         780,
+         510
+        ],
+        "reference": 22.21,
+        "observed": 0.0,
+        "nearby": 4.92,
+        "priority": 11.66
+       },
+       {
+        "point": [
+         642,
+         502
+        ],
+        "reference": 37.47,
+        "observed": 25.95,
+        "nearby": 27.25,
+        "priority": 5.11
+       },
+       {
+        "point": [
+         650,
+         406
+        ],
+        "reference": 32.23,
+        "observed": 19.1,
+        "nearby": 20.67,
+        "priority": 4.011
+       }
+      ],
+      "error": 1.327
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         651,
+         380
+        ],
+        "reference": 4.87,
+        "observed": 0.0,
+        "nearby": 0.28,
+        "priority": 3.956
+       },
+       {
+        "point": [
+         709,
+         429
+        ],
+        "reference": 8.24,
+        "observed": 0.65,
+        "nearby": 3.57,
+        "priority": 2.527
+       },
+       {
+        "point": [
+         768,
+         505
+        ],
+        "reference": 42.96,
+        "observed": 33.68,
+        "nearby": 34.53,
+        "priority": 2.077
+       }
+      ],
+      "error": 1.2478
+     }
+    ]
+   },
+   "左侧发影": {
+    "rgb": 7.165816326800026,
+    "tone": 1.7509749960327754,
+    "detail": 3.9956842162289288,
+    "p95": 25.33333396911621,
+    "miss": 114,
+    "extra": 21,
+    "noisy": 9,
+    "ref_edges": 3103,
+    "image_edges": 2864,
+    "flat": 13171,
+    "miss_pct": 3.67386400257815,
+    "extra_pct": 0.7332402234636871,
+    "noisy_pct": 0.06833194138637917,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         567,
+         812
+        ],
+        "reference": 83.05,
+        "observed": 28.45,
+        "nearby": 30.61,
+        "priority": 30.78
+       },
+       {
+        "point": [
+         600,
+         809
+        ],
+        "reference": 65.05,
+        "observed": 10.82,
+        "nearby": 17.34,
+        "priority": 28.967
+       },
+       {
+        "point": [
+         502,
+         653
+        ],
+        "reference": 54.92,
+        "observed": 0.38,
+        "nearby": 8.01,
+        "priority": 26.207
+       }
+      ],
+      "error": 1.0319
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         545,
+         693
+        ],
+        "reference": 118.45,
+        "observed": 25.18,
+        "nearby": 54.06,
+        "priority": 34.243
+       },
+       {
+        "point": [
+         604,
+         811
+        ],
+        "reference": 82.8,
+        "observed": 26.86,
+        "nearby": 29.55,
+        "priority": 29.216
+       },
+       {
+        "point": [
+         505,
+         654
+        ],
+        "reference": 58.23,
+        "observed": 3.54,
+        "nearby": 7.56,
+        "priority": 28.006
+       }
+      ],
+      "error": 1.5076
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         566,
+         812
+        ],
+        "reference": 61.25,
+        "observed": 4.06,
+        "nearby": 13.78,
+        "priority": 33.154
+       },
+       {
+        "point": [
+         630,
+         712
+        ],
+        "reference": 57.93,
+        "observed": 13.96,
+        "nearby": 18.64,
+        "priority": 29.789
+       },
+       {
+        "point": [
+         458,
+         808
+        ],
+        "reference": 69.81,
+        "observed": 25.13,
+        "nearby": 39.67,
+        "priority": 23.434
+       }
+      ],
+      "error": 1.4163
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         548,
+         693
+        ],
+        "reference": 94.18,
+        "observed": 43.63,
+        "nearby": 48.28,
+        "priority": 38.85
+       },
+       {
+        "point": [
+         506,
+         653
+        ],
+        "reference": 39.45,
+        "observed": 2.59,
+        "nearby": 4.74,
+        "priority": 23.739
+       },
+       {
+        "point": [
+         629,
+         705
+        ],
+        "reference": 63.3,
+        "observed": 25.8,
+        "nearby": 31.34,
+        "priority": 23.441
+       }
+      ],
+      "error": 1.9079
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         557,
+         712
+        ],
+        "reference": 54.04,
+        "observed": 41.37,
+        "nearby": 42.94,
+        "priority": 4.773
+       },
+       {
+        "point": [
+         461,
+         696
+        ],
+        "reference": 18.8,
+        "observed": 13.54,
+        "nearby": 13.61,
+        "priority": 4.004
+       },
+       {
+        "point": [
+         620,
+         771
+        ],
+        "reference": 5.38,
+        "observed": 0.43,
+        "nearby": 0.65,
+        "priority": 2.064
+       }
+      ],
+      "error": 1.2122
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         557,
+         691
+        ],
+        "reference": 54.04,
+        "observed": 41.37,
+        "nearby": 43.01,
+        "priority": 4.01
+       },
+       {
+        "point": [
+         641,
+         838
+        ],
+        "reference": 3.71,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.79
+       },
+       {
+        "point": [
+         460,
+         763
+        ],
+        "reference": 33.24,
+        "observed": 24.17,
+        "nearby": 25.39,
+        "priority": 2.61
+       }
+      ],
+      "error": 1.2423
+     }
+    ]
+   },
+   "右侧发影": {
+    "rgb": 9.216785200764976,
+    "tone": 2.297628489407626,
+    "detail": 4.771464189335971,
+    "p95": 32.33333206176758,
+    "miss": 148,
+    "extra": 83,
+    "noisy": 11,
+    "ref_edges": 2198,
+    "image_edges": 2057,
+    "flat": 9229,
+    "miss_pct": 6.733393994540491,
+    "extra_pct": 4.035002430724356,
+    "noisy_pct": 0.11918951132300358,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         928,
+         758
+        ],
+        "reference": 88.13,
+        "observed": 0.0,
+        "nearby": 1.4,
+        "priority": 47.938
+       },
+       {
+        "point": [
+         953,
+         774
+        ],
+        "reference": 55.89,
+        "observed": 0.34,
+        "nearby": 1.73,
+        "priority": 33.157
+       },
+       {
+        "point": [
+         1009,
+         769
+        ],
+        "reference": 70.46,
+        "observed": 17.13,
+        "nearby": 20.29,
+        "priority": 27.686
+       }
+      ],
+      "error": 1.3142
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         895,
+         732
+        ],
+        "reference": 113.14,
+        "observed": 22.51,
+        "nearby": 22.67,
+        "priority": 54.542
+       },
+       {
+        "point": [
+         928,
+         755
+        ],
+        "reference": 88.71,
+        "observed": 0.0,
+        "nearby": 1.21,
+        "priority": 50.181
+       },
+       {
+        "point": [
+         950,
+         772
+        ],
+        "reference": 69.81,
+        "observed": 4.83,
+        "nearby": 9.01,
+        "priority": 36.483
+       }
+      ],
+      "error": 1.8222
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1017,
+         743
+        ],
+        "reference": 66.51,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 44.137
+       },
+       {
+        "point": [
+         953,
+         774
+        ],
+        "reference": 38.35,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 30.174
+       },
+       {
+        "point": [
+         947,
+         710
+        ],
+        "reference": 33.61,
+        "observed": 0.0,
+        "nearby": 1.31,
+        "priority": 23.754
+       }
+      ],
+      "error": 1.7066
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         944,
+         647
+        ],
+        "reference": 96.96,
+        "observed": 40.36,
+        "nearby": 56.41,
+        "priority": 29.24
+       },
+       {
+        "point": [
+         938,
+         708
+        ],
+        "reference": 101.97,
+        "observed": 57.35,
+        "nearby": 66.67,
+        "priority": 28.561
+       },
+       {
+        "point": [
+         1012,
+         734
+        ],
+        "reference": 106.99,
+        "observed": 68.01,
+        "nearby": 71.57,
+        "priority": 27.597
+       }
+      ],
+      "error": 2.2739
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         963,
+         650
+        ],
+        "reference": 77.25,
+        "observed": 64.82,
+        "nearby": 65.19,
+        "priority": 3.886
+       },
+       {
+        "point": [
+         879,
+         710
+        ],
+        "reference": 4.58,
+        "observed": 1.34,
+        "nearby": 1.43,
+        "priority": 2.519
+       },
+       {
+        "point": [
+         1019,
+         744
+        ],
+        "reference": 23.16,
+        "observed": 0.0,
+        "nearby": 15.19,
+        "priority": 2.058
+       }
+      ],
+      "error": 1.5314
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         973,
+         668
+        ],
+        "reference": 80.36,
+        "observed": 66.23,
+        "nearby": 68.53,
+        "priority": 5.105
+       },
+       {
+        "point": [
+         932,
+         769
+        ],
+        "reference": 31.59,
+        "observed": 18.05,
+        "nearby": 20.88,
+        "priority": 4.397
+       },
+       {
+        "point": [
+         910,
+         685
+        ],
+        "reference": 7.48,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.4
+       }
+      ],
+      "error": 1.8772
+     }
+    ]
+   },
+   "锁骨反光": {
+    "rgb": 6.8166739260314255,
+    "tone": 1.965039454508089,
+    "detail": 3.6835276583879963,
+    "p95": 27.66666603088379,
+    "miss": 671,
+    "extra": 82,
+    "noisy": 160,
+    "ref_edges": 3623,
+    "image_edges": 2980,
+    "flat": 35824,
+    "miss_pct": 18.520563069279603,
+    "extra_pct": 2.751677852348993,
+    "noisy_pct": 0.4466279589102278,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         860,
+         1093
+        ],
+        "reference": 68.09,
+        "observed": 0.0,
+        "nearby": 3.33,
+        "priority": 42.315
+       },
+       {
+        "point": [
+         848,
+         1187
+        ],
+        "reference": 70.35,
+        "observed": 1.59,
+        "nearby": 9.75,
+        "priority": 37.297
+       },
+       {
+        "point": [
+         895,
+         1244
+        ],
+        "reference": 69.18,
+        "observed": 0.0,
+        "nearby": 8.29,
+        "priority": 34.612
+       }
+      ],
+      "error": 1.0263
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         896,
+         1242
+        ],
+        "reference": 83.62,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 43.775
+       },
+       {
+        "point": [
+         863,
+         1094
+        ],
+        "reference": 59.44,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 35.313
+       },
+       {
+        "point": [
+         860,
+         1180
+        ],
+        "reference": 54.11,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 33.276
+       }
+      ],
+      "error": 1.3763
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         720,
+         1095
+        ],
+        "reference": 47.82,
+        "observed": 0.0,
+        "nearby": 3.57,
+        "priority": 34.458
+       },
+       {
+        "point": [
+         763,
+         1094
+        ],
+        "reference": 31.57,
+        "observed": 1.09,
+        "nearby": 4.64,
+        "priority": 21.066
+       },
+       {
+        "point": [
+         785,
+         1105
+        ],
+        "reference": 28.78,
+        "observed": 0.0,
+        "nearby": 2.97,
+        "priority": 20.764
+       }
+      ],
+      "error": 1.3136
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         913,
+         1086
+        ],
+        "reference": 54.42,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 36.214
+       },
+       {
+        "point": [
+         803,
+         1115
+        ],
+        "reference": 37.39,
+        "observed": 0.24,
+        "nearby": 3.89,
+        "priority": 28.856
+       },
+       {
+        "point": [
+         830,
+         1104
+        ],
+        "reference": 33.22,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 28.376
+       }
+      ],
+      "error": 1.7235
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         819,
+         1097
+        ],
+        "reference": 21.2,
+        "observed": 0.0,
+        "nearby": 0.47,
+        "priority": 13.382
+       },
+       {
+        "point": [
+         879,
+         1101
+        ],
+        "reference": 19.11,
+        "observed": 0.0,
+        "nearby": 7.41,
+        "priority": 4.811
+       },
+       {
+        "point": [
+         779,
+         1121
+        ],
+        "reference": 14.31,
+        "observed": 5.39,
+        "nearby": 7.02,
+        "priority": 4.744
+       }
+      ],
+      "error": 1.0724
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         799,
+         1113
+        ],
+        "reference": 15.71,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 10.825
+       },
+       {
+        "point": [
+         721,
+         1131
+        ],
+        "reference": 11.86,
+        "observed": 1.24,
+        "nearby": 1.57,
+        "priority": 8.116
+       },
+       {
+        "point": [
+         1037,
+         1167
+        ],
+        "reference": 31.82,
+        "observed": 22.72,
+        "nearby": 24.72,
+        "priority": 4.056
+       }
+      ],
+      "error": 1.1794
+     }
+    ]
+   },
+   "胸前明暗": {
+    "rgb": 5.290904979169321,
+    "tone": 2.1207057590551717,
+    "detail": 2.4389627260903715,
+    "p95": 18.66666603088379,
+    "miss": 290,
+    "extra": 10,
+    "noisy": 73,
+    "ref_edges": 6415,
+    "image_edges": 6027,
+    "flat": 88343,
+    "miss_pct": 4.520654715510522,
+    "extra_pct": 0.16592002654720425,
+    "noisy_pct": 0.08263246663572665,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         952,
+         1513
+        ],
+        "reference": 69.93,
+        "observed": 8.6,
+        "nearby": 13.93,
+        "priority": 32.692
+       },
+       {
+        "point": [
+         976,
+         1522
+        ],
+        "reference": 90.38,
+        "observed": 12.57,
+        "nearby": 35.96,
+        "priority": 28.045
+       },
+       {
+        "point": [
+         1176,
+         1325
+        ],
+        "reference": 47.07,
+        "observed": 1.26,
+        "nearby": 6.47,
+        "priority": 22.886
+       }
+      ],
+      "error": 0.5713
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         952,
+         1510
+        ],
+        "reference": 85.21,
+        "observed": 4.2,
+        "nearby": 8.0,
+        "priority": 44.202
+       },
+       {
+        "point": [
+         939,
+         1322
+        ],
+        "reference": 146.29,
+        "observed": 58.72,
+        "nearby": 69.92,
+        "priority": 37.814
+       },
+       {
+        "point": [
+         1176,
+         1328
+        ],
+        "reference": 64.8,
+        "observed": 0.0,
+        "nearby": 5.22,
+        "priority": 37.197
+       }
+      ],
+      "error": 0.9044
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         970,
+         1517
+        ],
+        "reference": 68.6,
+        "observed": 28.45,
+        "nearby": 30.0,
+        "priority": 27.529
+       },
+       {
+        "point": [
+         940,
+         1316
+        ],
+        "reference": 46.48,
+        "observed": 2.68,
+        "nearby": 4.74,
+        "priority": 26.809
+       },
+       {
+        "point": [
+         1268,
+         1280
+        ],
+        "reference": 68.06,
+        "observed": 34.88,
+        "nearby": 35.4,
+        "priority": 24.626
+       }
+      ],
+      "error": 0.7716
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1112,
+         1573
+        ],
+        "reference": 64.12,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 42.418
+       },
+       {
+        "point": [
+         1177,
+         1328
+        ],
+        "reference": 57.88,
+        "observed": 10.51,
+        "nearby": 16.42,
+        "priority": 33.129
+       },
+       {
+        "point": [
+         842,
+         1445
+        ],
+        "reference": 100.91,
+        "observed": 56.91,
+        "nearby": 56.91,
+        "priority": 29.396
+       }
+      ],
+      "error": 1.1371
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1016,
+         1365
+        ],
+        "reference": 12.73,
+        "observed": 0.36,
+        "nearby": 0.74,
+        "priority": 10.051
+       },
+       {
+        "point": [
+         795,
+         1603
+        ],
+        "reference": 15.0,
+        "observed": 0.83,
+        "nearby": 4.09,
+        "priority": 8.397
+       },
+       {
+        "point": [
+         884,
+         1411
+        ],
+        "reference": 8.42,
+        "observed": 0.22,
+        "nearby": 0.52,
+        "priority": 6.933
+       }
+      ],
+      "error": 1.0256
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1257,
+         1408
+        ],
+        "reference": 48.2,
+        "observed": 30.55,
+        "nearby": 32.25,
+        "priority": 7.258
+       },
+       {
+        "point": [
+         1178,
+         1320
+        ],
+        "reference": 37.66,
+        "observed": 22.16,
+        "nearby": 28.14,
+        "priority": 6.927
+       },
+       {
+        "point": [
+         1038,
+         1361
+        ],
+        "reference": 5.88,
+        "observed": 0.0,
+        "nearby": 0.06,
+        "priority": 5.229
+       }
+      ],
+      "error": 1.1685
+     }
+    ]
+   },
+   "弧面光晕": {
+    "rgb": 4.985204644080179,
+    "tone": 1.9363285978611064,
+    "detail": 2.4921862805918216,
+    "p95": 18.66666603088379,
+    "miss": 0,
+    "extra": 0,
+    "noisy": 0,
+    "ref_edges": 561,
+    "image_edges": 567,
+    "flat": 9087,
+    "miss_pct": 0.0,
+    "extra_pct": 0.0,
+    "noisy_pct": 0.0,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         820,
+         1431
+        ],
+        "reference": 79.0,
+        "observed": 36.05,
+        "nearby": 52.07,
+        "priority": 15.533
+       },
+       {
+        "point": [
+         810,
+         1428
+        ],
+        "reference": 33.87,
+        "observed": 3.44,
+        "nearby": 15.46,
+        "priority": 8.443
+       },
+       {
+        "point": [
+         826,
+         1421
+        ],
+        "reference": 17.17,
+        "observed": 0.0,
+        "nearby": 1.13,
+        "priority": 7.824
+       }
+      ],
+      "error": 0.5346
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         856,
+         1418
+        ],
+        "reference": 90.36,
+        "observed": 40.94,
+        "nearby": 44.2,
+        "priority": 21.683
+       },
+       {
+        "point": [
+         855,
+         1432
+        ],
+        "reference": 111.15,
+        "observed": 74.09,
+        "nearby": 74.09,
+        "priority": 14.535
+       },
+       {
+        "point": [
+         811,
+         1413
+        ],
+        "reference": 60.11,
+        "observed": 31.14,
+        "nearby": 33.84,
+        "priority": 13.173
+       }
+      ],
+      "error": 0.9627
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         855,
+         1422
+        ],
+        "reference": 34.92,
+        "observed": 0.56,
+        "nearby": 14.14,
+        "priority": 9.44
+       },
+       {
+        "point": [
+         817,
+         1440
+        ],
+        "reference": 16.61,
+        "observed": 4.08,
+        "nearby": 5.11,
+        "priority": 8.135
+       },
+       {
+        "point": [
+         851,
+         1385
+        ],
+        "reference": 9.32,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 8.011
+       }
+      ],
+      "error": 0.8373
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         833,
+         1358
+        ],
+        "reference": 12.53,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 11.279
+       },
+       {
+        "point": [
+         818,
+         1426
+        ],
+        "reference": 10.31,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 7.31
+       },
+       {
+        "point": [
+         871,
+         1425
+        ],
+        "reference": 79.26,
+        "observed": 65.8,
+        "nearby": 65.8,
+        "priority": 5.669
+       }
+      ],
+      "error": 0.8538
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         884,
+         1411
+        ],
+        "reference": 8.42,
+        "observed": 0.22,
+        "nearby": 0.52,
+        "priority": 6.933
+       },
+       {
+        "point": [
+         848,
+         1384
+        ],
+        "reference": 4.8,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.943
+       },
+       {
+        "point": [
+         924,
+         1436
+        ],
+        "reference": 2.61,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 1.337
+       }
+      ],
+      "error": 0.8688
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         834,
+         1358
+        ],
+        "reference": 4.01,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.023
+       },
+       {
+        "point": [
+         833,
+         1435
+        ],
+        "reference": 0.0,
+        "observed": 0.0,
+        "nearby": 13.44,
+        "priority": 1.799
+       },
+       {
+        "point": [
+         956,
+         1371
+        ],
+        "reference": 14.89,
+        "observed": 11.36,
+        "nearby": 11.53,
+        "priority": 1.259
+       }
+      ],
+      "error": 0.8877
+     }
+    ]
+   },
+   "内侧阴影": {
+    "rgb": 4.814976947038794,
+    "tone": 1.9544408879741864,
+    "detail": 2.272415418229073,
+    "p95": 15.333333015441895,
+    "miss": 46,
+    "extra": 0,
+    "noisy": 20,
+    "ref_edges": 968,
+    "image_edges": 902,
+    "flat": 13876,
+    "miss_pct": 4.75206611570248,
+    "extra_pct": 0.0,
+    "noisy_pct": 0.14413375612568463,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1055,
+         1531
+        ],
+        "reference": 21.7,
+        "observed": 0.0,
+        "nearby": 0.16,
+        "priority": 14.548
+       },
+       {
+        "point": [
+         1139,
+         1527
+        ],
+        "reference": 25.02,
+        "observed": 0.0,
+        "nearby": 0.68,
+        "priority": 12.641
+       },
+       {
+        "point": [
+         1069,
+         1555
+        ],
+        "reference": 16.2,
+        "observed": 0.1,
+        "nearby": 2.53,
+        "priority": 8.92
+       }
+      ],
+      "error": 0.5716
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1069,
+         1526
+        ],
+        "reference": 59.13,
+        "observed": 36.58,
+        "nearby": 37.08,
+        "priority": 10.966
+       },
+       {
+        "point": [
+         1148,
+         1534
+        ],
+        "reference": 15.2,
+        "observed": 0.0,
+        "nearby": 1.35,
+        "priority": 8.861
+       },
+       {
+        "point": [
+         1119,
+         1554
+        ],
+        "reference": 15.58,
+        "observed": 0.0,
+        "nearby": 0.19,
+        "priority": 8.444
+       }
+      ],
+      "error": 0.8397
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1060,
+         1439
+        ],
+        "reference": 22.13,
+        "observed": 1.49,
+        "nearby": 1.94,
+        "priority": 17.382
+       },
+       {
+        "point": [
+         1139,
+         1527
+        ],
+        "reference": 21.74,
+        "observed": 1.8,
+        "nearby": 2.41,
+        "priority": 14.267
+       },
+       {
+        "point": [
+         1047,
+         1419
+        ],
+        "reference": 20.06,
+        "observed": 3.76,
+        "nearby": 4.68,
+        "priority": 13.877
+       }
+      ],
+      "error": 0.969
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1148,
+         1535
+        ],
+        "reference": 32.0,
+        "observed": 10.29,
+        "nearby": 13.11,
+        "priority": 12.72
+       },
+       {
+        "point": [
+         1061,
+         1540
+        ],
+        "reference": 13.35,
+        "observed": 0.08,
+        "nearby": 0.46,
+        "priority": 10.4
+       },
+       {
+        "point": [
+         1052,
+         1439
+        ],
+        "reference": 105.35,
+        "observed": 87.96,
+        "nearby": 87.96,
+        "priority": 8.062
+       }
+      ],
+      "error": 1.2779
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1183,
+         1517
+        ],
+        "reference": 5.51,
+        "observed": 0.16,
+        "nearby": 0.35,
+        "priority": 4.334
+       },
+       {
+        "point": [
+         1084,
+         1555
+        ],
+        "reference": 33.68,
+        "observed": 27.21,
+        "nearby": 28.27,
+        "priority": 3.333
+       },
+       {
+        "point": [
+         1039,
+         1509
+        ],
+        "reference": 2.6,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.007
+       }
+      ],
+      "error": 1.1772
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1151,
+         1525
+        ],
+        "reference": 12.5,
+        "observed": 5.8,
+        "nearby": 6.47,
+        "priority": 4.935
+       },
+       {
+        "point": [
+         1066,
+         1541
+        ],
+        "reference": 13.67,
+        "observed": 5.86,
+        "nearby": 6.87,
+        "priority": 4.629
+       },
+       {
+        "point": [
+         1177,
+         1475
+        ],
+        "reference": 2.87,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.167
+       }
+      ],
+      "error": 1.3009
+     }
+    ]
+   },
+   "弧形水痕": {
+    "rgb": 4.558373596180297,
+    "tone": 1.560960431029831,
+    "detail": 2.2831046719481978,
+    "p95": 15.333333015441895,
+    "miss": 29,
+    "extra": 0,
+    "noisy": 0,
+    "ref_edges": 432,
+    "image_edges": 394,
+    "flat": 5468,
+    "miss_pct": 6.712962962962963,
+    "extra_pct": 0.0,
+    "noisy_pct": 0.0,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1055,
+         1531
+        ],
+        "reference": 21.7,
+        "observed": 0.0,
+        "nearby": 0.16,
+        "priority": 14.548
+       },
+       {
+        "point": [
+         1068,
+         1551
+        ],
+        "reference": 15.97,
+        "observed": 1.66,
+        "nearby": 2.73,
+        "priority": 8.238
+       },
+       {
+        "point": [
+         1067,
+         1451
+        ],
+        "reference": 17.07,
+        "observed": 1.4,
+        "nearby": 1.4,
+        "priority": 7.834
+       }
+      ],
+      "error": 0.4705
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1069,
+         1526
+        ],
+        "reference": 59.13,
+        "observed": 36.58,
+        "nearby": 37.08,
+        "priority": 10.966
+       },
+       {
+        "point": [
+         985,
+         1533
+        ],
+        "reference": 25.59,
+        "observed": 0.0,
+        "nearby": 3.76,
+        "priority": 8.554
+       },
+       {
+        "point": [
+         1072,
+         1541
+        ],
+        "reference": 53.85,
+        "observed": 36.2,
+        "nearby": 39.08,
+        "priority": 7.817
+       }
+      ],
+      "error": 0.8317
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1065,
+         1447
+        ],
+        "reference": 22.69,
+        "observed": 0.7,
+        "nearby": 2.05,
+        "priority": 16.908
+       },
+       {
+        "point": [
+         1054,
+         1529
+        ],
+        "reference": 16.98,
+        "observed": 0.07,
+        "nearby": 0.1,
+        "priority": 12.66
+       },
+       {
+        "point": [
+         1045,
+         1446
+        ],
+        "reference": 39.17,
+        "observed": 27.39,
+        "nearby": 28.35,
+        "priority": 6.754
+       }
+      ],
+      "error": 0.8352
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1061,
+         1540
+        ],
+        "reference": 13.35,
+        "observed": 0.08,
+        "nearby": 0.46,
+        "priority": 10.4
+       },
+       {
+        "point": [
+         1010,
+         1464
+        ],
+        "reference": 10.56,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 9.066
+       },
+       {
+        "point": [
+         982,
+         1527
+        ],
+        "reference": 40.85,
+        "observed": 9.93,
+        "nearby": 21.37,
+        "priority": 7.751
+       }
+      ],
+      "error": 1.2969
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1034,
+         1507
+        ],
+        "reference": 3.93,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.728
+       },
+       {
+        "point": [
+         1007,
+         1444
+        ],
+        "reference": 3.39,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.42
+       }
+      ],
+      "error": 0.6706
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1066,
+         1541
+        ],
+        "reference": 13.67,
+        "observed": 5.86,
+        "nearby": 6.87,
+        "priority": 4.629
+       },
+       {
+        "point": [
+         982,
+         1532
+        ],
+        "reference": 68.16,
+        "observed": 43.46,
+        "nearby": 53.54,
+        "priority": 3.265
+       },
+       {
+        "point": [
+         1002,
+         1461
+        ],
+        "reference": 3.66,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.644
+       }
+      ],
+      "error": 0.8978
+     }
+    ]
+   },
+   "垂落水珠": {
+    "rgb": 3.5319505407071907,
+    "tone": 2.1286645186574837,
+    "detail": 1.6617665660311605,
+    "p95": 8.333333015441895,
+    "miss": 0,
+    "extra": 0,
+    "noisy": 4,
+    "ref_edges": 150,
+    "image_edges": 152,
+    "flat": 8721,
+    "miss_pct": 0.0,
+    "extra_pct": 0.0,
+    "noisy_pct": 0.045866299736268774,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1139,
+         1527
+        ],
+        "reference": 25.02,
+        "observed": 0.0,
+        "nearby": 0.68,
+        "priority": 12.641
+       },
+       {
+        "point": [
+         1155,
+         1524
+        ],
+        "reference": 13.39,
+        "observed": 2.49,
+        "nearby": 4.29,
+        "priority": 5.457
+       },
+       {
+        "point": [
+         1155,
+         1548
+        ],
+        "reference": 9.48,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 4.854
+       }
+      ],
+      "error": 0.5964
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1148,
+         1534
+        ],
+        "reference": 15.2,
+        "observed": 0.0,
+        "nearby": 1.35,
+        "priority": 8.861
+       },
+       {
+        "point": [
+         1138,
+         1522
+        ],
+        "reference": 8.53,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 5.729
+       },
+       {
+        "point": [
+         1157,
+         1550
+        ],
+        "reference": 8.07,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 4.485
+       }
+      ],
+      "error": 0.7163
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1139,
+         1527
+        ],
+        "reference": 21.74,
+        "observed": 1.8,
+        "nearby": 2.41,
+        "priority": 14.267
+       },
+       {
+        "point": [
+         1167,
+         1545
+        ],
+        "reference": 6.6,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.799
+       },
+       {
+        "point": [
+         1128,
+         1542
+        ],
+        "reference": 4.21,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.936
+       }
+      ],
+      "error": 0.5341
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1148,
+         1535
+        ],
+        "reference": 32.0,
+        "observed": 10.29,
+        "nearby": 13.11,
+        "priority": 12.72
+       },
+       {
+        "point": [
+         1145,
+         1446
+        ],
+        "reference": 4.34,
+        "observed": 0.0,
+        "nearby": 0.57,
+        "priority": 3.105
+       },
+       {
+        "point": [
+         1146,
+         1464
+        ],
+        "reference": 3.27,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.667
+       }
+      ],
+      "error": 0.7572
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1177,
+         1506
+        ],
+        "reference": 5.01,
+        "observed": 0.0,
+        "nearby": 0.35,
+        "priority": 3.977
+       },
+       {
+        "point": [
+         1130,
+         1540
+        ],
+        "reference": 34.3,
+        "observed": 26.89,
+        "nearby": 30.17,
+        "priority": 1.758
+       },
+       {
+        "point": [
+         1162,
+         1418
+        ],
+        "reference": 1.83,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 1.433
+       }
+      ],
+      "error": 1.1526
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1151,
+         1525
+        ],
+        "reference": 12.5,
+        "observed": 5.8,
+        "nearby": 6.47,
+        "priority": 4.935
+       },
+       {
+        "point": [
+         1177,
+         1475
+        ],
+        "reference": 2.87,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.167
+       }
+      ],
+      "error": 1.1256
+     }
+    ]
+   },
+   "上臂水痕": {
+    "rgb": 6.934013606129639,
+    "tone": 2.5929597844250982,
+    "detail": 3.6012657774433103,
+    "p95": 23.66666603088379,
+    "miss": 448,
+    "extra": 60,
+    "noisy": 89,
+    "ref_edges": 4743,
+    "image_edges": 4198,
+    "flat": 33862,
+    "miss_pct": 9.445498629559351,
+    "extra_pct": 1.4292520247737017,
+    "noisy_pct": 0.262831492528498,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         528,
+         1565
+        ],
+        "reference": 76.54,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 48.526
+       },
+       {
+        "point": [
+         520,
+         1779
+        ],
+        "reference": 42.58,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 28.716
+       },
+       {
+        "point": [
+         448,
+         1590
+        ],
+        "reference": 74.39,
+        "observed": 7.34,
+        "nearby": 7.59,
+        "priority": 25.534
+       }
+      ],
+      "error": 0.9934
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         524,
+         1562
+        ],
+        "reference": 64.13,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 38.824
+       },
+       {
+        "point": [
+         462,
+         1622
+        ],
+        "reference": 125.92,
+        "observed": 57.48,
+        "nearby": 66.71,
+        "priority": 27.468
+       },
+       {
+        "point": [
+         517,
+         1778
+        ],
+        "reference": 42.27,
+        "observed": 0.0,
+        "nearby": 0.24,
+        "priority": 27.049
+       }
+      ],
+      "error": 1.1781
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         465,
+         1616
+        ],
+        "reference": 82.39,
+        "observed": 6.96,
+        "nearby": 8.38,
+        "priority": 58.35
+       },
+       {
+        "point": [
+         528,
+         1565
+        ],
+        "reference": 41.49,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 28.39
+       },
+       {
+        "point": [
+         524,
+         1532
+        ],
+        "reference": 67.3,
+        "observed": 27.87,
+        "nearby": 28.94,
+        "priority": 27.988
+       }
+      ],
+      "error": 1.1034
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         471,
+         1621
+        ],
+        "reference": 138.49,
+        "observed": 50.94,
+        "nearby": 61.34,
+        "priority": 55.361
+       },
+       {
+        "point": [
+         346,
+         1686
+        ],
+        "reference": 40.97,
+        "observed": 8.27,
+        "nearby": 11.99,
+        "priority": 24.192
+       },
+       {
+        "point": [
+         528,
+         1557
+        ],
+        "reference": 34.0,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 22.552
+       }
+      ],
+      "error": 1.3784
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         520,
+         1793
+        ],
+        "reference": 10.08,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 6.492
+       },
+       {
+        "point": [
+         418,
+         1574
+        ],
+        "reference": 7.85,
+        "observed": 0.24,
+        "nearby": 1.28,
+        "priority": 4.962
+       },
+       {
+        "point": [
+         527,
+         1874
+        ],
+        "reference": 11.36,
+        "observed": 1.79,
+        "nearby": 1.82,
+        "priority": 4.72
+       }
+      ],
+      "error": 1.2741
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         479,
+         1597
+        ],
+        "reference": 55.88,
+        "observed": 19.71,
+        "nearby": 24.68,
+        "priority": 11.405
+       },
+       {
+        "point": [
+         400,
+         1559
+        ],
+        "reference": 6.91,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 5.108
+       },
+       {
+        "point": [
+         541,
+         1657
+        ],
+        "reference": 37.71,
+        "observed": 27.17,
+        "nearby": 30.78,
+        "priority": 4.25
+       }
+      ],
+      "error": 1.128
+     }
+    ]
+   },
+   "前臂光泽": {
+    "rgb": 3.5477812645389926,
+    "tone": 1.7356934232338561,
+    "detail": 1.53142635689303,
+    "p95": 11.666666984558105,
+    "miss": 706,
+    "extra": 53,
+    "noisy": 0,
+    "ref_edges": 1953,
+    "image_edges": 1208,
+    "flat": 74624,
+    "miss_pct": 36.14951356886841,
+    "extra_pct": 4.387417218543046,
+    "noisy_pct": 0.0,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1532,
+         1446
+        ],
+        "reference": 111.5,
+        "observed": 47.89,
+        "nearby": 53.79,
+        "priority": 28.571
+       },
+       {
+        "point": [
+         1529,
+         1425
+        ],
+        "reference": 59.17,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 25.778
+       },
+       {
+        "point": [
+         1699,
+         1297
+        ],
+        "reference": 41.65,
+        "observed": 1.81,
+        "nearby": 7.56,
+        "priority": 25.623
+       }
+      ],
+      "error": 0.315
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1597,
+         1530
+        ],
+        "reference": 57.15,
+        "observed": 8.02,
+        "nearby": 13.31,
+        "priority": 27.356
+       },
+       {
+        "point": [
+         1534,
+         1452
+        ],
+        "reference": 76.73,
+        "observed": 0.0,
+        "nearby": 23.45,
+        "priority": 22.364
+       },
+       {
+        "point": [
+         1523,
+         1412
+        ],
+        "reference": 32.09,
+        "observed": 0.0,
+        "nearby": 0.27,
+        "priority": 17.692
+       }
+      ],
+      "error": 0.4484
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1527,
+         1427
+        ],
+        "reference": 72.32,
+        "observed": 11.1,
+        "nearby": 17.07,
+        "priority": 34.476
+       },
+       {
+        "point": [
+         1701,
+         1302
+        ],
+        "reference": 50.55,
+        "observed": 0.65,
+        "nearby": 8.03,
+        "priority": 31.685
+       },
+       {
+        "point": [
+         1694,
+         1286
+        ],
+        "reference": 41.63,
+        "observed": 0.0,
+        "nearby": 6.83,
+        "priority": 21.828
+       }
+      ],
+      "error": 0.4159
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1694,
+         1297
+        ],
+        "reference": 56.24,
+        "observed": 8.03,
+        "nearby": 11.66,
+        "priority": 39.628
+       },
+       {
+        "point": [
+         1525,
+         1420
+        ],
+        "reference": 92.25,
+        "observed": 31.41,
+        "nearby": 56.16,
+        "priority": 23.761
+       },
+       {
+        "point": [
+         1524,
+         1392
+        ],
+        "reference": 31.68,
+        "observed": 0.01,
+        "nearby": 1.25,
+        "priority": 21.872
+       }
+      ],
+      "error": 0.6654
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1580,
+         1530
+        ],
+        "reference": 16.1,
+        "observed": 3.27,
+        "nearby": 5.82,
+        "priority": 7.818
+       },
+       {
+        "point": [
+         1706,
+         1061
+        ],
+        "reference": 9.72,
+        "observed": 0.27,
+        "nearby": 0.35,
+        "priority": 7.374
+       },
+       {
+        "point": [
+         1531,
+         1433
+        ],
+        "reference": 34.87,
+        "observed": 12.71,
+        "nearby": 18.94,
+        "priority": 5.82
+       }
+      ],
+      "error": 0.5238
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1603,
+         1530
+        ],
+        "reference": 19.03,
+        "observed": 5.94,
+        "nearby": 7.61,
+        "priority": 9.206
+       },
+       {
+        "point": [
+         1685,
+         1079
+        ],
+        "reference": 10.62,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 8.7
+       },
+       {
+        "point": [
+         1637,
+         1406
+        ],
+        "reference": 18.99,
+        "observed": 5.67,
+        "nearby": 7.8,
+        "priority": 7.608
+       }
+      ],
+      "error": 0.6459
+     }
+    ]
+   },
+   "分叉水痕": {
+    "rgb": 3.807838031574431,
+    "tone": 2.105378164715488,
+    "detail": 1.869206544152092,
+    "p95": 13.333333015441895,
+    "miss": 0,
+    "extra": 0,
+    "noisy": 25,
+    "ref_edges": 118,
+    "image_edges": 114,
+    "flat": 12125,
+    "miss_pct": 0.0,
+    "extra_pct": 0.0,
+    "noisy_pct": 0.20618556701030927,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         691,
+         2258
+        ],
+        "reference": 23.46,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 15.337
+       },
+       {
+        "point": [
+         648,
+         2227
+        ],
+        "reference": 16.36,
+        "observed": 0.03,
+        "nearby": 0.63,
+        "priority": 11.216
+       },
+       {
+        "point": [
+         678,
+         2158
+        ],
+        "reference": 13.82,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 8.989
+       }
+      ],
+      "error": 0.4525
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         699,
+         2057
+        ],
+        "reference": 21.96,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 14.608
+       },
+       {
+        "point": [
+         692,
+         2060
+        ],
+        "reference": 21.13,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 12.21
+       },
+       {
+        "point": [
+         666,
+         2075
+        ],
+        "reference": 17.67,
+        "observed": 0.0,
+        "nearby": 1.12,
+        "priority": 9.525
+       }
+      ],
+      "error": 0.6683
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         678,
+         2161
+        ],
+        "reference": 12.68,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 10.028
+       },
+       {
+        "point": [
+         689,
+         2254
+        ],
+        "reference": 12.32,
+        "observed": 0.12,
+        "nearby": 0.74,
+        "priority": 9.746
+       },
+       {
+        "point": [
+         648,
+         2226
+        ],
+        "reference": 9.34,
+        "observed": 0.28,
+        "nearby": 0.38,
+        "priority": 6.824
+       }
+      ],
+      "error": 0.4867
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         680,
+         2144
+        ],
+        "reference": 13.19,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 11.864
+       },
+       {
+        "point": [
+         690,
+         2239
+        ],
+        "reference": 12.2,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 10.841
+       },
+       {
+        "point": [
+         685,
+         2188
+        ],
+        "reference": 12.23,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 10.764
+       }
+      ],
+      "error": 0.9371
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         711,
+         2236
+        ],
+        "reference": 5.83,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 4.573
+       },
+       {
+        "point": [
+         637,
+         2163
+        ],
+        "reference": 4.19,
+        "observed": 0.0,
+        "nearby": 0.05,
+        "priority": 3.268
+       },
+       {
+        "point": [
+         707,
+         2073
+        ],
+        "reference": 3.99,
+        "observed": 0.0,
+        "nearby": 0.06,
+        "priority": 1.864
+       }
+      ],
+      "error": 0.7517
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         677,
+         2151
+        ],
+        "reference": 9.0,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 7.323
+       },
+       {
+        "point": [
+         690,
+         2238
+        ],
+        "reference": 5.59,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 4.323
+       },
+       {
+        "point": [
+         687,
+         2190
+        ],
+        "reference": 4.21,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.645
+       }
+      ],
+      "error": 0.54
+     }
+    ]
+   },
+   "斜前臂": {
+    "rgb": 5.194033351691883,
+    "tone": 1.8146252695237053,
+    "detail": 2.605341532672346,
+    "p95": 17.0,
+    "miss": 951,
+    "extra": 11,
+    "noisy": 33,
+    "ref_edges": 3762,
+    "image_edges": 2651,
+    "flat": 58138,
+    "miss_pct": 25.279106858054227,
+    "extra_pct": 0.4149377593360996,
+    "noisy_pct": 0.05676149850356049,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         745,
+         2029
+        ],
+        "reference": 68.11,
+        "observed": 0.0,
+        "nearby": 5.71,
+        "priority": 38.193
+       },
+       {
+        "point": [
+         873,
+         1992
+        ],
+        "reference": 42.67,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 26.005
+       },
+       {
+        "point": [
+         734,
+         2261
+        ],
+        "reference": 63.67,
+        "observed": 15.86,
+        "nearby": 19.07,
+        "priority": 24.807
+       }
+      ],
+      "error": 0.8274
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         744,
+         2033
+        ],
+        "reference": 69.5,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 43.005
+       },
+       {
+        "point": [
+         752,
+         2029
+        ],
+        "reference": 61.39,
+        "observed": 4.13,
+        "nearby": 13.65,
+        "priority": 22.2
+       },
+       {
+        "point": [
+         877,
+         1992
+        ],
+        "reference": 34.64,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 21.156
+       }
+      ],
+      "error": 1.0933
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         768,
+         1960
+        ],
+        "reference": 32.09,
+        "observed": 2.94,
+        "nearby": 6.35,
+        "priority": 20.52
+       },
+       {
+        "point": [
+         737,
+         1973
+        ],
+        "reference": 20.75,
+        "observed": 0.0,
+        "nearby": 0.3,
+        "priority": 16.809
+       },
+       {
+        "point": [
+         814,
+         2214
+        ],
+        "reference": 38.92,
+        "observed": 11.14,
+        "nearby": 13.46,
+        "priority": 15.483
+       }
+      ],
+      "error": 0.6826
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         886,
+         1986
+        ],
+        "reference": 62.03,
+        "observed": 25.81,
+        "nearby": 25.81,
+        "priority": 28.084
+       },
+       {
+        "point": [
+         941,
+         2145
+        ],
+        "reference": 25.39,
+        "observed": 0.23,
+        "nearby": 0.98,
+        "priority": 20.216
+       },
+       {
+        "point": [
+         990,
+         2022
+        ],
+        "reference": 32.87,
+        "observed": 2.84,
+        "nearby": 5.67,
+        "priority": 20.109
+       }
+      ],
+      "error": 0.9429
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         875,
+         2205
+        ],
+        "reference": 15.05,
+        "observed": 0.0,
+        "nearby": 1.65,
+        "priority": 9.681
+       },
+       {
+        "point": [
+         958,
+         2199
+        ],
+        "reference": 9.9,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 6.853
+       },
+       {
+        "point": [
+         961,
+         2153
+        ],
+        "reference": 9.18,
+        "observed": 0.0,
+        "nearby": 0.54,
+        "priority": 5.505
+       }
+      ],
+      "error": 0.695
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         884,
+         1986
+        ],
+        "reference": 36.81,
+        "observed": 20.65,
+        "nearby": 20.79,
+        "priority": 10.569
+       },
+       {
+        "point": [
+         850,
+         2205
+        ],
+        "reference": 12.35,
+        "observed": 0.0,
+        "nearby": 0.12,
+        "priority": 8.022
+       },
+       {
+        "point": [
+         677,
+         2151
+        ],
+        "reference": 9.0,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 7.323
+       }
+      ],
+      "error": 0.7597
+     }
+    ]
+   }
+  },
+  "R68": {
+   "下颌悬滴": {
+    "rgb": 6.33160919442259,
+    "tone": 1.8843223150845232,
+    "detail": 2.6509360162143047,
+    "p95": 22.01668357849121,
+    "miss": 0,
+    "extra": 0,
+    "noisy": 115,
+    "ref_edges": 175,
+    "image_edges": 179,
+    "flat": 1441,
+    "miss_pct": 0.0,
+    "extra_pct": 0.0,
+    "noisy_pct": 7.980569049271339,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         815,
+         869
+        ],
+        "reference": 88.84,
+        "observed": 68.65,
+        "nearby": 73.47,
+        "priority": 5.278
+       },
+       {
+        "point": [
+         805,
+         886
+        ],
+        "reference": 5.84,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 4.015
+       },
+       {
+        "point": [
+         837,
+         877
+        ],
+        "reference": 7.05,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.917
+       }
+      ],
+      "error": 0.773
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         828,
+         856
+        ],
+        "reference": 17.02,
+        "observed": 0.0,
+        "nearby": 1.04,
+        "priority": 7.023
+       },
+       {
+        "point": [
+         811,
+         886
+        ],
+        "reference": 43.27,
+        "observed": 31.72,
+        "nearby": 31.72,
+        "priority": 6.182
+       },
+       {
+        "point": [
+         806,
+         873
+        ],
+        "reference": 41.0,
+        "observed": 24.47,
+        "nearby": 28.98,
+        "priority": 4.826
+       }
+      ],
+      "error": 0.9642
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         824,
+         861
+        ],
+        "reference": 15.88,
+        "observed": 0.0,
+        "nearby": 3.14,
+        "priority": 4.258
+       },
+       {
+        "point": [
+         806,
+         884
+        ],
+        "reference": 12.69,
+        "observed": 0.0,
+        "nearby": 3.89,
+        "priority": 3.181
+       }
+      ],
+      "error": 0.8496
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         840,
+         886
+        ],
+        "reference": 4.57,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.502
+       },
+       {
+        "point": [
+         830,
+         854
+        ],
+        "reference": 12.12,
+        "observed": 0.0,
+        "nearby": 4.13,
+        "priority": 3.095
+       }
+      ],
+      "error": 1.2776
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [],
+      "error": 0.6691
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [],
+      "error": 1.1015
+     }
+    ]
+   },
+   "下巴与发梢": {
+    "rgb": 4.404806385904206,
+    "tone": 1.4775230199850682,
+    "detail": 2.2525082517204678,
+    "p95": 18.33333396911621,
+    "miss": 184,
+    "extra": 20,
+    "noisy": 178,
+    "ref_edges": 2456,
+    "image_edges": 2137,
+    "flat": 36703,
+    "miss_pct": 7.49185667752443,
+    "extra_pct": 0.9358914365933552,
+    "noisy_pct": 0.4849739803285835,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         543,
+         877
+        ],
+        "reference": 67.7,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 38.359
+       },
+       {
+        "point": [
+         860,
+         914
+        ],
+        "reference": 48.03,
+        "observed": 1.17,
+        "nearby": 2.19,
+        "priority": 34.932
+       },
+       {
+        "point": [
+         562,
+         893
+        ],
+        "reference": 76.65,
+        "observed": 18.79,
+        "nearby": 20.93,
+        "priority": 31.564
+       }
+      ],
+      "error": 0.6355
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         559,
+         895
+        ],
+        "reference": 49.75,
+        "observed": 0.0,
+        "nearby": 1.92,
+        "priority": 30.526
+       },
+       {
+        "point": [
+         604,
+         811
+        ],
+        "reference": 82.8,
+        "observed": 26.23,
+        "nearby": 28.93,
+        "priority": 29.689
+       },
+       {
+        "point": [
+         597,
+         854
+        ],
+        "reference": 67.04,
+        "observed": 17.42,
+        "nearby": 17.42,
+        "priority": 27.984
+       }
+      ],
+      "error": 0.8042
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         563,
+         893
+        ],
+        "reference": 43.14,
+        "observed": 4.1,
+        "nearby": 15.49,
+        "priority": 20.465
+       },
+       {
+        "point": [
+         611,
+         806
+        ],
+        "reference": 24.59,
+        "observed": 0.0,
+        "nearby": 0.65,
+        "priority": 15.862
+       },
+       {
+        "point": [
+         575,
+         829
+        ],
+        "reference": 82.33,
+        "observed": 55.74,
+        "nearby": 59.35,
+        "priority": 13.172
+       }
+      ],
+      "error": 0.7992
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         563,
+         900
+        ],
+        "reference": 52.33,
+        "observed": 7.47,
+        "nearby": 9.99,
+        "priority": 33.984
+       },
+       {
+        "point": [
+         855,
+         911
+        ],
+        "reference": 33.25,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 23.057
+       },
+       {
+        "point": [
+         605,
+         812
+        ],
+        "reference": 24.59,
+        "observed": 0.0,
+        "nearby": 0.65,
+        "priority": 15.859
+       }
+      ],
+      "error": 0.9568
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         625,
+         881
+        ],
+        "reference": 4.88,
+        "observed": 0.0,
+        "nearby": 0.41,
+        "priority": 2.78
+       },
+       {
+        "point": [
+         620,
+         771
+        ],
+        "reference": 5.38,
+        "observed": 0.53,
+        "nearby": 0.69,
+        "priority": 2.027
+       }
+      ],
+      "error": 0.6125
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         647,
+         881
+        ],
+        "reference": 4.96,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.761
+       },
+       {
+        "point": [
+         850,
+         914
+        ],
+        "reference": 42.18,
+        "observed": 32.85,
+        "nearby": 34.85,
+        "priority": 1.891
+       },
+       {
+        "point": [
+         605,
+         759
+        ],
+        "reference": 5.37,
+        "observed": 1.11,
+        "nearby": 2.47,
+        "priority": 1.416
+       }
+      ],
+      "error": 0.7426
+     }
+    ]
+   },
+   "刘海尖影": {
+    "rgb": 5.670976435241073,
+    "tone": 1.8690167405870226,
+    "detail": 3.0583297217012655,
+    "p95": 21.0,
+    "miss": 39,
+    "extra": 14,
+    "noisy": 1,
+    "ref_edges": 1010,
+    "image_edges": 999,
+    "flat": 8490,
+    "miss_pct": 3.8613861386138613,
+    "extra_pct": 1.4014014014014013,
+    "noisy_pct": 0.011778563015312132,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         696,
+         510
+        ],
+        "reference": 26.07,
+        "observed": 1.01,
+        "nearby": 1.28,
+        "priority": 16.151
+       },
+       {
+        "point": [
+         654,
+         430
+        ],
+        "reference": 44.4,
+        "observed": 11.48,
+        "nearby": 15.75,
+        "priority": 14.244
+       },
+       {
+        "point": [
+         645,
+         409
+        ],
+        "reference": 20.2,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 9.229
+       }
+      ],
+      "error": 0.7445
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         652,
+         437
+        ],
+        "reference": 62.1,
+        "observed": 4.48,
+        "nearby": 6.17,
+        "priority": 29.506
+       },
+       {
+        "point": [
+         655,
+         445
+        ],
+        "reference": 39.47,
+        "observed": 2.32,
+        "nearby": 3.74,
+        "priority": 18.845
+       },
+       {
+        "point": [
+         699,
+         509
+        ],
+        "reference": 27.54,
+        "observed": 0.1,
+        "nearby": 0.41,
+        "priority": 17.491
+       }
+      ],
+      "error": 1.1639
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         647,
+         445
+        ],
+        "reference": 56.88,
+        "observed": 19.46,
+        "nearby": 21.66,
+        "priority": 26.677
+       },
+       {
+        "point": [
+         638,
+         413
+        ],
+        "reference": 51.17,
+        "observed": 23.7,
+        "nearby": 26.89,
+        "priority": 17.495
+       },
+       {
+        "point": [
+         663,
+         442
+        ],
+        "reference": 17.59,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 15.529
+       }
+      ],
+      "error": 1.2539
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         653,
+         439
+        ],
+        "reference": 58.92,
+        "observed": 10.06,
+        "nearby": 11.6,
+        "priority": 37.341
+       },
+       {
+        "point": [
+         632,
+         422
+        ],
+        "reference": 94.64,
+        "observed": 32.48,
+        "nearby": 35.35,
+        "priority": 33.494
+       },
+       {
+        "point": [
+         659,
+         454
+        ],
+        "reference": 39.78,
+        "observed": 10.92,
+        "nearby": 11.41,
+        "priority": 17.517
+       }
+      ],
+      "error": 1.6089
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         780,
+         510
+        ],
+        "reference": 22.21,
+        "observed": 0.0,
+        "nearby": 4.92,
+        "priority": 11.66
+       },
+       {
+        "point": [
+         642,
+         502
+        ],
+        "reference": 37.47,
+        "observed": 25.95,
+        "nearby": 27.25,
+        "priority": 5.11
+       },
+       {
+        "point": [
+         654,
+         416
+        ],
+        "reference": 17.49,
+        "observed": 2.19,
+        "nearby": 8.85,
+        "priority": 3.075
+       }
+      ],
+      "error": 1.2633
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         651,
+         380
+        ],
+        "reference": 4.87,
+        "observed": 0.0,
+        "nearby": 0.28,
+        "priority": 3.952
+       },
+       {
+        "point": [
+         768,
+         505
+        ],
+        "reference": 42.96,
+        "observed": 33.76,
+        "nearby": 34.53,
+        "priority": 2.097
+       },
+       {
+        "point": [
+         635,
+         428
+        ],
+        "reference": 65.94,
+        "observed": 56.77,
+        "nearby": 57.36,
+        "priority": 1.907
+       }
+      ],
+      "error": 1.2166
+     }
+    ]
+   },
+   "左侧发影": {
+    "rgb": 6.829808136819907,
+    "tone": 1.7479692186628069,
+    "detail": 3.8097235427555622,
+    "p95": 23.33333396911621,
+    "miss": 119,
+    "extra": 9,
+    "noisy": 10,
+    "ref_edges": 3103,
+    "image_edges": 2838,
+    "flat": 13171,
+    "miss_pct": 3.8349983886561394,
+    "extra_pct": 0.3171247357293869,
+    "noisy_pct": 0.07592437931819908,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         600,
+         809
+        ],
+        "reference": 65.05,
+        "observed": 10.43,
+        "nearby": 16.9,
+        "priority": 29.357
+       },
+       {
+        "point": [
+         502,
+         653
+        ],
+        "reference": 54.92,
+        "observed": 0.38,
+        "nearby": 8.01,
+        "priority": 26.207
+       },
+       {
+        "point": [
+         505,
+         718
+        ],
+        "reference": 89.96,
+        "observed": 40.41,
+        "nearby": 45.36,
+        "priority": 21.458
+       }
+      ],
+      "error": 1.0094
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         545,
+         693
+        ],
+        "reference": 118.45,
+        "observed": 25.18,
+        "nearby": 54.06,
+        "priority": 34.243
+       },
+       {
+        "point": [
+         604,
+         811
+        ],
+        "reference": 82.8,
+        "observed": 26.23,
+        "nearby": 28.93,
+        "priority": 29.689
+       },
+       {
+        "point": [
+         505,
+         654
+        ],
+        "reference": 58.23,
+        "observed": 3.54,
+        "nearby": 7.56,
+        "priority": 28.006
+       }
+      ],
+      "error": 1.4264
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         630,
+         712
+        ],
+        "reference": 57.93,
+        "observed": 13.91,
+        "nearby": 18.69,
+        "priority": 29.72
+       },
+       {
+        "point": [
+         458,
+         808
+        ],
+        "reference": 69.81,
+        "observed": 25.13,
+        "nearby": 39.67,
+        "priority": 23.434
+       },
+       {
+        "point": [
+         508,
+         824
+        ],
+        "reference": 52.48,
+        "observed": 9.65,
+        "nearby": 21.98,
+        "priority": 22.803
+       }
+      ],
+      "error": 1.4106
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         548,
+         693
+        ],
+        "reference": 94.18,
+        "observed": 43.63,
+        "nearby": 48.28,
+        "priority": 38.818
+       },
+       {
+        "point": [
+         506,
+         653
+        ],
+        "reference": 39.45,
+        "observed": 2.59,
+        "nearby": 4.74,
+        "priority": 23.739
+       },
+       {
+        "point": [
+         629,
+         705
+        ],
+        "reference": 63.3,
+        "observed": 25.87,
+        "nearby": 31.42,
+        "priority": 23.293
+       }
+      ],
+      "error": 1.8558
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         557,
+         712
+        ],
+        "reference": 54.04,
+        "observed": 40.81,
+        "nearby": 43.34,
+        "priority": 4.584
+       },
+       {
+        "point": [
+         461,
+         696
+        ],
+        "reference": 18.8,
+        "observed": 13.54,
+        "nearby": 13.61,
+        "priority": 4.004
+       },
+       {
+        "point": [
+         620,
+         771
+        ],
+        "reference": 5.38,
+        "observed": 0.53,
+        "nearby": 0.69,
+        "priority": 2.027
+       }
+      ],
+      "error": 1.2428
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         557,
+         691
+        ],
+        "reference": 54.04,
+        "observed": 40.81,
+        "nearby": 43.34,
+        "priority": 3.979
+       },
+       {
+        "point": [
+         460,
+         763
+        ],
+        "reference": 33.24,
+        "observed": 24.17,
+        "nearby": 25.39,
+        "priority": 2.61
+       },
+       {
+        "point": [
+         452,
+         715
+        ],
+        "reference": 3.14,
+        "observed": 0.0,
+        "nearby": 0.19,
+        "priority": 1.771
+       }
+      ],
+      "error": 1.2795
+     }
+    ]
+   },
+   "右侧发影": {
+    "rgb": 8.603522472051315,
+    "tone": 2.548724230528615,
+    "detail": 4.364484309412921,
+    "p95": 30.33333396911621,
+    "miss": 115,
+    "extra": 82,
+    "noisy": 15,
+    "ref_edges": 2198,
+    "image_edges": 2074,
+    "flat": 9229,
+    "miss_pct": 5.232029117379436,
+    "extra_pct": 3.953712632594021,
+    "noisy_pct": 0.16253115180409577,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         953,
+         774
+        ],
+        "reference": 55.89,
+        "observed": 0.34,
+        "nearby": 1.73,
+        "priority": 33.178
+       },
+       {
+        "point": [
+         1009,
+         769
+        ],
+        "reference": 70.46,
+        "observed": 17.13,
+        "nearby": 20.29,
+        "priority": 27.686
+       },
+       {
+        "point": [
+         1018,
+         747
+        ],
+        "reference": 47.48,
+        "observed": 0.0,
+        "nearby": 1.39,
+        "priority": 26.402
+       }
+      ],
+      "error": 1.2243
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         950,
+         772
+        ],
+        "reference": 69.81,
+        "observed": 4.62,
+        "nearby": 9.24,
+        "priority": 36.318
+       },
+       {
+        "point": [
+         897,
+         733
+        ],
+        "reference": 108.81,
+        "observed": 41.6,
+        "nearby": 44.35,
+        "priority": 35.797
+       },
+       {
+        "point": [
+         1019,
+         735
+        ],
+        "reference": 46.98,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 25.042
+       }
+      ],
+      "error": 1.65
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1017,
+         743
+        ],
+        "reference": 66.51,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 44.137
+       },
+       {
+        "point": [
+         953,
+         774
+        ],
+        "reference": 38.35,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 29.501
+       },
+       {
+        "point": [
+         947,
+         710
+        ],
+        "reference": 33.61,
+        "observed": 0.64,
+        "nearby": 3.37,
+        "priority": 22.425
+       }
+      ],
+      "error": 1.6964
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1012,
+         734
+        ],
+        "reference": 106.99,
+        "observed": 68.01,
+        "nearby": 71.57,
+        "priority": 27.597
+       },
+       {
+        "point": [
+         958,
+         782
+        ],
+        "reference": 36.81,
+        "observed": 3.15,
+        "nearby": 3.25,
+        "priority": 26.412
+       },
+       {
+        "point": [
+         944,
+         647
+        ],
+        "reference": 96.96,
+        "observed": 49.2,
+        "nearby": 64.24,
+        "priority": 22.631
+       }
+      ],
+      "error": 2.2976
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         963,
+         650
+        ],
+        "reference": 77.25,
+        "observed": 65.46,
+        "nearby": 65.65,
+        "priority": 3.625
+       },
+       {
+        "point": [
+         879,
+         710
+        ],
+        "reference": 4.58,
+        "observed": 1.34,
+        "nearby": 1.43,
+        "priority": 2.495
+       },
+       {
+        "point": [
+         1019,
+         744
+        ],
+        "reference": 23.16,
+        "observed": 0.0,
+        "nearby": 15.19,
+        "priority": 2.058
+       }
+      ],
+      "error": 1.5653
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         973,
+         668
+        ],
+        "reference": 80.36,
+        "observed": 66.0,
+        "nearby": 68.27,
+        "priority": 5.109
+       },
+       {
+        "point": [
+         910,
+         685
+        ],
+        "reference": 7.48,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.4
+       },
+       {
+        "point": [
+         1014,
+         718
+        ],
+        "reference": 0.0,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.286
+       }
+      ],
+      "error": 1.8149
+     }
+    ]
+   },
+   "锁骨反光": {
+    "rgb": 6.607199892365073,
+    "tone": 1.8197387168513062,
+    "detail": 3.606072129984885,
+    "p95": 27.33333396911621,
+    "miss": 525,
+    "extra": 76,
+    "noisy": 164,
+    "ref_edges": 3623,
+    "image_edges": 3056,
+    "flat": 35824,
+    "miss_pct": 14.490753519182997,
+    "extra_pct": 2.486910994764398,
+    "noisy_pct": 0.4577936578829835,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         860,
+         1093
+        ],
+        "reference": 68.09,
+        "observed": 0.0,
+        "nearby": 3.33,
+        "priority": 42.315
+       },
+       {
+        "point": [
+         848,
+         1187
+        ],
+        "reference": 70.35,
+        "observed": 1.59,
+        "nearby": 9.75,
+        "priority": 37.297
+       },
+       {
+        "point": [
+         895,
+         1244
+        ],
+        "reference": 69.18,
+        "observed": 0.0,
+        "nearby": 8.29,
+        "priority": 34.612
+       }
+      ],
+      "error": 1.0148
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         896,
+         1242
+        ],
+        "reference": 83.62,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 43.775
+       },
+       {
+        "point": [
+         863,
+         1094
+        ],
+        "reference": 59.44,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 35.313
+       },
+       {
+        "point": [
+         860,
+         1180
+        ],
+        "reference": 54.11,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 33.276
+       }
+      ],
+      "error": 1.3691
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         720,
+         1095
+        ],
+        "reference": 47.82,
+        "observed": 0.0,
+        "nearby": 3.57,
+        "priority": 34.458
+       },
+       {
+        "point": [
+         720,
+         1149
+        ],
+        "reference": 27.63,
+        "observed": 0.0,
+        "nearby": 0.77,
+        "priority": 17.544
+       },
+       {
+        "point": [
+         720,
+         1120
+        ],
+        "reference": 27.08,
+        "observed": 6.39,
+        "nearby": 6.39,
+        "priority": 17.07
+       }
+      ],
+      "error": 1.2781
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         913,
+         1086
+        ],
+        "reference": 54.42,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 36.214
+       },
+       {
+        "point": [
+         859,
+         1098
+        ],
+        "reference": 38.64,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 28.112
+       },
+       {
+        "point": [
+         830,
+         1104
+        ],
+        "reference": 33.22,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 27.804
+       }
+      ],
+      "error": 1.6995
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         779,
+         1082
+        ],
+        "reference": 17.36,
+        "observed": 2.98,
+        "nearby": 5.99,
+        "priority": 6.217
+       },
+       {
+        "point": [
+         730,
+         1191
+        ],
+        "reference": 6.85,
+        "observed": 0.39,
+        "nearby": 0.8,
+        "priority": 4.946
+       },
+       {
+        "point": [
+         879,
+         1101
+        ],
+        "reference": 19.11,
+        "observed": 0.0,
+        "nearby": 7.41,
+        "priority": 4.65
+       }
+      ],
+      "error": 0.9463
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         799,
+         1113
+        ],
+        "reference": 15.71,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 10.826
+       },
+       {
+        "point": [
+         721,
+         1131
+        ],
+        "reference": 11.86,
+        "observed": 1.24,
+        "nearby": 1.57,
+        "priority": 8.114
+       },
+       {
+        "point": [
+         1037,
+         1167
+        ],
+        "reference": 31.82,
+        "observed": 22.74,
+        "nearby": 24.73,
+        "priority": 4.05
+       }
+      ],
+      "error": 1.1423
+     }
+    ]
+   },
+   "胸前明暗": {
+    "rgb": 5.037135101063806,
+    "tone": 1.8888289644358696,
+    "detail": 2.3530894229980497,
+    "p95": 18.33333396911621,
+    "miss": 407,
+    "extra": 11,
+    "noisy": 69,
+    "ref_edges": 6415,
+    "image_edges": 5929,
+    "flat": 88343,
+    "miss_pct": 6.344505066250974,
+    "extra_pct": 0.18552875695732837,
+    "noisy_pct": 0.07810466024472794,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         952,
+         1513
+        ],
+        "reference": 69.93,
+        "observed": 8.6,
+        "nearby": 13.93,
+        "priority": 32.692
+       },
+       {
+        "point": [
+         976,
+         1522
+        ],
+        "reference": 90.38,
+        "observed": 12.57,
+        "nearby": 35.96,
+        "priority": 28.045
+       },
+       {
+        "point": [
+         1176,
+         1325
+        ],
+        "reference": 47.07,
+        "observed": 1.85,
+        "nearby": 7.22,
+        "priority": 22.454
+       }
+      ],
+      "error": 0.5623
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         952,
+         1510
+        ],
+        "reference": 85.21,
+        "observed": 4.2,
+        "nearby": 8.0,
+        "priority": 44.202
+       },
+       {
+        "point": [
+         939,
+         1322
+        ],
+        "reference": 146.29,
+        "observed": 58.72,
+        "nearby": 69.92,
+        "priority": 37.814
+       },
+       {
+        "point": [
+         1176,
+         1328
+        ],
+        "reference": 64.8,
+        "observed": 0.0,
+        "nearby": 5.34,
+        "priority": 37.118
+       }
+      ],
+      "error": 0.8789
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         970,
+         1517
+        ],
+        "reference": 68.6,
+        "observed": 28.45,
+        "nearby": 30.0,
+        "priority": 27.529
+       },
+       {
+        "point": [
+         940,
+         1316
+        ],
+        "reference": 46.48,
+        "observed": 2.68,
+        "nearby": 4.74,
+        "priority": 26.809
+       },
+       {
+        "point": [
+         1268,
+         1280
+        ],
+        "reference": 68.06,
+        "observed": 34.88,
+        "nearby": 35.4,
+        "priority": 24.626
+       }
+      ],
+      "error": 0.7134
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1112,
+         1573
+        ],
+        "reference": 64.12,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 42.418
+       },
+       {
+        "point": [
+         1177,
+         1328
+        ],
+        "reference": 57.88,
+        "observed": 9.7,
+        "nearby": 15.64,
+        "priority": 33.862
+       },
+       {
+        "point": [
+         842,
+         1445
+        ],
+        "reference": 100.91,
+        "observed": 56.91,
+        "nearby": 56.91,
+        "priority": 29.396
+       }
+      ],
+      "error": 1.0632
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         795,
+         1603
+        ],
+        "reference": 15.0,
+        "observed": 0.83,
+        "nearby": 4.09,
+        "priority": 8.397
+       },
+       {
+        "point": [
+         1017,
+         1366
+        ],
+        "reference": 12.86,
+        "observed": 3.16,
+        "nearby": 3.46,
+        "priority": 7.58
+       },
+       {
+        "point": [
+         1267,
+         1290
+        ],
+        "reference": 64.31,
+        "observed": 41.6,
+        "nearby": 49.29,
+        "priority": 6.279
+       }
+      ],
+      "error": 0.8769
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1257,
+         1408
+        ],
+        "reference": 48.2,
+        "observed": 30.13,
+        "nearby": 31.86,
+        "priority": 7.525
+       },
+       {
+        "point": [
+         1177,
+         1327
+        ],
+        "reference": 28.05,
+        "observed": 9.09,
+        "nearby": 17.92,
+        "priority": 7.049
+       },
+       {
+        "point": [
+         925,
+         1575
+        ],
+        "reference": 36.78,
+        "observed": 27.61,
+        "nearby": 27.61,
+        "priority": 4.69
+       }
+      ],
+      "error": 1.0809
+     }
+    ]
+   },
+   "弧面光晕": {
+    "rgb": 4.0218001417883436,
+    "tone": 1.027684860039361,
+    "detail": 2.249455233892704,
+    "p95": 18.2333984375,
+    "miss": 0,
+    "extra": 0,
+    "noisy": 0,
+    "ref_edges": 561,
+    "image_edges": 567,
+    "flat": 9087,
+    "miss_pct": 0.0,
+    "extra_pct": 0.0,
+    "noisy_pct": 0.0,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         820,
+         1431
+        ],
+        "reference": 79.0,
+        "observed": 36.05,
+        "nearby": 52.07,
+        "priority": 15.533
+       },
+       {
+        "point": [
+         810,
+         1428
+        ],
+        "reference": 33.87,
+        "observed": 3.44,
+        "nearby": 15.46,
+        "priority": 8.443
+       },
+       {
+        "point": [
+         826,
+         1421
+        ],
+        "reference": 17.17,
+        "observed": 0.0,
+        "nearby": 1.13,
+        "priority": 7.824
+       }
+      ],
+      "error": 0.5214
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         856,
+         1418
+        ],
+        "reference": 90.36,
+        "observed": 35.94,
+        "nearby": 39.83,
+        "priority": 24.774
+       },
+       {
+        "point": [
+         855,
+         1432
+        ],
+        "reference": 111.15,
+        "observed": 74.09,
+        "nearby": 74.09,
+        "priority": 14.535
+       },
+       {
+        "point": [
+         811,
+         1413
+        ],
+        "reference": 60.11,
+        "observed": 31.62,
+        "nearby": 33.8,
+        "priority": 13.192
+       }
+      ],
+      "error": 0.9127
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         855,
+         1422
+        ],
+        "reference": 34.92,
+        "observed": 0.36,
+        "nearby": 13.35,
+        "priority": 9.806
+       },
+       {
+        "point": [
+         817,
+         1440
+        ],
+        "reference": 16.61,
+        "observed": 4.08,
+        "nearby": 5.11,
+        "priority": 8.135
+       },
+       {
+        "point": [
+         878,
+         1437
+        ],
+        "reference": 68.35,
+        "observed": 55.51,
+        "nearby": 55.51,
+        "priority": 5.801
+       }
+      ],
+      "error": 0.6973
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         818,
+         1426
+        ],
+        "reference": 10.31,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 7.31
+       },
+       {
+        "point": [
+         851,
+         1417
+        ],
+        "reference": 77.83,
+        "observed": 64.13,
+        "nearby": 66.36,
+        "priority": 5.804
+       },
+       {
+        "point": [
+         871,
+         1425
+        ],
+        "reference": 79.26,
+        "observed": 68.4,
+        "nearby": 68.4,
+        "priority": 4.156
+       }
+      ],
+      "error": 0.6653
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [],
+      "error": 0.3571
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         833,
+         1435
+        ],
+        "reference": 0.0,
+        "observed": 0.0,
+        "nearby": 13.44,
+        "priority": 1.799
+       }
+      ],
+      "error": 0.6846
+     }
+    ]
+   },
+   "内侧阴影": {
+    "rgb": 4.295835916764132,
+    "tone": 1.5739708852600565,
+    "detail": 2.041016883385371,
+    "p95": 14.666666984558105,
+    "miss": 162,
+    "extra": 1,
+    "noisy": 12,
+    "ref_edges": 968,
+    "image_edges": 800,
+    "flat": 13876,
+    "miss_pct": 16.735537190082646,
+    "extra_pct": 0.125,
+    "noisy_pct": 0.08648025367541078,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1139,
+         1527
+        ],
+        "reference": 25.02,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 11.059
+       },
+       {
+        "point": [
+         1069,
+         1555
+        ],
+        "reference": 16.2,
+        "observed": 0.1,
+        "nearby": 2.53,
+        "priority": 8.92
+       },
+       {
+        "point": [
+         1068,
+         1547
+        ],
+        "reference": 13.89,
+        "observed": 2.04,
+        "nearby": 2.27,
+        "priority": 6.565
+       }
+      ],
+      "error": 0.5246
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1069,
+         1526
+        ],
+        "reference": 59.13,
+        "observed": 36.58,
+        "nearby": 37.08,
+        "priority": 10.966
+       },
+       {
+        "point": [
+         1119,
+         1554
+        ],
+        "reference": 15.58,
+        "observed": 0.0,
+        "nearby": 0.19,
+        "priority": 8.444
+       },
+       {
+        "point": [
+         1072,
+         1541
+        ],
+        "reference": 53.85,
+        "observed": 36.2,
+        "nearby": 39.08,
+        "priority": 7.817
+       }
+      ],
+      "error": 0.7721
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1140,
+         1528
+        ],
+        "reference": 18.7,
+        "observed": 0.83,
+        "nearby": 7.4,
+        "priority": 7.962
+       },
+       {
+        "point": [
+         1060,
+         1439
+        ],
+        "reference": 22.13,
+        "observed": 12.68,
+        "nearby": 12.84,
+        "priority": 6.79
+       },
+       {
+        "point": [
+         1044,
+         1445
+        ],
+        "reference": 39.87,
+        "observed": 28.35,
+        "nearby": 29.06,
+        "priority": 6.303
+       }
+      ],
+      "error": 0.6888
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1052,
+         1439
+        ],
+        "reference": 105.35,
+        "observed": 85.42,
+        "nearby": 85.75,
+        "priority": 9.752
+       },
+       {
+        "point": [
+         1066,
+         1460
+        ],
+        "reference": 107.48,
+        "observed": 88.58,
+        "nearby": 88.99,
+        "priority": 8.961
+       },
+       {
+        "point": [
+         1099,
+         1519
+        ],
+        "reference": 147.08,
+        "observed": 132.12,
+        "nearby": 133.66,
+        "priority": 6.051
+       }
+      ],
+      "error": 1.1084
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1183,
+         1517
+        ],
+        "reference": 5.51,
+        "observed": 0.18,
+        "nearby": 0.36,
+        "priority": 4.433
+       },
+       {
+        "point": [
+         1084,
+         1555
+        ],
+        "reference": 33.68,
+        "observed": 27.21,
+        "nearby": 28.27,
+        "priority": 3.333
+       },
+       {
+        "point": [
+         1039,
+         1402
+        ],
+        "reference": 10.14,
+        "observed": 5.88,
+        "nearby": 6.72,
+        "priority": 1.694
+       }
+      ],
+      "error": 0.8082
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1158,
+         1527
+        ],
+        "reference": 10.96,
+        "observed": 4.63,
+        "nearby": 5.69,
+        "priority": 4.249
+       },
+       {
+        "point": [
+         1066,
+         1527
+        ],
+        "reference": 13.17,
+        "observed": 8.48,
+        "nearby": 8.66,
+        "priority": 2.705
+       },
+       {
+        "point": [
+         1177,
+         1475
+        ],
+        "reference": 2.87,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.279
+       }
+      ],
+      "error": 0.9822
+     }
+    ]
+   },
+   "弧形水痕": {
+    "rgb": 4.198503760911896,
+    "tone": 1.465726956077244,
+    "detail": 1.9155262821922363,
+    "p95": 14.666666984558105,
+    "miss": 29,
+    "extra": 0,
+    "noisy": 0,
+    "ref_edges": 432,
+    "image_edges": 394,
+    "flat": 5468,
+    "miss_pct": 6.712962962962963,
+    "extra_pct": 0.0,
+    "noisy_pct": 0.0,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1068,
+         1551
+        ],
+        "reference": 15.97,
+        "observed": 1.66,
+        "nearby": 2.73,
+        "priority": 8.238
+       },
+       {
+        "point": [
+         985,
+         1536
+        ],
+        "reference": 25.59,
+        "observed": 0.0,
+        "nearby": 4.13,
+        "priority": 7.105
+       },
+       {
+        "point": [
+         1067,
+         1541
+        ],
+        "reference": 13.31,
+        "observed": 1.1,
+        "nearby": 1.97,
+        "priority": 6.397
+       }
+      ],
+      "error": 0.4091
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1069,
+         1526
+        ],
+        "reference": 59.13,
+        "observed": 36.58,
+        "nearby": 37.08,
+        "priority": 10.966
+       },
+       {
+        "point": [
+         985,
+         1533
+        ],
+        "reference": 25.59,
+        "observed": 0.0,
+        "nearby": 3.76,
+        "priority": 8.554
+       },
+       {
+        "point": [
+         1072,
+         1541
+        ],
+        "reference": 53.85,
+        "observed": 36.2,
+        "nearby": 39.08,
+        "priority": 7.817
+       }
+      ],
+      "error": 0.6663
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1045,
+         1446
+        ],
+        "reference": 39.17,
+        "observed": 27.38,
+        "nearby": 28.35,
+        "priority": 6.757
+       },
+       {
+        "point": [
+         1065,
+         1447
+        ],
+        "reference": 22.69,
+        "observed": 12.95,
+        "nearby": 13.83,
+        "priority": 6.252
+       },
+       {
+        "point": [
+         1022,
+         1460
+        ],
+        "reference": 6.28,
+        "observed": 0.62,
+        "nearby": 0.63,
+        "priority": 4.495
+       }
+      ],
+      "error": 0.6474
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1066,
+         1460
+        ],
+        "reference": 107.48,
+        "observed": 88.58,
+        "nearby": 88.99,
+        "priority": 8.961
+       },
+       {
+        "point": [
+         982,
+         1527
+        ],
+        "reference": 40.85,
+        "observed": 9.93,
+        "nearby": 21.37,
+        "priority": 7.751
+       },
+       {
+        "point": [
+         1069,
+         1526
+        ],
+        "reference": 33.88,
+        "observed": 22.73,
+        "nearby": 22.73,
+        "priority": 5.994
+       }
+      ],
+      "error": 0.9638
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1016,
+         1536
+        ],
+        "reference": 11.01,
+        "observed": 6.77,
+        "nearby": 7.36,
+        "priority": 1.572
+       }
+      ],
+      "error": 0.6601
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         982,
+         1532
+        ],
+        "reference": 68.16,
+        "observed": 43.46,
+        "nearby": 53.54,
+        "priority": 3.265
+       },
+       {
+        "point": [
+         1066,
+         1527
+        ],
+        "reference": 13.17,
+        "observed": 8.48,
+        "nearby": 8.66,
+        "priority": 2.705
+       },
+       {
+        "point": [
+         1065,
+         1458
+        ],
+        "reference": 26.92,
+        "observed": 20.55,
+        "nearby": 21.6,
+        "priority": 1.632
+       }
+      ],
+      "error": 0.8084
+     }
+    ]
+   },
+   "垂落水珠": {
+    "rgb": 3.033107946757554,
+    "tone": 1.5774898570880556,
+    "detail": 1.4841727778228402,
+    "p95": 7.333333492279053,
+    "miss": 23,
+    "extra": 1,
+    "noisy": 0,
+    "ref_edges": 150,
+    "image_edges": 134,
+    "flat": 8721,
+    "miss_pct": 15.333333333333334,
+    "extra_pct": 0.746268656716418,
+    "noisy_pct": 0.0,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1139,
+         1527
+        ],
+        "reference": 25.02,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 11.059
+       },
+       {
+        "point": [
+         1151,
+         1540
+        ],
+        "reference": 37.68,
+        "observed": 10.68,
+        "nearby": 18.87,
+        "priority": 6.22
+       },
+       {
+        "point": [
+         1162,
+         1551
+        ],
+        "reference": 6.91,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.952
+       }
+      ],
+      "error": 0.5807
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1138,
+         1522
+        ],
+        "reference": 8.53,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 5.723
+       },
+       {
+        "point": [
+         1152,
+         1544
+        ],
+        "reference": 47.88,
+        "observed": 21.6,
+        "nearby": 34.04,
+        "priority": 5.508
+       },
+       {
+        "point": [
+         1149,
+         1534
+        ],
+        "reference": 14.78,
+        "observed": 4.77,
+        "nearby": 8.23,
+        "priority": 3.062
+       }
+      ],
+      "error": 0.6531
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1140,
+         1528
+        ],
+        "reference": 18.7,
+        "observed": 0.83,
+        "nearby": 7.4,
+        "priority": 7.962
+       },
+       {
+        "point": [
+         1123,
+         1535
+        ],
+        "reference": 6.91,
+        "observed": 0.68,
+        "nearby": 2.06,
+        "priority": 4.065
+       },
+       {
+        "point": [
+         1167,
+         1545
+        ],
+        "reference": 6.6,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.799
+       }
+      ],
+      "error": 0.4461
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1136,
+         1522
+        ],
+        "reference": 7.92,
+        "observed": 0.0,
+        "nearby": 1.97,
+        "priority": 3.102
+       },
+       {
+        "point": [
+         1151,
+         1374
+        ],
+        "reference": 3.68,
+        "observed": 0.21,
+        "nearby": 0.46,
+        "priority": 2.398
+       },
+       {
+        "point": [
+         1147,
+         1464
+        ],
+        "reference": 3.04,
+        "observed": 0.13,
+        "nearby": 0.76,
+        "priority": 1.887
+       }
+      ],
+      "error": 0.6582
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1178,
+         1507
+        ],
+        "reference": 5.08,
+        "observed": 0.0,
+        "nearby": 0.37,
+        "priority": 3.79
+       },
+       {
+        "point": [
+         1162,
+         1418
+        ],
+        "reference": 1.83,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 1.43
+       }
+      ],
+      "error": 0.6896
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1158,
+         1527
+        ],
+        "reference": 10.96,
+        "observed": 4.63,
+        "nearby": 5.69,
+        "priority": 4.249
+       },
+       {
+        "point": [
+         1177,
+         1475
+        ],
+        "reference": 2.87,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.279
+       }
+      ],
+      "error": 0.8289
+     }
+    ]
+   },
+   "上臂水痕": {
+    "rgb": 6.6354978352169,
+    "tone": 2.422426376448934,
+    "detail": 3.350675840223622,
+    "p95": 22.66666603088379,
+    "miss": 326,
+    "extra": 69,
+    "noisy": 86,
+    "ref_edges": 4743,
+    "image_edges": 4380,
+    "flat": 33862,
+    "miss_pct": 6.8732869491882775,
+    "extra_pct": 1.5753424657534247,
+    "noisy_pct": 0.25397200401630143,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         528,
+         1565
+        ],
+        "reference": 76.54,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 48.527
+       },
+       {
+        "point": [
+         448,
+         1590
+        ],
+        "reference": 74.39,
+        "observed": 7.34,
+        "nearby": 7.59,
+        "priority": 25.534
+       },
+       {
+        "point": [
+         482,
+         1587
+        ],
+        "reference": 46.9,
+        "observed": 0.0,
+        "nearby": 1.75,
+        "priority": 24.73
+       }
+      ],
+      "error": 0.9492
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         524,
+         1562
+        ],
+        "reference": 64.13,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 38.823
+       },
+       {
+        "point": [
+         461,
+         1622
+        ],
+        "reference": 123.26,
+        "observed": 59.49,
+        "nearby": 62.92,
+        "priority": 27.978
+       },
+       {
+        "point": [
+         445,
+         1588
+        ],
+        "reference": 76.86,
+        "observed": 16.5,
+        "nearby": 29.7,
+        "priority": 21.423
+       }
+      ],
+      "error": 1.1195
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         465,
+         1616
+        ],
+        "reference": 82.39,
+        "observed": 7.61,
+        "nearby": 8.83,
+        "priority": 57.993
+       },
+       {
+        "point": [
+         528,
+         1565
+        ],
+        "reference": 41.49,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 28.39
+       },
+       {
+        "point": [
+         443,
+         1617
+        ],
+        "reference": 130.37,
+        "observed": 86.73,
+        "nearby": 93.99,
+        "priority": 21.53
+       }
+      ],
+      "error": 1.0661
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         471,
+         1621
+        ],
+        "reference": 138.49,
+        "observed": 50.5,
+        "nearby": 60.82,
+        "priority": 55.854
+       },
+       {
+        "point": [
+         346,
+         1686
+        ],
+        "reference": 40.97,
+        "observed": 8.27,
+        "nearby": 11.99,
+        "priority": 24.192
+       },
+       {
+        "point": [
+         528,
+         1557
+        ],
+        "reference": 34.0,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 22.57
+       }
+      ],
+      "error": 1.2597
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         520,
+         1793
+        ],
+        "reference": 10.08,
+        "observed": 0.0,
+        "nearby": 0.35,
+        "priority": 5.642
+       },
+       {
+        "point": [
+         462,
+         1873
+        ],
+        "reference": 7.58,
+        "observed": 0.86,
+        "nearby": 1.66,
+        "priority": 4.089
+       },
+       {
+        "point": [
+         444,
+         1648
+        ],
+        "reference": 8.69,
+        "observed": 2.87,
+        "nearby": 3.25,
+        "priority": 3.818
+       }
+      ],
+      "error": 1.2357
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         479,
+         1597
+        ],
+        "reference": 55.88,
+        "observed": 20.02,
+        "nearby": 24.78,
+        "priority": 11.367
+       },
+       {
+        "point": [
+         541,
+         1657
+        ],
+        "reference": 37.71,
+        "observed": 27.17,
+        "nearby": 30.78,
+        "priority": 4.244
+       },
+       {
+        "point": [
+         517,
+         1770
+        ],
+        "reference": 6.26,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 2.788
+       }
+      ],
+      "error": 1.1189
+     }
+    ]
+   },
+   "前臂光泽": {
+    "rgb": 3.4172215157890435,
+    "tone": 1.5868747560043845,
+    "detail": 1.503189005032375,
+    "p95": 11.333333015441895,
+    "miss": 710,
+    "extra": 59,
+    "noisy": 1,
+    "ref_edges": 1953,
+    "image_edges": 1216,
+    "flat": 74624,
+    "miss_pct": 36.35432667690732,
+    "extra_pct": 4.8519736842105265,
+    "noisy_pct": 0.0013400514579759862,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1532,
+         1446
+        ],
+        "reference": 111.5,
+        "observed": 47.89,
+        "nearby": 53.79,
+        "priority": 28.571
+       },
+       {
+        "point": [
+         1529,
+         1425
+        ],
+        "reference": 59.17,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 25.778
+       },
+       {
+        "point": [
+         1699,
+         1297
+        ],
+        "reference": 41.65,
+        "observed": 2.3,
+        "nearby": 8.05,
+        "priority": 25.318
+       }
+      ],
+      "error": 0.3128
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1597,
+         1530
+        ],
+        "reference": 57.15,
+        "observed": 8.02,
+        "nearby": 13.31,
+        "priority": 27.356
+       },
+       {
+        "point": [
+         1534,
+         1452
+        ],
+        "reference": 76.73,
+        "observed": 0.0,
+        "nearby": 23.45,
+        "priority": 22.364
+       },
+       {
+        "point": [
+         1523,
+         1412
+        ],
+        "reference": 32.09,
+        "observed": 0.0,
+        "nearby": 0.27,
+        "priority": 17.692
+       }
+      ],
+      "error": 0.442
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1527,
+         1427
+        ],
+        "reference": 72.32,
+        "observed": 11.1,
+        "nearby": 17.07,
+        "priority": 34.476
+       },
+       {
+        "point": [
+         1701,
+         1302
+        ],
+        "reference": 50.55,
+        "observed": 0.51,
+        "nearby": 7.86,
+        "priority": 31.902
+       },
+       {
+        "point": [
+         1694,
+         1286
+        ],
+        "reference": 41.63,
+        "observed": 0.0,
+        "nearby": 6.62,
+        "priority": 21.956
+       }
+      ],
+      "error": 0.4033
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1694,
+         1297
+        ],
+        "reference": 56.24,
+        "observed": 7.86,
+        "nearby": 11.46,
+        "priority": 39.834
+       },
+       {
+        "point": [
+         1525,
+         1420
+        ],
+        "reference": 92.25,
+        "observed": 31.41,
+        "nearby": 56.16,
+        "priority": 23.759
+       },
+       {
+        "point": [
+         1524,
+         1392
+        ],
+        "reference": 31.68,
+        "observed": 0.01,
+        "nearby": 1.25,
+        "priority": 21.872
+       }
+      ],
+      "error": 0.6326
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         1580,
+         1530
+        ],
+        "reference": 16.1,
+        "observed": 3.23,
+        "nearby": 5.81,
+        "priority": 7.796
+       },
+       {
+        "point": [
+         1706,
+         1061
+        ],
+        "reference": 9.72,
+        "observed": 0.27,
+        "nearby": 0.35,
+        "priority": 7.374
+       },
+       {
+        "point": [
+         1531,
+         1433
+        ],
+        "reference": 34.87,
+        "observed": 12.72,
+        "nearby": 18.94,
+        "priority": 5.819
+       }
+      ],
+      "error": 0.4962
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         1603,
+         1530
+        ],
+        "reference": 19.03,
+        "observed": 5.94,
+        "nearby": 6.76,
+        "priority": 9.897
+       },
+       {
+        "point": [
+         1685,
+         1079
+        ],
+        "reference": 10.62,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 8.7
+       },
+       {
+        "point": [
+         1637,
+         1406
+        ],
+        "reference": 18.99,
+        "observed": 5.67,
+        "nearby": 7.8,
+        "priority": 7.608
+       }
+      ],
+      "error": 0.6516
+     }
+    ]
+   },
+   "分叉水痕": {
+    "rgb": 3.2600047375275545,
+    "tone": 1.7447442265446649,
+    "detail": 1.4353674986394638,
+    "p95": 10.333333015441895,
+    "miss": 0,
+    "extra": 0,
+    "noisy": 25,
+    "ref_edges": 118,
+    "image_edges": 114,
+    "flat": 12125,
+    "miss_pct": 0.0,
+    "extra_pct": 0.0,
+    "noisy_pct": 0.20618556701030927,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         717,
+         2257
+        ],
+        "reference": 8.88,
+        "observed": 0.04,
+        "nearby": 0.83,
+        "priority": 5.647
+       },
+       {
+        "point": [
+         678,
+         2158
+        ],
+        "reference": 13.82,
+        "observed": 4.01,
+        "nearby": 4.13,
+        "priority": 5.223
+       },
+       {
+        "point": [
+         659,
+         2065
+        ],
+        "reference": 7.34,
+        "observed": 0.01,
+        "nearby": 0.37,
+        "priority": 3.818
+       }
+      ],
+      "error": 0.4275
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         699,
+         2057
+        ],
+        "reference": 21.96,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 14.608
+       },
+       {
+        "point": [
+         692,
+         2060
+        ],
+        "reference": 21.13,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 12.21
+       },
+       {
+        "point": [
+         666,
+         2075
+        ],
+        "reference": 17.67,
+        "observed": 0.0,
+        "nearby": 1.12,
+        "priority": 9.525
+       }
+      ],
+      "error": 0.568
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         717,
+         2258
+        ],
+        "reference": 13.49,
+        "observed": 4.42,
+        "nearby": 5.37,
+        "priority": 4.435
+       },
+       {
+        "point": [
+         700,
+         2261
+        ],
+        "reference": 7.42,
+        "observed": 0.0,
+        "nearby": 0.8,
+        "priority": 4.329
+       },
+       {
+        "point": [
+         678,
+         2160
+        ],
+        "reference": 12.24,
+        "observed": 5.3,
+        "nearby": 6.45,
+        "priority": 3.739
+       }
+      ],
+      "error": 0.4359
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         697,
+         2057
+        ],
+        "reference": 7.41,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 5.298
+       },
+       {
+        "point": [
+         693,
+         2249
+        ],
+        "reference": 12.06,
+        "observed": 5.99,
+        "nearby": 6.18,
+        "priority": 4.449
+       },
+       {
+        "point": [
+         684,
+         2165
+        ],
+        "reference": 10.23,
+        "observed": 5.07,
+        "nearby": 5.77,
+        "priority": 3.368
+       }
+      ],
+      "error": 0.4564
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         717,
+         2251
+        ],
+        "reference": 5.27,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 3.082
+       },
+       {
+        "point": [
+         643,
+         2159
+        ],
+        "reference": 4.05,
+        "observed": 0.49,
+        "nearby": 0.54,
+        "priority": 2.862
+       },
+       {
+        "point": [
+         700,
+         2201
+        ],
+        "reference": 2.08,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 1.515
+       }
+      ],
+      "error": 0.7607
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         690,
+         2239
+        ],
+        "reference": 5.58,
+        "observed": 2.64,
+        "nearby": 2.99,
+        "priority": 1.558
+       }
+      ],
+      "error": 0.2601
+     }
+    ]
+   },
+   "斜前臂": {
+    "rgb": 5.0951838212109015,
+    "tone": 1.7484952781727383,
+    "detail": 2.5371416960689737,
+    "p95": 17.0,
+    "miss": 954,
+    "extra": 11,
+    "noisy": 33,
+    "ref_edges": 3762,
+    "image_edges": 2652,
+    "flat": 58138,
+    "miss_pct": 25.358851674641148,
+    "extra_pct": 0.41478129713423834,
+    "noisy_pct": 0.05676149850356049,
+    "signals": [
+     {
+      "radius": 3,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         745,
+         2029
+        ],
+        "reference": 68.11,
+        "observed": 0.0,
+        "nearby": 5.71,
+        "priority": 38.193
+       },
+       {
+        "point": [
+         873,
+         1992
+        ],
+        "reference": 42.67,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 26.005
+       },
+       {
+        "point": [
+         734,
+         2261
+        ],
+        "reference": 63.67,
+        "observed": 15.86,
+        "nearby": 19.07,
+        "priority": 24.807
+       }
+      ],
+      "error": 0.8235
+     },
+     {
+      "radius": 3,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         744,
+         2033
+        ],
+        "reference": 69.5,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 43.005
+       },
+       {
+        "point": [
+         752,
+         2029
+        ],
+        "reference": 61.39,
+        "observed": 4.13,
+        "nearby": 13.65,
+        "priority": 22.2
+       },
+       {
+        "point": [
+         877,
+         1992
+        ],
+        "reference": 34.64,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 21.156
+       }
+      ],
+      "error": 1.0764
+     },
+     {
+      "radius": 8,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         768,
+         1960
+        ],
+        "reference": 32.09,
+        "observed": 2.94,
+        "nearby": 6.35,
+        "priority": 20.52
+       },
+       {
+        "point": [
+         737,
+         1973
+        ],
+        "reference": 20.75,
+        "observed": 0.0,
+        "nearby": 0.3,
+        "priority": 16.809
+       },
+       {
+        "point": [
+         814,
+         2214
+        ],
+        "reference": 38.92,
+        "observed": 11.14,
+        "nearby": 13.46,
+        "priority": 15.483
+       }
+      ],
+      "error": 0.6696
+     },
+     {
+      "radius": 8,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         886,
+         1986
+        ],
+        "reference": 62.03,
+        "observed": 25.81,
+        "nearby": 25.81,
+        "priority": 28.084
+       },
+       {
+        "point": [
+         941,
+         2145
+        ],
+        "reference": 25.39,
+        "observed": 0.23,
+        "nearby": 0.98,
+        "priority": 20.216
+       },
+       {
+        "point": [
+         990,
+         2022
+        ],
+        "reference": 32.87,
+        "observed": 2.84,
+        "nearby": 5.67,
+        "priority": 20.109
+       }
+      ],
+      "error": 0.8653
+     },
+     {
+      "radius": 21,
+      "sign": "light",
+      "candidates": [
+       {
+        "point": [
+         875,
+         2205
+        ],
+        "reference": 15.05,
+        "observed": 0.0,
+        "nearby": 1.65,
+        "priority": 9.681
+       },
+       {
+        "point": [
+         958,
+         2199
+        ],
+        "reference": 9.9,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 6.853
+       },
+       {
+        "point": [
+         961,
+         2153
+        ],
+        "reference": 9.18,
+        "observed": 0.0,
+        "nearby": 0.54,
+        "priority": 5.505
+       }
+      ],
+      "error": 0.7071
+     },
+     {
+      "radius": 21,
+      "sign": "dark",
+      "candidates": [
+       {
+        "point": [
+         884,
+         1986
+        ],
+        "reference": 36.81,
+        "observed": 20.65,
+        "nearby": 20.79,
+        "priority": 10.569
+       },
+       {
+        "point": [
+         850,
+         2205
+        ],
+        "reference": 12.35,
+        "observed": 0.0,
+        "nearby": 0.12,
+        "priority": 8.022
+       },
+       {
+        "point": [
+         978,
+         2139
+        ],
+        "reference": 9.18,
+        "observed": 0.0,
+        "nearby": 0.0,
+        "priority": 6.816
+       }
+      ],
+      "error": 0.7229
+     }
+    ]
+   }
+  }
+ }
+}

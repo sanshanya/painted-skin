@@ -1,0 +1,879 @@
+{
+ "box": [
+  1007,
+  1290,
+  1270,
+  1630
+ ],
+ "title": "胸前阴影与反射",
+ "events": [
+  {
+   "op": "stroke",
+   "id": "lustre_valley_00",
+   "layer": "lustre_valley",
+   "preset": "airbrush",
+   "color": "#c3a8c4",
+   "opacity": 0.74,
+   "flow": 1.0,
+   "diameter_px": 45.36,
+   "group": "胸前阴影与反射",
+   "intent": "阴影内侧从粉色转向冷紫的底层",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     1026.57,
+     1336.25,
+     0.26,
+     0
+    ],
+    [
+     1054.75,
+     1407.25,
+     0.888,
+     254
+    ],
+    [
+     1092.75,
+     1467.25,
+     0.966,
+     491
+    ],
+    [
+     1145.68,
+     1521.07,
+     0.3,
+     741
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_01",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#ceadc3",
+   "opacity": 0.333,
+   "flow": 1.0,
+   "diameter_px": 20.582,
+   "group": "胸前阴影与反射",
+   "intent": "沿转面的深灰紫半影",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.19,
+   "control_points": [
+    [
+     1037.75,
+     1378.45,
+     0.05,
+     0
+    ],
+    [
+     1058.75,
+     1426.25,
+     0.49,
+     276
+    ],
+    [
+     1085.75,
+     1463.27,
+     0.746,
+     517
+    ],
+    [
+     1116.88,
+     1502.87,
+     0.784,
+     774
+    ],
+    [
+     1149.52,
+     1537.75,
+     0.34,
+     1031
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_02",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#dbb4d4",
+   "opacity": 0.39,
+   "flow": 1.0,
+   "diameter_px": 17.82,
+   "group": "胸前阴影与反射",
+   "intent": "冷色半影覆盖明暗交界的硬斑",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.22,
+   "control_points": [
+    [
+     1043.75,
+     1404.93,
+     0.04,
+     0
+    ],
+    [
+     1066.75,
+     1443.25,
+     0.35,
+     243
+    ],
+    [
+     1090.75,
+     1472.25,
+     0.62,
+     441
+    ],
+    [
+     1122.43,
+     1512.75,
+     0.546,
+     709
+    ],
+    [
+     1142.25,
+     1529.75,
+     0.26,
+     847
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_03",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#e8d4db",
+   "opacity": 0.76,
+   "flow": 1.0,
+   "diameter_px": 64.13,
+   "group": "胸前阴影与反射",
+   "intent": "灰粉色连接肤色暗面",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.19,
+   "control_points": [
+    [
+     1043.02,
+     1395.25,
+     0.098,
+     0
+    ],
+    [
+     1081.57,
+     1411.25,
+     0.83,
+     212
+    ],
+    [
+     1134.62,
+     1435.75,
+     0.998,
+     522
+    ],
+    [
+     1198.75,
+     1458.57,
+     0.3,
+     870
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_04",
+   "layer": "lustre_valley",
+   "preset": "airbrush",
+   "color": "#e8ccd9",
+   "opacity": 0.86,
+   "flow": 1.0,
+   "diameter_px": 94.38,
+   "group": "胸前阴影与反射",
+   "intent": "弧面下半部的环境反光",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     1090.62,
+     1429.28,
+     0.27,
+     0
+    ],
+    [
+     1150.32,
+     1453.43,
+     0.994,
+     210
+    ],
+    [
+     1184.75,
+     1472.25,
+     0.986,
+     340
+    ],
+    [
+     1226.6,
+     1492.73,
+     0.076,
+     494
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_06",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#7b5668",
+   "opacity": 0.63,
+   "flow": 1.0,
+   "diameter_px": 1.985,
+   "group": "胸前阴影与反射",
+   "intent": "下侧贴肤暗线",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     1153.95,
+     1540.68,
+     0.246,
+     0
+    ],
+    [
+     1179.15,
+     1558.0,
+     0.634,
+     166
+    ],
+    [
+     1214.75,
+     1576.75,
+     0.71,
+     367
+    ],
+    [
+     1247.3,
+     1590.2,
+     0.53,
+     556
+    ],
+    [
+     1267.88,
+     1597.05,
+     0.33,
+     672
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_07",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#7d7299",
+   "opacity": 0.847,
+   "flow": 1.0,
+   "diameter_px": 7.29,
+   "group": "胸前阴影与反射",
+   "intent": "衣缘下灰紫的投影",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.89,
+   "control_points": [
+    [
+     1169.43,
+     1554.75,
+     0.05,
+     0
+    ],
+    [
+     1206.77,
+     1579.8,
+     0.54,
+     238
+    ],
+    [
+     1240.97,
+     1598.23,
+     0.62,
+     440
+    ],
+    [
+     1262.25,
+     1605.75,
+     0.044,
+     562
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_08",
+   "layer": "lustre_valley",
+   "preset": "airbrush",
+   "color": "#ffffe3",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 75.02,
+   "group": "胸前阴影与反射",
+   "intent": "上方淡暖的反射晕",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     1174.5,
+     1339.05,
+     0.29,
+     0
+    ],
+    [
+     1208.75,
+     1350.25,
+     0.99,
+     113
+    ],
+    [
+     1227.25,
+     1373.05,
+     0.86,
+     210
+    ],
+    [
+     1245.6,
+     1393.75,
+     0.25,
+     298
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_09",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#fffffd",
+   "opacity": 0.65,
+   "flow": 1.0,
+   "diameter_px": 21.78,
+   "group": "胸前阴影与反射",
+   "intent": "浅色弧光的转面",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.17,
+   "control_points": [
+    [
+     1179.3,
+     1341.2,
+     0.09,
+     0
+    ],
+    [
+     1200.75,
+     1348.25,
+     0.96,
+     111
+    ],
+    [
+     1208.25,
+     1367.75,
+     0.93,
+     213
+    ],
+    [
+     1233.25,
+     1397.75,
+     0.32,
+     418
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_10",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#fffffb",
+   "opacity": 0.62,
+   "flow": 1.0,
+   "diameter_px": 12.1,
+   "group": "胸前阴影与反射",
+   "intent": "沿内侧延伸的窄反光",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.17,
+   "control_points": [
+    [
+     1036.2,
+     1399.8,
+     0.25,
+     0
+    ],
+    [
+     1060.75,
+     1442.25,
+     0.77,
+     261
+    ],
+    [
+     1095.48,
+     1486.7,
+     0.768,
+     557
+    ],
+    [
+     1138.98,
+     1532.0,
+     0.076,
+     885
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_11",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#965a7e",
+   "opacity": 0.383,
+   "flow": 1.0,
+   "diameter_px": 3.376,
+   "group": "胸前阴影与反射",
+   "intent": "内侧水膜边缘的暗点",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.65,
+   "control_points": [
+    [
+     1129.25,
+     1524.18,
+     0.19,
+     0
+    ],
+    [
+     1141.75,
+     1530.25,
+     0.918,
+     60
+    ],
+    [
+     1151.75,
+     1538.4,
+     0.3,
+     124
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_12",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#f9f7fc",
+   "opacity": 0.67,
+   "flow": 1.0,
+   "diameter_px": 2.61,
+   "group": "胸前阴影与反射",
+   "intent": "暗面上的第一段反光",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.66,
+   "control_points": [
+    [
+     1103.42,
+     1490.75,
+     0.104,
+     0
+    ],
+    [
+     1108.8,
+     1494.25,
+     0.704,
+     37
+    ],
+    [
+     1112.3,
+     1500.25,
+     0.078,
+     71
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_13",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#fffafc",
+   "opacity": 0.846,
+   "flow": 1.0,
+   "diameter_px": 2.138,
+   "group": "胸前阴影与反射",
+   "intent": "暗面上第二段反光",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     1130.87,
+     1524.55,
+     0.186,
+     0
+    ],
+    [
+     1136.8,
+     1528.0,
+     0.83,
+     34
+    ],
+    [
+     1144.23,
+     1535.3,
+     0.308,
+     82
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_14",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#cd90a6",
+   "opacity": 0.1,
+   "flow": 1.0,
+   "diameter_px": 3.751,
+   "group": "胸前阴影与反射",
+   "intent": "流到转折处的水线投影",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.39,
+   "control_points": [
+    [
+     1151.38,
+     1370.52,
+     0.25,
+     0
+    ],
+    [
+     1144.52,
+     1404.2,
+     0.904,
+     181
+    ],
+    [
+     1144.48,
+     1446.48,
+     0.88,
+     397
+    ],
+    [
+     1146.57,
+     1481.27,
+     0.866,
+     593
+    ],
+    [
+     1158.75,
+     1521.82,
+     0.28,
+     805
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_15",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#ffe4ef",
+   "opacity": 0.576,
+   "flow": 1.0,
+   "diameter_px": 1.7,
+   "group": "胸前阴影与反射",
+   "intent": "长水线受光极淡的半边",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.61,
+   "control_points": [
+    [
+     1147.25,
+     1395.25,
+     0.3,
+     0
+    ],
+    [
+     1143.82,
+     1421.25,
+     0.73,
+     138
+    ],
+    [
+     1142.43,
+     1453.75,
+     0.582,
+     290
+    ],
+    [
+     1146.62,
+     1482.75,
+     0.256,
+     444
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_16",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#a66271",
+   "opacity": 0.44,
+   "flow": 1.0,
+   "diameter_px": 4,
+   "group": "胸前阴影与反射",
+   "intent": "下垂水珠暗面的反射",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.54,
+   "control_points": [
+    [
+     1154.25,
+     1518.75,
+     0.05,
+     0
+    ],
+    [
+     1156.25,
+     1532.5,
+     0.664,
+     90
+    ],
+    [
+     1151.7,
+     1540.32,
+     0.89,
+     131
+    ],
+    [
+     1159.32,
+     1545.48,
+     0.068,
+     169
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_17",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#f8f8f8",
+   "opacity": 0.73,
+   "flow": 1.0,
+   "diameter_px": 3.267,
+   "group": "胸前阴影与反射",
+   "intent": "水珠尖部细亮边",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     1154.27,
+     1519.25,
+     0.252,
+     0
+    ],
+    [
+     1156.2,
+     1531.7,
+     0.568,
+     53
+    ],
+    [
+     1154.25,
+     1537.75,
+     0.962,
+     84
+    ],
+    [
+     1151.75,
+     1538.75,
+     0.1,
+     105
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_18",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#fff6f3",
+   "opacity": 0.6,
+   "flow": 1.0,
+   "diameter_px": 1.863,
+   "group": "胸前阴影与反射",
+   "intent": "上方小水珠的短亮钩",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     1091.62,
+     1378.23,
+     0.28,
+     0
+    ],
+    [
+     1092.5,
+     1379.25,
+     0.734,
+     19
+    ],
+    [
+     1095.32,
+     1379.25,
+     0.062,
+     35
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_19",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#bd8a9f",
+   "opacity": 0.37,
+   "flow": 1.0,
+   "diameter_px": 2.64,
+   "group": "胸前阴影与反射",
+   "intent": "小水珠下缘深色",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.65,
+   "control_points": [
+    [
+     1197.68,
+     1481.05,
+     0.244,
+     0
+    ],
+    [
+     1201.87,
+     1483.7,
+     0.68,
+     26
+    ],
+    [
+     1202.27,
+     1483.93,
+     0.102,
+     43
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_valley_20",
+   "layer": "lustre_valley",
+   "preset": "taper",
+   "color": "#fff3f4",
+   "opacity": 0.76,
+   "flow": 1.0,
+   "diameter_px": 2.505,
+   "group": "胸前阴影与反射",
+   "intent": "右侧水线收尾的亮边",
+   "tags": [
+    "胸前阴影与反射"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     1222.57,
+     1450.25,
+     0.22,
+     0
+    ],
+    [
+     1224.25,
+     1460.73,
+     0.48,
+     37
+    ],
+    [
+     1228.75,
+     1464.3,
+     0.26,
+     68
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ ]
+}

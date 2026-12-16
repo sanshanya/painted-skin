@@ -1,0 +1,471 @@
+{
+ "box": [
+  628,
+  1967,
+  992,
+  2267
+ ],
+ "title": "斜前臂的分流水迹",
+ "events": [
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_00",
+   "layer": "lustre_wrist",
+   "preset": "airbrush",
+   "color": "#fffaff",
+   "opacity": 0.929,
+   "flow": 1.0,
+   "diameter_px": 54.45,
+   "group": "斜前臂的分流水迹",
+   "intent": "手臂皮肤反光晕",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     741.75,
+     2081.55,
+     0.04,
+     0
+    ],
+    [
+     778.25,
+     2064.25,
+     0.94,
+     141
+    ],
+    [
+     822.25,
+     2047.25,
+     0.954,
+     298
+    ],
+    [
+     863.8,
+     2033.25,
+     0.12,
+     443
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_01",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#c59ba7",
+   "opacity": 0.294,
+   "flow": 1.0,
+   "diameter_px": 5.506,
+   "group": "斜前臂的分流水迹",
+   "intent": "水痕沿低处流向肘弯",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.44,
+   "control_points": [
+    [
+     701.25,
+     2067.25,
+     0.31,
+     0
+    ],
+    [
+     687.45,
+     2099.5,
+     0.89,
+     184
+    ],
+    [
+     679.75,
+     2144.62,
+     0.986,
+     423
+    ],
+    [
+     686.75,
+     2190.25,
+     0.96,
+     673
+    ],
+    [
+     690.1,
+     2237.75,
+     0.83,
+     905
+    ],
+    [
+     696.05,
+     2260.5,
+     0.32,
+     1030
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_02",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#cda6b5",
+   "opacity": 0.366,
+   "flow": 1.0,
+   "diameter_px": 4.719,
+   "group": "斜前臂的分流水迹",
+   "intent": "分流后较细的水柱",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.44,
+   "control_points": [
+    [
+     681.12,
+     2138.8,
+     0.068,
+     0
+    ],
+    [
+     664.25,
+     2167.75,
+     0.93,
+     179
+    ],
+    [
+     657.0,
+     2199.05,
+     0.812,
+     346
+    ],
+    [
+     651.3,
+     2232.57,
+     0.146,
+     519
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_03",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#e4b7c0",
+   "opacity": 0.294,
+   "flow": 1.0,
+   "diameter_px": 8.712,
+   "group": "斜前臂的分流水迹",
+   "intent": "水痕分岔处的三角投影",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.68,
+   "control_points": [
+    [
+     681.5,
+     2134.43,
+     0.258,
+     0
+    ],
+    [
+     678.75,
+     2152.75,
+     0.894,
+     81
+    ],
+    [
+     672.25,
+     2156.82,
+     0.142,
+     121
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_04",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#ffeff9",
+   "opacity": 0.87,
+   "flow": 1.0,
+   "diameter_px": 2.124,
+   "group": "斜前臂的分流水迹",
+   "intent": "分岔内侧的光",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.62,
+   "control_points": [
+    [
+     674.2,
+     2154.25,
+     0.154,
+     0
+    ],
+    [
+     680.23,
+     2161.8,
+     0.816,
+     41
+    ],
+    [
+     681.0,
+     2175.08,
+     0.486,
+     116
+    ],
+    [
+     680.72,
+     2192.18,
+     0.088,
+     205
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_05",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#97648a",
+   "opacity": 0.416,
+   "flow": 1.0,
+   "diameter_px": 4.015,
+   "group": "斜前臂的分流水迹",
+   "intent": "分叉末端压暗",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.49,
+   "control_points": [
+    [
+     651.27,
+     2221.88,
+     0.298,
+     0
+    ],
+    [
+     649.57,
+     2230.0,
+     0.542,
+     40
+    ],
+    [
+     647.88,
+     2231.25,
+     0.194,
+     62
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_06",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#fdf9f9",
+   "opacity": 0.8,
+   "flow": 1.0,
+   "diameter_px": 3.57,
+   "group": "斜前臂的分流水迹",
+   "intent": "左端流光收尾",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     650.43,
+     2218.43,
+     0.148,
+     0
+    ],
+    [
+     649.57,
+     2226.43,
+     0.724,
+     43
+    ],
+    [
+     649.0,
+     2230.55,
+     0.398,
+     60
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_07",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#fcfaff",
+   "opacity": 0.8,
+   "flow": 1.0,
+   "diameter_px": 2.565,
+   "group": "斜前臂的分流水迹",
+   "intent": "右支流下的尾光",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     689.57,
+     2241.75,
+     0.04,
+     0
+    ],
+    [
+     688.82,
+     2255.75,
+     0.676,
+     74
+    ],
+    [
+     692.52,
+     2259.0,
+     0.492,
+     111
+    ],
+    [
+     699.1,
+     2259.68,
+     0.146,
+     135
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_08",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#c99fb4",
+   "opacity": 0.31,
+   "flow": 1.0,
+   "diameter_px": 4.235,
+   "group": "斜前臂的分流水迹",
+   "intent": "细带下第一滴水的背影",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.5,
+   "control_points": [
+    [
+     955.7,
+     1989.5,
+     0.07,
+     0
+    ],
+    [
+     959.7,
+     1982.15,
+     0.83,
+     38
+    ],
+    [
+     963.0,
+     1992.55,
+     0.07,
+     81
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_09",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#fff9f7",
+   "opacity": 0.803,
+   "flow": 1.0,
+   "diameter_px": 2.07,
+   "group": "斜前臂的分流水迹",
+   "intent": "第一滴水下缘的微光",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     960.98,
+     1987.32,
+     0.186,
+     0
+    ],
+    [
+     961.0,
+     1990.48,
+     0.956,
+     12
+    ],
+    [
+     963.0,
+     1987.25,
+     0.132,
+     22
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_wrist_10",
+   "layer": "lustre_wrist",
+   "preset": "taper",
+   "color": "#c0abb6",
+   "opacity": 0.343,
+   "flow": 1.0,
+   "diameter_px": 3.19,
+   "group": "斜前臂的分流水迹",
+   "intent": "下方碎水影",
+   "tags": [
+    "斜前臂的分流水迹"
+   ],
+   "hardness": 0.64,
+   "control_points": [
+    [
+     944.25,
+     2000.43,
+     0.114,
+     0
+    ],
+    [
+     947.0,
+     2000.75,
+     0.894,
+     22
+    ],
+    [
+     949.85,
+     2002.77,
+     0.046,
+     41
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ ]
+}

@@ -1,0 +1,1210 @@
+{
+ "base": "Moon_R62",
+ "operations": [
+  {
+   "op": "delete",
+   "ids": [
+    "s1515",
+    "s1900",
+    "s2865",
+    "seam_glint",
+    "seam_cross",
+    "seam_dark",
+    "seam_cool",
+    "seam_white"
+   ]
+  },
+  {
+   "op": "insert",
+   "after": "R30_0528",
+   "event": {
+    "id": "stream_back",
+    "layer": "detail21",
+    "op": "stroke",
+    "intent": "臂侧阴影的收口",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "银饰"
+    ],
+    "color": "#85819e",
+    "flow": 1.0,
+    "opacity": 0.88,
+    "diameter_px": 13,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      351,
+      1699,
+      0.12
+     ],
+     [
+      362,
+      1723,
+      0.46
+     ],
+     [
+      365,
+      1747,
+      0.8
+     ],
+     [
+      366,
+      1768,
+      0.59
+     ],
+     [
+      369,
+      1778,
+      0.1
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_back",
+   "event": {
+    "id": "stream_link",
+    "layer": "detail21",
+    "op": "stroke",
+    "intent": "银饰上沿灰面延伸至扣环",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "银饰"
+    ],
+    "color": "#595966",
+    "flow": 1.0,
+    "opacity": 0.92,
+    "diameter_px": 5.8,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      343,
+      1738,
+      0.11
+     ],
+     [
+      354,
+      1757,
+      0.68
+     ],
+     [
+      368,
+      1774,
+      0.74
+     ],
+     [
+      381,
+      1785,
+      0.11
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_link",
+   "event": {
+    "id": "stream_deep",
+    "layer": "detail21",
+    "op": "stroke",
+    "intent": "扣环下方的背光面",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "银饰"
+    ],
+    "color": "#312d44",
+    "flow": 1.0,
+    "opacity": 0.78,
+    "diameter_px": 10,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      342,
+      1750,
+      0.17
+     ],
+     [
+      348,
+      1778,
+      0.72
+     ],
+     [
+      356,
+      1800,
+      0.89
+     ],
+     [
+      363,
+      1818,
+      0.36
+     ],
+     [
+      368,
+      1826,
+      0.09
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_deep",
+   "event": {
+    "id": "stream_lower",
+    "layer": "detail21",
+    "op": "stroke",
+    "intent": "下沿暗线在水下仍连续",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "银饰"
+    ],
+    "color": "#271834",
+    "flow": 1.0,
+    "opacity": 0.87,
+    "diameter_px": 2.6,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      334,
+      1778,
+      0.08
+     ],
+     [
+      345,
+      1801,
+      0.73
+     ],
+     [
+      357,
+      1817,
+      0.83
+     ],
+     [
+      372,
+      1833,
+      0.13
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_lower",
+   "event": {
+    "id": "stream_ridge",
+    "layer": "detail21",
+    "op": "stroke",
+    "intent": "金属暗面倾斜的反光",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "银饰"
+    ],
+    "color": "#96899c",
+    "flow": 1.0,
+    "opacity": 0.36,
+    "diameter_px": 7,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      362,
+      1786,
+      0.07
+     ],
+     [
+      368,
+      1807,
+      0.54
+     ],
+     [
+      379,
+      1828,
+      0.76
+     ],
+     [
+      393,
+      1840,
+      0.1
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "create_layer",
+   "id": "layer_stream_body",
+   "name": "水膜 · 罩色与透底",
+   "layer": "stream_body",
+   "after": "join_10"
+  },
+  {
+   "op": "insert",
+   "after": "layer_stream_body",
+   "event": {
+    "id": "stream_cast",
+    "layer": "stream_body",
+    "op": "stroke",
+    "intent": "水膜向右侧投下的冷灰",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#4b5267",
+    "flow": 1.0,
+    "opacity": 0.4,
+    "diameter_px": 4.6,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      360,
+      1713,
+      0.07
+     ],
+     [
+      368,
+      1733,
+      0.52
+     ],
+     [
+      371,
+      1754,
+      0.68
+     ],
+     [
+      371,
+      1773,
+      0.6
+     ],
+     [
+      370,
+      1799,
+      0.58
+     ],
+     [
+      367,
+      1818,
+      0.67
+     ],
+     [
+      366,
+      1839,
+      0.48
+     ],
+     [
+      371,
+      1863,
+      0.68
+     ],
+     [
+      382,
+      1888,
+      0.1
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_cast",
+   "event": {
+    "id": "stream_film",
+    "layer": "stream_body",
+    "op": "stroke",
+    "intent": "跨越灰面，只薄染水色",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#98c0c5",
+    "flow": 1.0,
+    "opacity": 0.18,
+    "diameter_px": 10,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      357,
+      1710,
+      0.07
+     ],
+     [
+      365,
+      1733,
+      0.47
+     ],
+     [
+      366,
+      1756,
+      0.73
+     ],
+     [
+      365,
+      1785,
+      0.74
+     ],
+     [
+      363,
+      1804,
+      0.66
+     ],
+     [
+      360,
+      1823,
+      0.38
+     ],
+     [
+      359,
+      1840,
+      0.09
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_film",
+   "event": {
+    "id": "stream_bend",
+    "layer": "stream_body",
+    "op": "stroke",
+    "intent": "暗面上的窄反射带",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#aabac4",
+    "flow": 1.0,
+    "opacity": 0.26,
+    "diameter_px": 3.4,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      365,
+      1777,
+      0.12
+     ],
+     [
+      364,
+      1791,
+      0.7
+     ],
+     [
+      363,
+      1805,
+      0.52
+     ],
+     [
+      361,
+      1819,
+      0.12
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_bend",
+   "event": {
+    "id": "stream_skin",
+    "layer": "stream_body",
+    "op": "stroke",
+    "intent": "贴着前臂收细的水影",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#566480",
+    "flow": 1.0,
+    "opacity": 0.53,
+    "diameter_px": 4.8,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      366,
+      1826,
+      0.08
+     ],
+     [
+      366,
+      1842,
+      0.68
+     ],
+     [
+      369,
+      1860,
+      0.71
+     ],
+     [
+      377,
+      1879,
+      0.69
+     ],
+     [
+      387,
+      1894,
+      0.57
+     ],
+     [
+      397,
+      1909,
+      0.07
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_skin",
+   "event": {
+    "id": "stream_bloom",
+    "layer": "stream_body",
+    "op": "stroke",
+    "intent": "下方扩散亮部的柔光",
+    "preset": "airbrush",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#e7fbff",
+    "flow": 1.0,
+    "opacity": 0.92,
+    "diameter_px": 26,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      356,
+      1826,
+      0.1
+     ],
+     [
+      355,
+      1842,
+      0.87
+     ],
+     [
+      356,
+      1855,
+      0.99
+     ],
+     [
+      361,
+      1870,
+      0.46
+     ],
+     [
+      366,
+      1878,
+      0.1
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_bloom",
+   "event": {
+    "id": "stream_pool",
+    "layer": "stream_body",
+    "op": "stroke",
+    "intent": "水流下段散开的冷光",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#ddf4f7",
+    "flow": 1.0,
+    "opacity": 0.51,
+    "diameter_px": 12,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      353,
+      1826,
+      0.06
+     ],
+     [
+      352,
+      1843,
+      0.58
+     ],
+     [
+      355,
+      1855,
+      0.8
+     ],
+     [
+      360,
+      1865,
+      0.57
+     ],
+     [
+      365,
+      1876,
+      0.08
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "create_layer",
+   "id": "layer_stream_edge",
+   "name": "水膜 · 边缘反射",
+   "layer": "stream_edge",
+   "after": "stream_pool"
+  },
+  {
+   "op": "insert",
+   "after": "layer_stream_edge",
+   "event": {
+    "id": "stream_lilac",
+    "layer": "stream_edge",
+    "op": "stroke",
+    "intent": "上端偏紫的折光",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#a366a5",
+    "flow": 1.0,
+    "opacity": 0.58,
+    "diameter_px": 2.8,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      369,
+      1736,
+      0.08
+     ],
+     [
+      369,
+      1751,
+      0.88
+     ],
+     [
+      368,
+      1763,
+      0.28
+     ],
+     [
+      368,
+      1775,
+      0.64
+     ],
+     [
+      367,
+      1784,
+      0.08
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_lilac",
+   "event": {
+    "id": "stream_cool",
+    "layer": "stream_edge",
+    "op": "stroke",
+    "intent": "上缘破光的青色边",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#75d29b",
+    "flow": 1.0,
+    "opacity": 0.57,
+    "diameter_px": 2.6,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      364,
+      1743,
+      0.1
+     ],
+     [
+      364,
+      1755,
+      0.52
+     ],
+     [
+      364,
+      1771,
+      0.78
+     ],
+     [
+      364,
+      1778,
+      0.1
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_cool",
+   "event": {
+    "id": "stream_dark",
+    "layer": "stream_edge",
+    "op": "stroke",
+    "intent": "暗紫边穿过金属下沿",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#6c2e79",
+    "flow": 1.0,
+    "opacity": 0.78,
+    "diameter_px": 3.7,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      366,
+      1800,
+      0.08
+     ],
+     [
+      365,
+      1813,
+      0.65
+     ],
+     [
+      362,
+      1824,
+      0.73
+     ],
+     [
+      363,
+      1837,
+      0.64
+     ],
+     [
+      367,
+      1853,
+      0.44
+     ],
+     [
+      369,
+      1862,
+      0.1
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_dark",
+   "event": {
+    "id": "stream_violet",
+    "layer": "stream_edge",
+    "op": "stroke",
+    "intent": "水流右侧的紫色散光",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#ec87f4",
+    "flow": 1.0,
+    "opacity": 0.68,
+    "diameter_px": 2.75,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      365,
+      1809,
+      0.12
+     ],
+     [
+      364,
+      1817,
+      0.86
+     ],
+     [
+      361,
+      1827,
+      0.5
+     ],
+     [
+      363,
+      1842,
+      0.84
+     ],
+     [
+      366,
+      1858,
+      0.65
+     ],
+     [
+      371,
+      1870,
+      0.1
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_violet",
+   "event": {
+    "id": "stream_green",
+    "layer": "stream_edge",
+    "op": "stroke",
+    "intent": "水流左侧的青绿反射",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#5ed595",
+    "flow": 1.0,
+    "opacity": 0.91,
+    "diameter_px": 2.5,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      362,
+      1805,
+      0.11
+     ],
+     [
+      361,
+      1815,
+      0.79
+     ],
+     [
+      358,
+      1825,
+      0.77
+     ],
+     [
+      357,
+      1837,
+      0.18
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_green",
+   "event": {
+    "id": "stream_rim",
+    "layer": "stream_edge",
+    "op": "stroke",
+    "intent": "水流在下方阴影里分出细边",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#9bddd0",
+    "flow": 1.0,
+    "opacity": 0.53,
+    "diameter_px": 2.1,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      350,
+      1825,
+      0.08
+     ],
+     [
+      349,
+      1837,
+      0.61
+     ],
+     [
+      351,
+      1852,
+      0.55
+     ],
+     [
+      357,
+      1866,
+      0.11
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "create_layer",
+   "id": "layer_stream_light",
+   "name": "水膜 · 不连续的镜面高光",
+   "layer": "stream_light",
+   "after": "stream_rim"
+  },
+  {
+   "op": "insert",
+   "after": "layer_stream_light",
+   "event": {
+    "id": "stream_bead",
+    "layer": "stream_light",
+    "op": "stroke",
+    "intent": "凝结的短亮点",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#e4ffff",
+    "flow": 1.0,
+    "opacity": 0.89,
+    "diameter_px": 3.4,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      365,
+      1732,
+      0.11
+     ],
+     [
+      366,
+      1736,
+      0.69
+     ],
+     [
+      367,
+      1739,
+      0.18
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_bead",
+   "event": {
+    "id": "stream_start",
+    "layer": "stream_light",
+    "op": "stroke",
+    "intent": "经过背光皮肤的亮线",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#f3ffff",
+    "flow": 1.0,
+    "opacity": 0.93,
+    "diameter_px": 3.8,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      365,
+      1741,
+      0.09
+     ],
+     [
+      366,
+      1749,
+      0.51
+     ],
+     [
+      367,
+      1757,
+      0.67
+     ],
+     [
+      366,
+      1763,
+      0.08
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_start",
+   "event": {
+    "id": "stream_upper",
+    "layer": "stream_light",
+    "op": "stroke",
+    "intent": "越过金属上缘的一小段反光",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#ffffff",
+    "flow": 1.0,
+    "opacity": 1,
+    "diameter_px": 3.25,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      367,
+      1766,
+      0.09
+     ],
+     [
+      366,
+      1771,
+      0.76
+     ],
+     [
+      366,
+      1776,
+      0.45
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_upper",
+   "event": {
+    "id": "stream_cross",
+    "layer": "stream_light",
+    "op": "stroke",
+    "intent": "金属下沿断开的白芯",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#ffffff",
+    "flow": 1.0,
+    "opacity": 1,
+    "diameter_px": 3.2,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      364,
+      1804,
+      0.06
+     ],
+     [
+      363,
+      1812,
+      0.52
+     ],
+     [
+      361,
+      1820,
+      0.78
+     ],
+     [
+      359,
+      1827,
+      0.69
+     ],
+     [
+      358,
+      1839,
+      0.19
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_cross",
+   "event": {
+    "id": "stream_spray",
+    "layer": "stream_light",
+    "op": "stroke",
+    "intent": "水光在左侧分叉",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#f6ffff",
+    "flow": 1.0,
+    "opacity": 0.86,
+    "diameter_px": 2.9,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      353,
+      1823,
+      0.07
+     ],
+     [
+      353,
+      1832,
+      0.58
+     ],
+     [
+      354,
+      1843,
+      0.74
+     ],
+     [
+      357,
+      1850,
+      0.16
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_spray",
+   "event": {
+    "id": "stream_fan",
+    "layer": "stream_light",
+    "op": "stroke",
+    "intent": "银饰下方反射面渐宽",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#ffffff",
+    "flow": 1.0,
+    "opacity": 0.94,
+    "diameter_px": 7.3,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      359,
+      1825,
+      0.14
+     ],
+     [
+      359,
+      1836,
+      0.61
+     ],
+     [
+      358,
+      1846,
+      0.96
+     ],
+     [
+      357,
+      1858,
+      0.74
+     ],
+     [
+      360,
+      1868,
+      0.12
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_fan",
+   "event": {
+    "id": "stream_trail",
+    "layer": "stream_light",
+    "op": "stroke",
+    "intent": "亮边转入皮肤后收细",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#fffaff",
+    "flow": 1.0,
+    "opacity": 0.95,
+    "diameter_px": 3.7,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      360,
+      1830,
+      0.12
+     ],
+     [
+      360,
+      1842,
+      0.71
+     ],
+     [
+      363,
+      1854,
+      0.81
+     ],
+     [
+      368,
+      1867,
+      0.62
+     ],
+     [
+      375,
+      1880,
+      0.11
+     ]
+    ]
+   },
+   "gap_ms": 450
+  },
+  {
+   "op": "insert",
+   "after": "stream_trail",
+   "event": {
+    "id": "stream_end",
+    "layer": "stream_light",
+    "op": "stroke",
+    "intent": "下游的碎光",
+    "preset": "taper",
+    "group": "左臂银饰与水流",
+    "tags": [
+     "水痕"
+    ],
+    "color": "#eee7fa",
+    "flow": 1.0,
+    "opacity": 0.72,
+    "diameter_px": 2.1,
+    "sample_step_px": 0.75,
+    "control_points": [
+     [
+      375,
+      1885,
+      0.11
+     ],
+     [
+      380,
+      1894,
+      0.59
+     ],
+     [
+      386,
+      1902,
+      0.1
+     ]
+    ]
+   },
+   "gap_ms": 450
+  }
+ ],
+ "notes": "先接好银饰和臂侧底色，再按透色、边缘反射与断续高光叠水痕。"
+}

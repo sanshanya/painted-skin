@@ -1,0 +1,21 @@
+{
+  "events": "runs/B0/events.jsonl",
+  "events_sha256": "6a0436339dcbc190246f7f091892062d922efeabd719a28babbc715b7454c10b",
+  "out": "replay/B0_seed0.png",
+  "width": 647,
+  "height": 1410,
+  "origin": [
+    1080.0,
+    120.0
+  ],
+  "rgba_sha256": "5528fe31716cc3e31a9cb5551e48fd1b62da92a16ee810e55bf39697b81941c5",
+  "png_sha256": "b648e29d3785d1d6f2a9dd26ad1bd65e097cd068067b3b0fe91de379b61d8d66",
+  "png_roundtrip_ok": true,
+  "n_events": 293,
+  "n_strokes": 280,
+  "python": "3.9.6",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "py_hash_seed": "0",
+  "replay_seconds": 0.717,
+  "libmypaint": "472ad88aee9f49863aab6909465a13d28a9f951531a25ba985905e469241c4cb"
+}

@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发影、反光与水痕 · R68</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151e;color:#edf1f6;font:15px/1.55 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:22px}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.row{justify-content:space-between}header{border-bottom:1px solid #39404d;margin-bottom:16px;padding-bottom:16px}
+h1{font-size:23px;letter-spacing:1px;margin:0}b,a{color:#92e4d0}a{text-decoration:none}
+button,select{font:inherit;font-size:14px;background:#212b3b;color:inherit;padding:6px 11px;border:1px solid #414e63;border-radius:7px;cursor:pointer}button[aria-pressed=true]{color:#10281e;background:#92e4d0;border-color:#92e4d0}
+article{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(370px,1fr);gap:32px;margin-top:22px}section,aside{min-width:0}
+figure{margin:13px auto;position:relative;overflow:hidden;touch-action:none;cursor:ew-resize;outline-offset:3px;background:#242e41;--split:50%}
+figure img,figure div{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}figure div{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure i{position:absolute;left:var(--split);width:2px;background:#fff;box-shadow:0 0 4px #0007;height:100%;transform:translateX(-50%)}
+figure i:after{content:"‹  ›";font:21px/36px system-ui;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#15202de3;color:white;border-radius:50%;width:36px}
+figure span{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 2px #122238,0 0 7px #2226;border-radius:50%;width:25px;height:25px;pointer-events:none;background:#e5865114}
+p,small{color:#b3bed0}p{margin:10px 0}h2{font-size:19px;margin:0}h3{font-size:16px;color:#fccb91;margin:18px 0 9px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:6px 1px;text-align:right;border-bottom:1px solid #333f50}th:first-child,td:first-child{text-align:left}th{color:#b5bdd0;font-weight:400}td:last-child{color:#92e4d0}
+select{max-width:100%}label{color:#c8d1e1}summary{cursor:pointer}details{margin-top:15px}#legend{margin-top:10px}
+@media(max-width:850px){article{grid-template-columns:1fr;gap:20px}main{padding:12px}h1{font-size:19px}nav{gap:5px}button,select{font-size:13px;padding:5px 7px}header a{font-size:13px}}
+</style>
+<main><header><h1>发影、反光与水痕 <b>· R68</b></h1><a href="full.html">查看整幅画面 ↗</a></header>
+<nav></nav>
+<article><section><div class="row">
+<label>左图 <select id="left"></select></label><button id="swap">左右互换</button><label>右图 <select id="right"></select></label></div>
+<figure tabindex="0" role="slider" aria-label="左侧画面占比" aria-valuemin="0" aria-valuemax="100"><img id="b" alt=""><div><img id="a" alt=""></div><i></i><span hidden></span></figure>
+<div class="row"><button id="l">只看左图</button><button id="center">居中</button><button id="r">只看右图</button></div>
+<p><small>左右拖动或用方向键调整分界线。点选右侧坐标可标出待检查的位置。</small></p></section>
+<aside><h2></h2>
+<p id="note"></p>
+<table id="metrics"></table>
+<small>对原画的误差，越低越接近。切换下方间距可比较不同大小的亮部与暗部。</small>
+<h3>待检查的明暗变化</h3>
+<div class="row"><select id="ver" aria-label="分析版本"><option>R68</option><option>R67</option></select><select id="sign" aria-label="亮部或暗部"><option value="light">亮部</option><option value="dark">暗部</option></select><select id="size" aria-label="取样间距"><option value="3">3 px · 细线</option><option value="8">8 px · 转折</option><option value="21">21 px · 光晕</option></select><button id="hide">取消标记</button></div>
+<table id="legend"></table>
+<details><summary>如何判断这些点</summary><p>每个位置沿横、竖和两条斜线比较中心与两侧的亮度。中心比两侧都亮时记录亮部，反向记录暗部。数值表示明暗突出程度，单位为 0 至 255 亮度值的差。匹配时允许在附近寻找稍有错位的笔画。</p><p>下表在每一区域、方向与间距中最多列出三处不足。候选点可能来自漏画、边界位置差异或图片颗粒，需对照画面判断。上表色差为 RGB 平均绝对误差，细节差比较局部明暗起伏。</p></details>
+</aside></article></main>
+<script>
+const data=@DATA@,$=s=>document.querySelector(s),f=$('figure'),L=$('#left'),R=$('#right'),pin=$('figure span')
+const notes=['看下颌线外的一小段白色折光，以及水珠里透出的深紫和青绿。','左侧发尖下有小反光和一条很淡的水痕，右侧下颌轮廓上有一滴悬珠。','中心原先圆钝的蓝灰阴影分出两道尖角，仍可比较短尖的长度和锐度。','比较发束下缘暗影的收尖位置和发梢托住的水光。','看两束翘起的发梢与投影之间留出的肤色。','颈带下缘有断开的反光，右侧有一条向下变细的水线。','先柔化两处底层接缝，再补反射晕、细暗线和小亮点。','白色小亮斑和紧靠衣缘的宽反光分开画。','注意阴影从粉色转为灰紫的位置，仍有局部色块。','沿弯曲的淡影观察末端白色反光。','水流下方的暗影将亮边从背景中分离出来。','水线在银带上下分段出现，外缘有断开的亮点。','沿着手臂方向画出宽而浅的亮面，窄反光只在局部出现。','分叉处有浅影，两条水线的末端分别提亮。','比较细带旁边的反射和靠近肘弯的分流水线。']
+let pos=.5,key=Object.keys(data)[0]
+function split(n){pos=Math.min(1,Math.max(0,n));f.style.setProperty('--split',pos*100+'%');f.setAttribute('aria-valuenow',Math.round(pos*100))}
+function move(e){const a=f.getBoundingClientRect();split((e.clientX-a.left)/a.width)}
+f.onpointerdown=e=>{if(e.button===0){f.setPointerCapture(e.pointerId);f.focus({preventScroll:true});move(e)}}
+f.onpointermove=e=>{if(f.hasPointerCapture(e.pointerId))move(e)}
+f.onkeydown=e=>{const v={ArrowLeft:pos-.02,ArrowRight:pos+.02,Home:0,End:1};if(e.key in v){e.preventDefault();split(v[e.key])}}
+$('#l').onclick=()=>split(1);$('#center').onclick=()=>split(.5);$('#r').onclick=()=>split(0);$('#swap').onclick=()=>{let p=L.value;L.value=R.value;R.value=p;images()}
+function images(){
+ const a=data[key],[l,t,r,b]=a.box,ratio=(r-l)/(b-t)
+ f.style.aspectRatio=ratio;f.style.width='min(100%,'+ratio*550+'px)'
+ for(const [el,k] of [[$('#a'),L.value],[$('#b'),R.value]]){el.src=a.imgs[k];el.alt=k+' '+key}
+}
+function stats(){
+ pin.hidden=true
+ const a=data[key],s=a.stats,radius=Number($('#size').value),sign=$('#sign').value,v=$('#ver').value
+ const signal=(ver,pol)=>s[ver].signals.find(d=>d.sign===pol&&d.radius===radius)
+ const row=(label,get)=>'<tr><td>'+label+'</td>'+['R67','R68'].map(n=>'<td>'+get(n).toFixed(3)+'</td>').join('')+'</tr>'
+ $('#metrics').innerHTML='<tr><th>窗口内误差</th><th>R67</th><th>R68</th></tr>'+row('色差',n=>s[n].rgb)+row('细节差',n=>s[n].detail)+row('亮部 · '+radius+' px',n=>signal(n,'light').error)+row('暗部 · '+radius+' px',n=>signal(n,'dark').error)
+ const rows=signal(v,sign).candidates
+ $('#legend').innerHTML='<tr><th>画布坐标</th><th>原画</th><th>'+v+'</th><th>附近最强</th></tr>'+ (rows.length?rows.map(c=>'<tr><td><button>'+c.point.join(', ')+'</button></td><td>'+c.reference+'</td><td>'+c.observed+'</td><td>'+c.nearby+'</td></tr>').join(''):'<tr><td colspan="4">这个尺度没有超过阈值的候选点</td></tr>')
+ const [l,t,r,b]=a.box
+ document.querySelectorAll('#legend button').forEach((el,i)=>el.onclick=()=>{
+   const [x,y]=rows[i].point
+   pin.style.left=100*(x+.5-l)/(r-l)+'%';pin.style.top=100*(y+.5-t)/(b-t)+'%';pin.hidden=false
+   L.value='原画';R.value=v;images()
+ })
+}
+$('#hide').onclick=()=>pin.hidden=true
+for(const s of ['#size','#sign','#ver'])$(s).onchange=stats
+for(const el of [L,R]){for(const v of ['原画','R67','R68'])el.add(new Option(v,v));el.onchange=images}
+L.value='原画';R.value='R68'
+for(const [i,n] of Object.keys(data).entries()){
+ const el=document.createElement('button');el.textContent=n
+ el.onclick=()=>{key=n;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b===el);$('h2').textContent=n;$('#note').textContent=notes[i];images();stats()}
+ $('nav').append(el)
+}
+$('nav button').click()
+</script></html>

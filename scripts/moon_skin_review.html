@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>肤色与边缘 · R67 画笔试验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151e;color:#f0f2f9;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{border-bottom:1px solid #384250;padding-bottom:14px;margin-bottom:18px}h1{font-size:22px;letter-spacing:1px;margin:0}b,a{color:#90e2d0}a{text-decoration:none}
+button,select{color:inherit;font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;background:#222c3b;border:1px solid #404c60;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#90e2d0;color:#10281e;border-color:#90e2d0}
+article{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(350px,1fr);gap:28px;margin-top:20px}
+section,aside{min-width:0}figure{position:relative;aspect-ratio:1;max-width:100%;margin:12px auto;touch-action:none;overflow:hidden;cursor:ew-resize;outline-offset:3px}
+figure img,figure div{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+figure div{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure i{position:absolute;left:var(--split);width:2px;background:white;box-shadow:0 0 4px #0009;height:100%;transform:translateX(-50%)}
+figure i:after{content:"‹  ›";font:20px/36px system-ui;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#15202dde;color:white;border-radius:50%;width:36px}
+small,p,li{color:#b1bed3}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;color:#f9cc9a;margin:16px 0 6px}
+p{margin:9px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #303a48;padding:5px 0;text-align:right}th{font-weight:400;color:#9daec6}th:first-child,td:first-child{text-align:left}
+figure:focus{outline:2px solid #90e2d0}svg{width:100%;display:block;margin-top:14px}summary{cursor:pointer}details{margin:15px 0}td button{font-size:13px;padding:2px 7px}
+@media(max-width:880px){main{padding:14px}article{grid-template-columns:1fr;gap:18px}h1{font-size:19px}button,select{font-size:13px;padding:5px 7px}nav{gap:5px}.row label{max-width:46%}header a{font-size:13px}}
+</style><main>
+<header><h1>肤色与边缘 <b>· R67</b></h1><a href="full.html">整幅与原画对比 ↗</a></header>
+<nav></nav><article><section>
+<div class="row"><label>左 <select aria-label="左图" id="left"></select></label><label>右 <select aria-label="右图" id="right"></select></label></div>
+<figure tabindex="0" role="slider" aria-label="左图占比" aria-valuemin="0" aria-valuemax="100"><img id="b" alt=""><div><img id="a" alt=""></div><i></i></figure>
+<div class="row"><button id="l">只看左图</button><button id="center">居中</button><button id="swap">左右互换</button><button id="r">只看右图</button></div>
+<p><small>拖动或用左右键对比。先切换左图为原画，再看 R66 与 R67 的变化。</small></p>
+</section><aside><h2 id="title"></h2><p id="message"></p><table id="numbers"></table>
+<small>点版本名切换右图。色差为当前窗口各通道的平均绝对误差，越低越好。改动像素以 R66 为基准。</small>
+<div id="section"><h3>斜前臂阴影 · 66 条截线</h3><svg viewBox="0 0 430 171" id="chart"></svg><table id="lines"></table><small>曲线为亮度中位数，放大显示阴影段。跳变是相邻像素亮度差的最大值，越接近原画越好。轮廓误差单独测量。</small></div>
+<details><summary>怎样读这些试画</summary><p>A 为旧画。B 只改早期笔头硬度。C 在绘画末尾回到原图层局部柔化。D 在修改硬度后趁早柔化，再重放后续笔画。E 试用顺着笔迹带色的混色笔。删笔试验去掉了五笔喷笔补色。</p><p>R67 逐区选择笔触，还微调了一笔肤色。所有版本都从笔画渲染。数值用于比较这张画上的几种做法，无法证明原作者用了哪种工具。</p></details>
+</aside></article></main>
+<script>
+const {assets,m}=@DATA@,$=s=>document.querySelector(s),f=$('figure'),L=$('#left'),R=$('#right')
+const names={ref:'原画',A:'A · R66',B:'B · 改硬度',C:'C · 末段模糊',D:'D · 提前柔化',E:'E · 混色',lean:'删五笔试验',final:'R67 · 成画'}
+const notes={shadow:'看粉色亮面转入紫灰阴影的位置。R67 降低了暗面笔头的硬度，略提亮一笔肤色，再沿交界线局部柔化。',slope:'R67 保留了两道细带和外轮廓。试着切换删笔版本，观察阴影里原有的紫色反光。',right:'抬臂背光处的长条分界原来比较硬。先调铺色笔的硬度，再在皮肤层内柔化，之后叠画水痕。',upper:'保留银饰和细小反射，仅在衣物与皮肤底层的交界内侧轻扫一笔。',cheek:'面颊的改动很轻。只对底色层做了柔化，后续发丝仍按原顺序画出。',chin:'这里保留了稍硬的下巴铺色笔，没有增加模糊笔。',neck:'颈带附近的长笔触会影响取样框以外的皮肤。R67 保留了 R66 的画法。'}
+let area='shadow',pos=.5
+function split(n){pos=Math.max(0,Math.min(1,n));f.style.setProperty('--split',pos*100+'%');f.setAttribute('aria-valuenow',Math.round(pos*100))}
+function move(e){let a=f.getBoundingClientRect();split((e.clientX-a.left)/a.width)}
+f.onpointerdown=e=>{if(e.button===0){f.setPointerCapture(e.pointerId);f.focus({preventScroll:true});move(e)}}
+f.onpointermove=e=>{if(f.hasPointerCapture(e.pointerId))move(e)}
+f.onkeydown=e=>{let o={ArrowLeft:pos-.02,ArrowRight:pos+.02,Home:0,End:1};if(e.key in o){e.preventDefault();split(o[e.key])}}
+$('#l').onclick=()=>split(1);$('#center').onclick=()=>split(.5);$('#r').onclick=()=>split(0);$('#swap').onclick=()=>{let k=L.value;L.value=R.value;R.value=k;draw()}
+function lineChart(){
+ const x=i=>34+13.7*i,y=v=>148-(v-170)*1.94
+ let g='<g fill="#a8b7ce" font-size="12">',t='<tr><th>曲线</th><th>跳变</th><th>阴影误差</th><th>轮廓误差</th></tr>'
+ for(const n of [180,200,220,240])g+='<text x="3" y="'+(y(n)+4)+'">'+n+'</text><path stroke="#354156" d="M33 '+y(n)+'h388"/>'
+ g+='<text x="33" y="165">亮面</text><text x="389" y="165">背光</text></g>'
+ for(let [i,key] of [...new Set(['ref',L.value,R.value])].entries()){
+ const a=m.sections[key],c=['#ffce90','#bfadfc','#86e8cf'][i]
+ g+='<polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+a.luma.slice(6,35).map((v,j)=>x(j)+','+y(v)).join(' ')+'"/>'
+ t+='<tr><td style="color:'+c+'">'+names[key]+'</td>'+[a.steep,a.rgb,a.edge].map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'</tr>'
+ }
+ $('#chart').innerHTML=g;$('#lines').innerHTML=t
+}
+function draw(){
+ const a=assets[area], [l,t,r,b]=a.box,ratio=(r-l)/(b-t)
+ f.style.aspectRatio=ratio;f.style.width='min(100%,'+ratio*568+'px)'
+ for(const [img,k] of [[$('#a'),L.value],[$('#b'),R.value]]){img.src=a.images[k];img.alt=names[k]}
+ $('#title').textContent=a.title;$('#message').textContent=notes[area]
+ for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',btn.dataset.key===area)
+ const tab=$('#numbers')
+ tab.innerHTML='<tr><th>右图</th><th>色差</th><th>改动像素</th></tr>'+Object.keys(names).slice(1).map(k=>{
+ const z=m.windows[area][k];return '<tr><td><button aria-pressed="'+(R.value===k)+'" data-key="'+k+'">'+names[k]+'</button></td><td>'+z.rgb.toFixed(3)+'</td><td>'+z.changed.toLocaleString()+'</td></tr>'}).join('')
+ for(const btn of tab.querySelectorAll('button'))btn.onclick=()=>{R.value=btn.dataset.key;draw()}
+ $('#section').hidden=!['slope','shadow'].includes(area);lineChart()
+}
+for(const [k,a] of Object.entries(assets)){let btn=document.createElement('button');btn.textContent=a.title;btn.dataset.key=k;btn.onclick=()=>{area=k;draw()};$('nav').append(btn)}
+for(const select of [L,R]){for(let [k,v] of Object.entries(names))select.add(new Option(v,k));select.onchange=draw}
+L.value='A';R.value='final';split(.5);draw()
+</script></html>

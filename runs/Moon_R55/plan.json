@@ -1,0 +1,187 @@
+{
+ "base": "Moon_R54",
+ "operations": [
+  {
+   "op": "patch",
+   "id": "hand_wings_06",
+   "values": {
+    "control_points": [
+     [
+      1232.406,
+      1837.22,
+      0.532,
+      0.0
+     ],
+     [
+      1273.21,
+      1806.958,
+      1.0,
+      297.0
+     ],
+     [
+      1311.813,
+      1804.0,
+      1.0,
+      559.0
+     ],
+     [
+      1358.0,
+      1800.0,
+      0.075,
+      870.0
+     ]
+    ],
+    "color": "#cbc8dd"
+   }
+  },
+  {
+   "op": "patch",
+   "id": "hand_wings_15",
+   "values": {
+    "control_points": [
+     [
+      1219.392,
+      1861.34,
+      0.055,
+      0.0
+     ],
+     [
+      1243.975,
+      1899.648,
+      1.0,
+      257.0
+     ],
+     [
+      1261.76,
+      1926.829,
+      0.818,
+      517.0
+     ],
+     [
+      1299.0,
+      1945.0,
+      0.14,
+      827.0
+     ]
+    ],
+    "color": "#eee9e8"
+   }
+  },
+  {
+   "op": "patch",
+   "id": "hand_wings_16",
+   "values": {
+    "control_points": [
+     [
+      1227.31,
+      1864.492,
+      0.438,
+      0.0
+     ],
+     [
+      1252.386,
+      1888.95,
+      1.0,
+      276.0
+     ],
+     [
+      1280.175,
+      1926.867,
+      0.911,
+      497.0
+     ],
+     [
+      1302.0,
+      1946.0,
+      0.085,
+      722.0
+     ]
+    ],
+    "color": "#efe6e7",
+    "opacity": 1.0
+   }
+  },
+  {
+   "op": "patch",
+   "id": "hand_extra_wings_30",
+   "values": {
+    "control_points": [
+     [
+      1284.219,
+      1889.546,
+      0.055,
+      0.0
+     ],
+     [
+      1294.538,
+      1911.795,
+      0.66,
+      171.0
+     ],
+     [
+      1296.109,
+      1932.662,
+      0.9,
+      327.0
+     ],
+     [
+      1306.0,
+      1955.0,
+      0.085,
+      472.0
+     ]
+    ],
+    "color": "#efe3e7"
+   }
+  },
+  {
+   "op": "insert",
+   "after": "hand_wings_14",
+   "event": {
+    "id": "hand_reflection",
+    "op": "stroke",
+    "layer": "hand_shadow",
+    "group": "hand_shadow",
+    "intent": "蝶下指根受光",
+    "tags": [
+     "手背与白蝶"
+    ],
+    "preset": "taper",
+    "flow": 1.0,
+    "color": "#efe6e7",
+    "diameter_px": 17.0,
+    "opacity": 0.98,
+    "control_points": [
+     [
+      1292.0,
+      1905.0,
+      0.09,
+      0
+     ],
+     [
+      1301.0,
+      1926.0,
+      0.51,
+      154
+     ],
+     [
+      1306.0,
+      1938.0,
+      0.75,
+      242
+     ],
+     [
+      1310.0,
+      1948.0,
+      0.24,
+      315
+     ]
+    ],
+    "sample_step_px": 0.77,
+    "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+   },
+   "gap_ms": 480
+  }
+ ],
+ "notes": "收回右侧两翼越界的笔尾，在投影层补一笔指根反光。"
+}

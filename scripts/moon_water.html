@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon R63 · 水越过银饰</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#eaf0f9;font:15px/1.65 system-ui,-apple-system,sans-serif}
+main{width:min(100%,1020px);padding:24px;margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #343e4c;padding-bottom:16px;margin-bottom:22px}
+h1,h2,p,figure{margin:0}h1{font-size:24px;letter-spacing:.03em}h2{font-size:18px;font-weight:550}
+small,p{font-size:13px;color:#aab7c7}a{color:#9be7db;text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}aside,section{min-width:0}
+button,select{font:inherit;font-size:14px;color:#dae3f2;background:#202a37;border:1px solid #3c4a5c;padding:6px 12px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:#90d4cb}
+figure{width:100%;max-width:max(365px,calc((100dvh - 216px)*.7));margin:10px auto;cursor:ew-resize;touch-action:pan-y;user-select:none;position:relative;overflow:hidden;border-radius:9px;aspect-ratio:154/220;outline-offset:4px}
+img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#bar{position:absolute;inset:0 auto 0 var(--pos,50%);width:2px;background:#fff;box-shadow:0 0 3px #0009}
+#bar:before{content:"‹ ›";font-weight:bold;position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid white;background:#19202edd;color:white;width:34px;line-height:32px;text-align:center;border-radius:50%}
+#left{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+#layerState{color:#a4efdc;font-weight:500}
+.control{display:flex;align-items:center;gap:12px;padding:15px 4px;border-bottom:1px solid #303b48;cursor:pointer}
+.control:first-of-type{border-top:1px solid #303b48;margin-top:16px}
+.control input{width:20px;height:20px;accent-color:#94dfce;flex-shrink:0}
+.control span{flex:1}.control small{display:block}.control b{font-weight:500}
+.control:has(input:not(:checked)){opacity:.6}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 23px}
+#all{background:#9ce6d4;border-color:#9ce6d4;color:#173337}
+aside p{margin-top:7px}.note{background:#19232f;border-radius:10px;padding:16px;margin-top:22px}
+#show{font-size:13px}#version{width:108px}
+@media(max-width:740px){main{padding:14px}.layout{grid-template-columns:1fr;gap:20px}header{margin-bottom:13px;padding-bottom:10px}h1{font-size:20px}header a{font-size:13px}figure{max-width:min(100%,345px)}.control{padding:10px 3px}}
+</style>
+<main>
+<header><div><small>MOON　/　R63　·　左臂</small><h1>水越过银饰</h1></div><a href="full.html">整幅原画与 R63 ↗</a></header>
+<div class="layout">
+<section>
+<div class="row"><label>左侧　<select id="version" aria-label="左侧对照"><option value="ref">原画</option><option value="old">R62</option><option value="0">银饰底图</option></select></label><span id="layerState" aria-live="polite"></span></div>
+<figure tabindex="0" id="swipe" role="slider" aria-label="左图占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+<img id="right" alt="R63 画笔重放"><img id="left" alt="原画"><div id="bar"></div>
+</figure>
+<div class="row"><p>拖动分界线，或按 ← →</p><button id="show">只看右图</button></div>
+</section>
+<aside>
+<div class="row"><h2>水痕分层</h2><small id="count"></small></div>
+<p>切换右图的水痕笔触。银饰和皮肤始终保留。</p>
+<label class="control"><input type="checkbox" checked><span><b>水膜与透色</b><small>薄薄的冷色穿过银饰暗面，在下方逐渐散开。</small></span></label>
+<label class="control"><input type="checkbox" checked><span><b>边缘反射</b><small>水流两侧的青紫色细线随转折改变宽度。</small></span></label>
+<label class="control"><input type="checkbox" checked><span><b>断续高光</b><small>上沿的小亮点、下沿的白芯和流向皮肤的细光。</small></span></label>
+<div class="controls"><button id="dry">银饰底图</button><button id="light">仅加高光</button><button id="all">全部叠上</button></div>
+<div class="note"><h2>看一下暗面</h2><p>试试“仅加高光”，再点“全部叠上”。观察上下两段白光之间的区域，水流经过时，银饰的底色和轮廓仍能透出来。</p><p>八种组合均来自同一份画笔记录。页面只切换预先重放的结果。</p></div>
+</aside></div>
+</main>
+<script>
+const panels=@PANELS@;
+const $=id=>document.getElementById(id),f=$('swipe'),boxes=[...document.querySelectorAll('.control input')];
+const initial=.15;let ratio=initial;
+function move(value){
+ ratio=Math.max(0,Math.min(1,value));f.style.setProperty('--pos',ratio*100+'%');
+ f.setAttribute('aria-valuenow',Math.round(100*ratio));
+ $('show').textContent=ratio===0?'恢复对比':'只看右图';
+ $('bar').style.visibility=ratio===0||ratio===1?'hidden':'visible';
+}
+function src(id,k){$(id).src='data:image/png;base64,'+panels[k]}
+function update(){
+ const key=boxes.reduce((bits,x,i)=>bits+(x.checked?1<<i:0),0);
+ src('right',key);
+ $('count').textContent=boxes.filter(x=>x.checked).length+' / 3 层';
+ $('layerState').textContent=key===7?'右侧　R63':key===0?'右侧　银饰底图':'右侧　R63 分层';
+ if(ratio>.34)move(initial);
+}
+function set(bits){boxes.forEach((x,i)=>x.checked=Boolean(bits&(1<<i)));update()}
+boxes.forEach(x=>x.onchange=update);
+$('dry').onclick=()=>set(0);$('light').onclick=()=>set(4);$('all').onclick=()=>set(7);
+$('show').onclick=()=>move(ratio===0 ? initial : 0);
+$('version').onchange=()=>{src('left',$('version').value);$('left').alt=$('version').selectedOptions[0].text;if(!ratio)move(initial)};
+function point(e){const b=f.getBoundingClientRect();move((e.clientX-b.left)/b.width)}
+f.onpointerdown=e=>{if(e.isPrimary&&e.button===0){f.setPointerCapture(e.pointerId);f.focus({preventScroll:true});point(e)}};
+f.onpointermove=e=>{if(f.hasPointerCapture(e.pointerId))point(e)};
+f.onkeydown=e=>{const v={ArrowLeft:ratio-.02,ArrowRight:ratio+.02,Home:0,End:1};if(Object.hasOwn(v,e.key)){e.preventDefault();move(v[e.key])}};
+$('version').onchange();update();move(initial);
+</script></html>

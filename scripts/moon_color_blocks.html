@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色差区块 · 原画与 R56</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:22px auto;background:#10151e;color:#ebeff9;font:15px/1.6 system-ui;font-variant-numeric:tabular-nums;padding:0 14px}h1{font-size:22px;margin:0}p{color:#b0bbd3;margin:8px 0 14px}button,select{font:inherit;color:#edf4ff;background:#243046;border:1px solid #46526e;border-radius:7px;padding:5px 9px;cursor:pointer}nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}canvas{display:block;width:100%;margin:5px 0;cursor:crosshair;border-radius:6px}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:6px 10px;border-bottom:1px solid #303b51}th{color:#b7c8e8;font-weight:500}td:first-child,th:first-child{text-align:left}tr.active{background:#22374b;color:#8ceae1}tbody tr{cursor:pointer}strong{color:#9de6ee}article{overflow:auto}small{color:#b0bbd3} @media(max-width:680px){body{padding:0 6px;font-size:13px}section{gap:4px}td,th{padding:4px;white-space:nowrap}table{font-size:12px}}
+</style>
+<h1>同一块颜色，换个尺度看</h1>
+<p>点图取样，点表格换窗口。右图青色表示重画偏暖，橙色表示重画偏冷，越亮代表红蓝偏差越大。</p>
+<nav><button id="tip">银饰亮面</button><button id="skin">旁边皮肤</button><button id="prev">上一块</button><button id="next">下一块</button><select id="list" aria-label="全图按面积排名"></select></nav>
+<section><div>原画<canvas></canvas></div><div>R56<canvas></canvas></div><div>红蓝偏差<canvas></canvas></div></section>
+<strong id="sample"></strong>
+<article><table><thead><tr><th>窗口</th><th>RGB 绝对误差</th><th>ΔR</th><th>ΔG</th><th>ΔB</th><th>色偏幅度</th><th>一致度</th></tr></thead><tbody></tbody></table></article>
+<p>各通道取原画减 R56。色偏幅度取三个通道平均差中最大与最小的差值。一致度用色偏幅度除以逐像素色偏幅度的平均值。接近 100% 表示附近像素的偏色方向一致。</p>
+<small id="rule"></small>
+<script>
+const data=/*DATA*/, $=q=>document.querySelector(q),cs=[...document.querySelectorAll('canvas')],s=$('#list'),W=1727,H=2428,N=129,K=3;
+let x=410,y=1812,l,t,n=9,buf=[],sel=14;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+data.rows.forEach(([x,y,count],i)=>s.add(new Option('第 '+(i+1)+' 块 · '+count+' 个点',i)));
+$('#rule').textContent='全图以 9 × 9 窗口逐像素扫描。试用色偏幅度大于 18 且一致度大于 80% 的条件，合并八邻域相连的点，保留至少 25 个点的区域，共 '+data.rows.length+' 块，按面积降序排列。排名只表示连续偏色覆盖范围，不代表物体分类或绘画优先级。右图用 ΔB 减 ΔR 显示偏色的一种方向，表格和排序使用全部三个通道。';
+function draw(){
+ const m=document.createElement('canvas');m.width=m.height=N;const g=m.getContext('2d'),heat=g.createImageData(N,N);
+ let a=buf[0],b=buf[1];
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+ let k=4*((j+t)*W+l+i),v=a[k+2]-b[k+2]-a[k]+b[k],f=Math.min(1,Math.abs(v)/42);
+ heat.data.set(v>0?[16+24*f,21+207*f,32+205*f,255]:[16+237*f,21+122*f,32+10*f,255],4*(N*j+i))
+ }
+ g.putImageData(heat,0,0);
+ cs.forEach((c,i)=>{c.width=c.height=N*K;let ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+ if(i<2)ctx.drawImage(ims[i],l,t,N,N,0,0,N*K,N*K);else ctx.drawImage(m,0,0,N*K,N*K);
+ for(const [color,w]of [['#061123',4],['#ffdd67',2]]){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.strokeRect((x-l-n/2+.5)*K,(y-t-n/2+.5)*K,n*K,n*K)}});
+ $('#sample').textContent='采样坐标  ('+x+', '+y+')　·　黄色框为 '+n+' × '+n;
+ $('tbody').innerHTML='';
+ for(const side of [5,9,17,33,65,129]){
+ let d=[0,0,0],mae=0,amp=0,r=(side-1)/2;
+ if(x<r||y<r||x>=W-r||y>=H-r)continue;
+ for(let j=y-r;j<=y+r;j++)for(let i=x-r;i<=x+r;i++){
+ let k=4*(j*W+i),v=[a[k]-b[k],a[k+1]-b[k+1],a[k+2]-b[k+2]];
+ for(let h=0;h<3;h++){d[h]+=v[h];mae+=Math.abs(v[h])}
+ amp+=Math.max(...v)-Math.min(...v)}
+ let z=Math.max(...d)-Math.min(...d),tr=document.createElement('tr'),count=side*side;
+ tr.innerHTML=[side+' × '+side,(mae/(3*count)).toFixed(1),...d.map(v=>(v/count).toFixed(1)),(z/count).toFixed(1),(amp?100*z/amp:0).toFixed(1)+'%'].map(v=>'<td>'+v+'</td>').join('');
+ tr.className=side===n?'active':'';tr.onclick=()=>{n=side;draw()};$('tbody').appendChild(tr)}
+}
+function jump(i,px,py){sel=i;s.value=i;x=px??data.rows[i][0];y=py??data.rows[i][1];l=clamp(x-64,0,W-N);t=clamp(y-64,0,H-N);n=9;draw()}
+let ims=data.images.map(src=>{let im=new Image();im.src=src;return im});
+Promise.all(ims.map(im=>im.decode())).then(()=>{
+ buf=ims.map(im=>{let c=document.createElement('canvas');c.width=W;c.height=H;let g=c.getContext('2d');g.drawImage(im,0,0);return g.getImageData(0,0,W,H).data});
+ jump(14,410,1812);s.onchange=()=>jump(+s.value);$('#tip').onclick=()=>jump(14,410,1812);$('#skin').onclick=()=>{jump(14,442,1811);s.selectedIndex=-1};
+ $('#prev').onclick=()=>jump((sel+data.rows.length-1)%data.rows.length);$('#next').onclick=()=>jump((sel+1)%data.rows.length);
+ cs.forEach(c=>c.onclick=e=>{let b=c.getBoundingClientRect();x=l+clamp(Math.floor((e.clientX-b.left)*N/b.width),0,N-1);y=t+clamp(Math.floor((e.clientY-b.top)*N/b.height),0,N-1);s.selectedIndex=-1;n=9;draw()})
+})
+</script></html>

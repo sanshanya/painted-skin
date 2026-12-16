@@ -1,0 +1,545 @@
+{
+ "box": [
+  702,
+  1082,
+  1044,
+  1283
+ ],
+ "title": "锁骨反光与水迹",
+ "events": [
+  {
+   "op": "stroke",
+   "id": "lustre_collar_00",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#626788",
+   "opacity": 0.47,
+   "flow": 1.0,
+   "diameter_px": 12.1,
+   "group": "锁骨反光与水迹",
+   "intent": "颈带下缘的紫灰投影",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.56,
+   "control_points": [
+    [
+     725.75,
+     1112.75,
+     0.05,
+     0
+    ],
+    [
+     767.75,
+     1103.68,
+     0.81,
+     226
+    ],
+    [
+     799.6,
+     1104.25,
+     0.956,
+     401
+    ],
+    [
+     818.25,
+     1115.25,
+     0.05,
+     526
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_01",
+   "layer": "lustre_collar",
+   "preset": "airbrush",
+   "color": "#bd959f",
+   "opacity": 0.7,
+   "flow": 1.0,
+   "diameter_px": 30,
+   "group": "锁骨反光与水迹",
+   "intent": "锁骨上方暗面",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     731.25,
+     1161.75,
+     0.26,
+     0
+    ],
+    [
+     754.25,
+     1140.25,
+     0.948,
+     97
+    ],
+    [
+     781.25,
+     1134.25,
+     0.86,
+     190
+    ],
+    [
+     817.25,
+     1138.75,
+     0.09,
+     310
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_02",
+   "layer": "lustre_collar",
+   "preset": "airbrush",
+   "color": "#fffffa",
+   "opacity": 0.86,
+   "flow": 1.0,
+   "diameter_px": 29.04,
+   "group": "锁骨反光与水迹",
+   "intent": "锁骨高处的柔光",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     741.25,
+     1190.8,
+     0.32,
+     0
+    ],
+    [
+     760.25,
+     1182.25,
+     0.998,
+     69
+    ],
+    [
+     788.7,
+     1174.33,
+     0.51,
+     167
+    ],
+    [
+     830.25,
+     1167.4,
+     0.04,
+     309
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_03",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#ecf2fd",
+   "opacity": 0.929,
+   "flow": 1.0,
+   "diameter_px": 7.29,
+   "group": "锁骨反光与水迹",
+   "intent": "颈带下透出的浅白水膜",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.41,
+   "control_points": [
+    [
+     770.15,
+     1103.75,
+     0.33,
+     0
+    ],
+    [
+     789.48,
+     1103.2,
+     0.862,
+     95
+    ],
+    [
+     812.43,
+     1106.3,
+     0.69,
+     227
+    ],
+    [
+     840.25,
+     1100.25,
+     0.05,
+     375
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_04",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#a09bb2",
+   "opacity": 0.603,
+   "flow": 1.0,
+   "diameter_px": 1.871,
+   "group": "锁骨反光与水迹",
+   "intent": "水膜下的冷色折线",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     781.82,
+     1103.32,
+     0.056,
+     0
+    ],
+    [
+     809.75,
+     1110.82,
+     0.53,
+     145
+    ],
+    [
+     829.87,
+     1110.7,
+     0.85,
+     266
+    ],
+    [
+     852.58,
+     1102.25,
+     0.25,
+     389
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_05",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#fffbff",
+   "opacity": 0.8,
+   "flow": 1.0,
+   "diameter_px": 3.208,
+   "group": "锁骨反光与水迹",
+   "intent": "水面一道上挑亮边",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     799.37,
+     1096.25,
+     0.05,
+     0
+    ],
+    [
+     814.25,
+     1094.25,
+     0.676,
+     95
+    ],
+    [
+     827.25,
+     1090.52,
+     0.586,
+     167
+    ],
+    [
+     835.25,
+     1086.25,
+     0.06,
+     214
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_06",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#fafafd",
+   "opacity": 0.851,
+   "flow": 1.0,
+   "diameter_px": 3.751,
+   "group": "锁骨反光与水迹",
+   "intent": "最下方的白色反光",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     779.62,
+     1105.05,
+     0.27,
+     0
+    ],
+    [
+     796.58,
+     1105.55,
+     0.628,
+     89
+    ],
+    [
+     819.02,
+     1108.75,
+     0.93,
+     206
+    ],
+    [
+     836.75,
+     1106.75,
+     0.266,
+     291
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_07",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#d9b7c3",
+   "opacity": 0.271,
+   "flow": 1.0,
+   "diameter_px": 4.356,
+   "group": "锁骨反光与水迹",
+   "intent": "向锁骨流下的浅水线",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.5,
+   "control_points": [
+    [
+     1041.75,
+     1178.75,
+     0.25,
+     0
+    ],
+    [
+     1022.75,
+     1188.75,
+     0.82,
+     113
+    ],
+    [
+     1009.75,
+     1202.75,
+     0.648,
+     214
+    ],
+    [
+     1004.75,
+     1214.73,
+     0.8,
+     292
+    ],
+    [
+     998.25,
+     1216.7,
+     0.058,
+     314
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_08",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#fffbfc",
+   "opacity": 0.893,
+   "flow": 1.0,
+   "diameter_px": 2.79,
+   "group": "锁骨反光与水迹",
+   "intent": "水线末端小白点",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     1001.0,
+     1213.63,
+     0.268,
+     0
+    ],
+    [
+     1003.0,
+     1216.0,
+     0.882,
+     19
+    ],
+    [
+     1007.98,
+     1215.75,
+     0.06,
+     40
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_09",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#c89390",
+   "opacity": 0.18,
+   "flow": 1.0,
+   "diameter_px": 4.356,
+   "group": "锁骨反光与水迹",
+   "intent": "饰物上方水迹的淡影",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.53,
+   "control_points": [
+    [
+     767.13,
+     1254.7,
+     0.048,
+     0
+    ],
+    [
+     794.7,
+     1253.88,
+     0.646,
+     147
+    ],
+    [
+     816.52,
+     1255.25,
+     0.772,
+     274
+    ],
+    [
+     842.75,
+     1254.55,
+     0.94,
+     395
+    ],
+    [
+     873.75,
+     1254.7,
+     0.29,
+     558
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_10",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#fef3f3",
+   "opacity": 0.63,
+   "flow": 1.0,
+   "diameter_px": 2.205,
+   "group": "锁骨反光与水迹",
+   "intent": "水迹横向拉长的亮边",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     835.28,
+     1254.25,
+     0.22,
+     0
+    ],
+    [
+     851.75,
+     1257.0,
+     0.482,
+     84
+    ],
+    [
+     862.0,
+     1259.0,
+     0.964,
+     148
+    ],
+    [
+     867.52,
+     1257.25,
+     0.114,
+     185
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_collar_11",
+   "layer": "lustre_collar",
+   "preset": "taper",
+   "color": "#fffaff",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 6.655,
+   "group": "锁骨反光与水迹",
+   "intent": "靠近衣缘的椭圆高光",
+   "tags": [
+    "锁骨反光与水迹"
+   ],
+   "hardness": 0.43,
+   "control_points": [
+    [
+     711.45,
+     1258.05,
+     0.28,
+     0
+    ],
+    [
+     719.5,
+     1255.0,
+     0.872,
+     28
+    ],
+    [
+     725.6,
+     1254.0,
+     0.71,
+     66
+    ],
+    [
+     733.75,
+     1254.87,
+     0.26,
+     103
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ ]
+}

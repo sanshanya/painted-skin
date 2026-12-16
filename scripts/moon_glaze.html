@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>银饰上的水膜 · R64</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#e8edf5;font:15px/1.6 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px 24px 42px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{border-bottom:1px solid #323c49;margin-bottom:20px;padding-bottom:15px}
+h1,h2,p,figure{margin:0}h1{font-size:24px;letter-spacing:.04em}h2{font-size:17px}a{color:#91e1d0;text-decoration:none}small,p{font-size:13px;color:#a7b5c8}
+.layout{display:grid;grid-template-columns:1.08fr 1fr;gap:32px}section,aside{min-width:0}
+button,select{font:inherit;font-size:14px;background:#1b2431;color:inherit;border-radius:8px;border:1px solid #3a4659;padding:6px 10px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{border-color:#8be1cb;color:#aef2e1;background:#173535}
+figure{max-width:100%;margin:10px auto;position:relative;aspect-ratio:46/58;width:min(100%,470px);overflow:hidden;border-radius:9px;cursor:ew-resize;touch-action:pan-y;user-select:none}
+img{position:absolute;pointer-events:none;max-width:none}#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#bar{position:absolute;left:var(--pos);height:100%;width:2px;background:white;box-shadow:0 0 4px #0008}
+#bar:after{content:"‹ ›";position:absolute;top:45%;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;background:#172333dd;text-align:center;line-height:30px;width:31px;font-weight:650}
+#spot{position:absolute;border-radius:50%;width:13px;height:13px;border:2px solid #fdcb83;box-shadow:0 0 0 1px #111b;transform:translate(-50%,-50%);pointer-events:none}
+figure[data-mode=pick]{cursor:crosshair}aside p{margin:6px 0 10px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.options button{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;font-size:13px;padding:10px}
+.options b{font-weight:630;font-size:16px}.options button[aria-pressed=true] b{color:#aef2e1}
+article{border-top:1px solid #354155;padding-top:16px;margin-top:20px}
+nav{justify-content:flex-start;margin-top:8px}#location{font:13px ui-monospace,monospace;color:#ffcf89}
+table{width:100%;border-collapse:collapse;margin:9px 0}td,th{border-bottom:1px solid #273342;text-align:right;padding:6px 0}th{font-weight:500;color:#aab8cd;font-size:13px}td{font:14px ui-monospace,monospace}td:first-child,th:first-child{text-align:left;font:13px system-ui,sans-serif}
+td i{display:inline-block;width:17px;height:17px;vertical-align:middle;border:1px solid #ffffff33;border-radius:4px;margin-right:6px}
+#caption{color:#aef2e1;font-size:13px}.hint{margin-top:7px}.right{font-size:13px}
+@media(max-width:800px){main{padding:14px}.layout{grid-template-columns:1fr;gap:17px}header{margin-bottom:14px}figure{width:min(100%,370px)}button,select{padding:5px 8px}h1{font-size:21px}.options button{padding:7px;font-size:12px}.options b{font-size:14px}}
+</style>
+<main>
+<header><div><small>MOON　/　R64　·　左臂银饰</small><h1>水膜下的银灰色</h1></div><a href="full.html">整幅原画与 R64 ↗</a></header>
+<div class="layout"><section>
+<div class="row"><label>左图 <select id="reference"><option value="ref">原画</option><option value="R63">R63</option><option value="base64">R64 底图</option><option value="water">只调水色</option></select></label>
+<span id="caption">右图　R64</span></div>
+<figure tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="左图占比" id="view">
+<img id="right" alt="试画"><img id="left" alt="原画"><div id="bar"></div><div id="spot" hidden></div></figure>
+<div class="row"><button id="scale">看整段水流</button><button id="pick" aria-pressed="false">点图取色</button><button id="solo">只看右图</button></div>
+<p class="hint" id="help">拖动分界线或按 ← → 键。用「点图取色」查看对应位置。</p>
+</section>
+<aside>
+<h2>分开检查底色和水层</h2>
+<p>点击任一组合切换右图。数字是同一块 20 × 28 像素暗面的 RGB 平均绝对误差，越低越接近原画。</p>
+<div class="options" id="choices"></div>
+<nav><button id="dry">关闭水层</button><button id="color">只调水色</button><button id="reset">原画对 R64</button></nav>
+<p id="measure"></p>
+<article>
+<div class="row"><h2>同一点的颜色</h2><span id="location"></span></div>
+<nav><button data-pt="364,1794">水膜中央</button><button data-pt="372,1792">右缘冷光</button><button data-pt="362,1813">白色反光</button></nav>
+<table><thead><tr><th>原始像素</th><th>R63</th><th>R64</th></tr></thead><tbody id="values"></tbody></table>
+<p>取色表始终比较两版存档。覆盖色来自三个水层单独合成的结果。有效不透明度包含压力、笔缘和多笔重叠的影响。</p>
+</article>
+</aside></div></main>
+<script>
+const data=@IMAGES@,water=@WATER@,mae=@MAE@;
+const $=id=>document.getElementById(id),f=$('view'),pixels={};
+const names={R63:'旧底＋旧水',oldNew:'旧底＋新水',newOld:'新底＋旧水',R64:'新底＋新水'};
+const short={R63:'R63',R64:'R64',oldNew:'旧底＋新水',newOld:'新底＋旧水',water:'只调水色',base63:'R63 底图',base64:'R64 底图'};
+let right='R64',ratio=.29,picking=false,whole=false,x=364,y=1794;
+const crop=()=>whole?[0,0,64,150]:[10,42,46,58];
+const url=k=>'data:image/png;base64,'+data[k];
+function position(v){
+ ratio=Math.min(1,Math.max(0,v));const [l,t,w,h]=crop();
+ f.style.setProperty('--pos',100*ratio+'%');f.style.setProperty('--cut',(l+ratio*w)/64*100+'%');
+ $('bar').hidden=ratio===0||ratio===1||picking;
+ f.setAttribute('aria-valuenow',Math.round(100*ratio));$('solo').textContent=ratio?'只看右图':'恢复比较'
+}
+function display(){
+ const [l,t,w,h]=crop();f.style.aspectRatio=w+'/'+h;f.style.maxWidth=whole?'265px':'100%';
+ for(const el of document.images)Object.assign(el.style,{width:100*64/w+'%',height:100*150/h+'%',left:-l/w*100+'%',top:-t/h*100+'%'});
+ $('left').src=url($('reference').value);$('right').src=url(right);$('caption').textContent='右图　'+short[right];
+ $('measure').textContent='当前右图误差 '+mae[right].toFixed(2)+(right==='water'?'，沿用 R63 笔形，试算水层用色和不透明度。':'。');
+ $('scale').textContent=whole?'放大暗面':'看整段水流';
+ $('dry').textContent=right.startsWith('base')?'恢复水层':'关闭水层';
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',b.dataset.key===right);
+ position(ratio);sample()
+}
+let lastWet='R64';
+function choose(k){if(!k.startsWith('base'))lastWet=k;right=k;if(ratio===1)ratio=.29;display()}
+for(const [key,label] of Object.entries(names)){
+ const b=document.createElement('button');b.dataset.key=key;b.innerHTML=label+' <b>'+mae[key].toFixed(2)+'</b>';
+ b.onclick=()=>choose(key);$('choices').appendChild(b)
+}
+$('reference').onchange=()=>{if(!ratio)ratio=.29;display()};
+$('dry').onclick=()=>choose(right.startsWith('base')?lastWet:['R64','newOld'].includes(right)?'base64':'base63');
+$('color').onclick=()=>choose('water');
+$('solo').onclick=()=>position(ratio?0:.29);
+$('scale').onclick=()=>{whole=!whole;display()};
+function mode(on){picking=on;f.dataset.mode=on?'pick':'drag';$('pick').setAttribute('aria-pressed',on);
+ $('pick').textContent=on?'返回拖条':'点图取色';$('help').textContent=on?'点击图中任一点或按方向键移动取色环。':'拖动分界线或按 ← → 键。用「点图取色」查看对应位置。';position(ratio);sample()}
+$('pick').onclick=()=>mode(!picking);
+$('reset').onclick=()=>{$('reference').value='ref';ratio=.29;whole=false;mode(false);choose('R64')};
+function sample(){
+ const [l,t,w,h]=crop();
+ if(x<336+l||x>=336+l+w||y<1725+t||y>=1725+t+h){x=364;y=1794}
+ const s=$('spot');s.hidden=!picking;s.style.left=100*(x-336-l+.5)/w+'%';s.style.top=100*(y-1725-t+.5)/h+'%';
+ $('location').textContent='('+x+', '+y+')';
+ if(!pixels.ready)return;
+ const start=((y-1725)*64+x-336)*4;
+ const get=k=>pixels[k].slice(start,start+4);
+ function cell(k){const p=get(k);if(!p[3])return '—';
+ const col='#'+Array.from(p.slice(0,3),n=>n.toString(16).padStart(2,'0')).join('');
+ return '<i style="background:'+col+'"></i>'+col}
+ const rows=[['金属或皮肤底色','base'],['水层覆盖色','wet'],['有效不透明度','alpha'],['最终颜色','R'],['原画','ref']];
+ $('values').innerHTML=rows.map(([title,k])=>'<tr><td>'+title+'</td>'+['63','64'].map(v=>'<td>'+(k==='alpha'?(get('wet'+v)[3]*100/255).toFixed(1)+'%':cell(k==='ref'?k:k+v))+'</td>').join('')+'</tr>').join('')
+}
+for(const b of document.querySelectorAll('[data-pt]'))b.onclick=()=>{[x,y]=b.dataset.pt.split(',').map(Number);mode(true)};
+function move(e){
+ const a=f.getBoundingClientRect();if(!picking)return position((e.clientX-a.left)/a.width);
+ const [l,t,w,h]=crop();
+ x=336+l+Math.min(w-1,Math.max(0,Math.floor((e.clientX-a.left)*w/a.width)));
+ y=1725+t+Math.min(h-1,Math.max(0,Math.floor((e.clientY-a.top)*h/a.height)));sample()
+}
+f.onpointerdown=e=>{if(e.isPrimary&&e.button===0){f.setPointerCapture(e.pointerId);f.focus({preventScroll:true});move(e)}};
+f.onpointermove=e=>{if(f.hasPointerCapture(e.pointerId))move(e)};
+f.onkeydown=e=>{if(picking&&e.key.startsWith('Arrow')){
+ const [l,t,w,h]=crop();x=Math.max(336+l,Math.min(335+l+w,x+(e.key==='ArrowRight')-(e.key==='ArrowLeft')));
+ y=Math.max(1725+t,Math.min(1724+t+h,y+(e.key==='ArrowDown')-(e.key==='ArrowUp')));sample();e.preventDefault();return}
+ const v={ArrowLeft:ratio-.02,ArrowRight:ratio+.02,Home:0,End:1};if(Object.hasOwn(v,e.key)){e.preventDefault();position(v[e.key])}};
+display();
+(async()=>{
+ for(const v of ['63','64'])pixels['wet'+v]=Uint8Array.from(atob(water[v]),s=>s.charCodeAt(0));
+ const c=document.createElement('canvas');c.width=64;c.height=150;const ctx=c.getContext('2d',{willReadFrequently:true});
+ for(const k of ['ref','base63','base64','R63','R64']){const im=new Image();im.src=url(k);await im.decode();ctx.drawImage(im,0,0);pixels[k]=ctx.getImageData(0,0,64,150).data}
+ pixels.ready=true;sample()
+})();
+</script></html>

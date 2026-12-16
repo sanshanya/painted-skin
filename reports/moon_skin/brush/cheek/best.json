@@ -1,0 +1,217 @@
+{
+ "A": {
+  "cost": 3.8721699485778807,
+  "ops": []
+ },
+ "B": {
+  "cost": 3.8709663076400758,
+  "ops": [
+   {
+    "op": "patch",
+    "id": "s0093",
+    "values": {
+     "hardness": 0.94
+    }
+   }
+  ]
+ },
+ "C": {
+  "cost": 3.8638086245059964,
+  "ops": [
+   {
+    "op": "insert",
+    "after": "stream_fade",
+    "gap_ms": 420,
+    "event": {
+     "id": "skin_cheek_blur",
+     "op": "stroke",
+     "preset": "blur",
+     "layer": "face",
+     "diameter_px": 50,
+     "control_points": [
+      [
+       580,
+       650,
+       0.1
+      ],
+      [
+       632,
+       647,
+       0.76
+      ],
+      [
+       686,
+       661,
+       0.8
+      ],
+      [
+       728,
+       681,
+       0.15
+      ]
+     ],
+     "sample_step_px": 1.5,
+     "hardness": 0.14,
+     "strength": 0.93,
+     "intent": "面颊柔化明暗交界",
+     "group": "肤色过渡",
+     "tags": [
+      "皮肤"
+     ],
+     "blur_radius_px": 9
+    }
+   }
+  ]
+ },
+ "D": {
+  "cost": 3.8637335996627806,
+  "ops": [
+   {
+    "op": "patch",
+    "id": "s0093",
+    "values": {
+     "hardness": 0.94
+    }
+   },
+   {
+    "op": "insert",
+    "after": "s0107",
+    "gap_ms": 420,
+    "event": {
+     "id": "skin_cheek_blur",
+     "op": "stroke",
+     "preset": "blur",
+     "layer": "face",
+     "diameter_px": 50,
+     "control_points": [
+      [
+       580,
+       650,
+       0.1
+      ],
+      [
+       632,
+       647,
+       0.76
+      ],
+      [
+       686,
+       661,
+       0.8
+      ],
+      [
+       728,
+       681,
+       0.15
+      ]
+     ],
+     "sample_step_px": 1.5,
+     "hardness": 0.14,
+     "strength": 0.93,
+     "intent": "面颊柔化明暗交界",
+     "group": "肤色过渡",
+     "tags": [
+      "皮肤"
+     ],
+     "blur_radius_px": 9
+    }
+   }
+  ]
+ },
+ "E": {
+  "cost": 3.8705961773395536,
+  "ops": [
+   {
+    "op": "insert",
+    "after": "s0107",
+    "gap_ms": 420,
+    "event": {
+     "id": "skin_cheek_smudge",
+     "op": "stroke",
+     "preset": "smudge",
+     "layer": "face",
+     "diameter_px": 50,
+     "control_points": [
+      [
+       580,
+       650,
+       0.1
+      ],
+      [
+       632,
+       647,
+       0.76
+      ],
+      [
+       686,
+       661,
+       0.8
+      ],
+      [
+       728,
+       681,
+       0.15
+      ]
+     ],
+     "sample_step_px": 1.5,
+     "hardness": 0.14,
+     "strength": 0.35,
+     "intent": "面颊沿转面带色",
+     "group": "肤色过渡",
+     "tags": [
+      "皮肤"
+     ],
+     "drag_px": 4
+    }
+   }
+  ]
+ },
+ "F": {
+  "cost": 3.8638086245059964,
+  "ops": [
+   {
+    "op": "insert",
+    "after": "s0107",
+    "gap_ms": 420,
+    "event": {
+     "id": "skin_cheek_blur",
+     "op": "stroke",
+     "preset": "blur",
+     "layer": "face",
+     "diameter_px": 50,
+     "control_points": [
+      [
+       580,
+       650,
+       0.1
+      ],
+      [
+       632,
+       647,
+       0.76
+      ],
+      [
+       686,
+       661,
+       0.8
+      ],
+      [
+       728,
+       681,
+       0.15
+      ]
+     ],
+     "sample_step_px": 1.5,
+     "hardness": 0.14,
+     "strength": 0.93,
+     "intent": "面颊柔化明暗交界",
+     "group": "肤色过渡",
+     "tags": [
+      "皮肤"
+     ],
+     "blur_radius_px": 9
+    }
+   }
+  ]
+ }
+}

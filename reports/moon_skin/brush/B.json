@@ -1,0 +1,47 @@
+{
+ "operations": [
+  {
+   "op": "patch",
+   "id": "s1262",
+   "values": {
+    "hardness": 0.72
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0421",
+   "values": {
+    "hardness": 0.8
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0102",
+   "values": {
+    "hardness": 0.94
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0093",
+   "values": {
+    "hardness": 0.94
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0234",
+   "values": {
+    "hardness": 0.72
+   }
+  },
+  {
+   "op": "patch",
+   "id": "s0241",
+   "values": {
+    "hardness": 0.72
+   }
+  }
+ ],
+ "base": "Moon_R66"
+}

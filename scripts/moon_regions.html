@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月下 · 分区验收</title>
+<style>
+*{box-sizing:border-box}body{background:#10131d;color:#e4e8f6;font:14px/1.55 -apple-system,"PingFang SC",sans-serif;margin:0}
+main{max-width:1460px;margin:auto;padding:22px 3%}header,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+h1{font-size:22px;font-weight:600;letter-spacing:1px;margin:0 auto 0 0}h2{font-size:19px;margin:0 auto 0 0}
+select,button{font:inherit;padding:6px 10px;border-radius:7px;color:inherit;background:#222b40;border:1px solid #35425f;cursor:pointer}
+section{min-width:0}.layout{display:grid;grid-template-columns:188px 1fr;gap:26px;margin-top:20px}
+nav{overflow:auto;max-height:calc(100vh - 112px);scrollbar-width:thin;scrollbar-color:#475574 transparent}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;margin:1px 0}nav button:hover{background:#24283a}
+nav button[aria-pressed=true]{background:#c0dbfe;color:#0f1b32}
+nav strong{display:block;color:#8596ba;padding:9px 10px 4px;font-weight:400}nav span{float:right;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+figure{margin:0;overflow:hidden;background:#090c14;border-radius:8px}figcaption{padding:7px 11px;color:#bcc9e2}
+canvas{display:block;width:100%;height:min(38vh,390px);object-fit:contain}small,p{color:#aab7d1;font-size:13px}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;margin-top:10px}
+td,th{border-bottom:1px solid #292f42;padding:7px 8px}th{font-weight:400;color:#aab7d1}td:first-child,th:first-child{text-align:left}
+.up{color:#ffbd78}.down{color:#7bdcbd}#message{color:#bdd5fd;padding:7px 12px;background:#192338;border-radius:6px}
+#legend{font-size:12px;margin:6px 0}input{accent-color:#b5d6ff}label{cursor:pointer}
+@media(max-width:780px){.layout{display:block}nav{display:flex;gap:2px;margin-bottom:10px}nav button{white-space:nowrap;width:auto}nav strong,nav span{display:none}main{padding:12px}td,th{padding:6px 3px;font-size:12px}canvas{height:21vh}figcaption{font-size:11px;padding:5px}.grid{gap:4px}select{max-width:43vw}}
+</style>
+<main>
+<header><h1>月下 · 分区验收</h1><select id="a" aria-label="基线"></select> → <select id="b" aria-label="候选"></select>
+<select id="sort" aria-label="侧栏排序"><option value="detail">细节误差</option><option value="rgb">颜色误差</option><option value="miss">未匹配原画边缘</option><option value="extra">多余边缘</option><option value="noisy">斑驳像素</option></select></header>
+<div class="layout"><nav id="list"></nav><section>
+<div class="bar"><h2 id="title"></h2><small id="coords"></small>
+<label><input type="checkbox" id="overlay">标出边缘与斑驳</label></div>
+<div class="grid" id="images"></div>
+<div id="legend" hidden><span style="color:#ffb23e">● 原画边缘未匹配</span>　<span style="color:#27edf5">● 版本多出边缘</span>　<span style="color:#e0a2ff">● 平滑处斑驳</span></div>
+<p id="message"></p>
+<table><thead id="head"></thead><tbody id="score"></tbody></table>
+<p>各项越低越好。侧栏按所选指标的相对变化排序，变差的排在前面。无基准值时显示像素增量或横线。框选区域可能重叠，不合计。坐标从左上角起算。</p>
+<details><summary>如何读这些指标</summary>
+<p>颜色按 RGB 通道平均绝对误差计，范围 0 至 255。P95 是区域中 95% 的像素未超过的颜色误差。大块明暗比较模糊后亮度，细节比较两种模糊尺度之差，保留亮暗方向。均在全图计算再取固定窗口。</p>
+<p>轮廓允许 3 像素位置偏差。未匹配边缘包括漏线、偏移和对比度不足等情况。斑驳统计原画平滑处多余的局部对比。三种标记用来定位复查，不直接判定笔画对错。低对比水痕可能没有可检出的边缘。</p>
+<p id="trialInfo">19 笔试画只在 R49 上叠加水痕与反光实验图层，未写回版本历史。</p></details>
+</section></div>
+</main>
+<script>
+const doc=/*REPORT*/;
+const $=id=>document.getElementById(id), versions=Object.keys(doc.images).slice(1), trial=versions.at(-1).includes("试画");
+$('trialInfo').hidden=!trial;
+let selected=doc.regions.find(r=>r.name===(trial||versions.includes('R52')?"前臂高光":"帽檐与白蝶")), token=0;
+const cache={};
+function load(path){
+ if(!cache[path]){const i=new Image();i.src=path;cache[path]=i.decode().then(()=>i)}
+ return cache[path]
+}
+for(const id of ['a','b'])for(const v of versions)$(id).add(new Option(v,v));
+$('a').value=trial?versions.at(-2):versions[0];$('b').value=versions.at(-1);
+const keys={rgb:'平均颜色误差',tone:'大块明暗误差',detail:'细节明暗误差',p95:'颜色误差 P95',miss:'未匹配原画边缘',extra:'多余边缘',noisy:'斑驳像素'};
+function delta(x,y){return x?(y-x)/x:((y>x)?Infinity:0)}
+function change(x,y){
+ const z=delta(x,y);
+ if(!x&&!y)return '—';
+ if(!x)return '+'+y+' px';
+ return (z>0?'+':'')+(100*z).toFixed(1)+'%';
+}
+function cls(x,y){return x===y?'':x<y?'up':'down'}
+function menu(){
+ const a=$('a').value,b=$('b').value,k=$('sort').value;
+ const diff=r=>delta(r.data[a][k],r.data[b][k]);
+ $('list').replaceChildren();
+ for(const group of ['全图','部位','细节']){
+ const title=document.createElement('strong');title.textContent=group;$('list').append(title);
+ for(const r of doc.regions.filter(r=>r.group===group).sort((r,s)=>diff(s)-diff(r))){
+ const x=r.data[a][k],y=r.data[b][k],btn=document.createElement('button');
+ btn.innerHTML=r.name+'<span class="'+(selected===r?'':cls(x,y))+'">'+change(x,y)+'</span>';
+ btn.setAttribute('aria-pressed',selected===r);btn.onclick=()=>{selected=r;draw()};$('list').append(btn)
+ }}
+}
+async function draw(){
+ const t=++token,a=$('a').value,b=$('b').value,over=$('overlay').checked;
+ const [x,y,u,v]=selected.box,w=u-x,h=v-y,A=selected.data[a],B=selected.data[b];
+ $('title').textContent=selected.name;$('coords').textContent='('+x+', '+y+')　'+w+' × '+h+' px';
+ $('legend').hidden=!over;menu();
+ $('head').innerHTML='<tr><th>检查项</th><th>'+a+'</th><th>'+b+'</th><th>变化</th></tr>';
+ const bad=[];
+ $('score').innerHTML=Object.keys(keys).map(k=>{
+  const count=['miss','extra','noisy'].includes(k),f=z=>count?z+' px':z.toFixed(2);
+  if(B[k]>A[k]+(count?0:.005))bad.push(keys[k]);
+  return '<tr><td>'+keys[k]+'</td><td>'+f(A[k])+'</td><td>'+f(B[k])+'</td><td class="'+cls(A[k],B[k])+'">'+change(A[k],B[k])+'</td></tr>'
+ }).join('');
+ $('message').textContent=bad.length?'需要复查的项目有 '+bad.join('、')+'。':'这个窗口的各项指标均持平或改善。请结合原画确认形状。';
+ $('images').replaceChildren();
+ for(const n of ['原画',a,b]){
+  const fig=document.createElement('figure'),c=document.createElement('canvas');
+  fig.innerHTML='<figcaption>'+n+'</figcaption>';fig.append(c);$('images').append(fig);
+  const img=await load(doc.images[n]);if(t!==token)return;
+  const s=Math.max(1,Math.min(16,Math.ceil(800/Math.max(w,h))));
+  c.width=w*s;c.height=h*s;
+  const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(img,x,y,w,h,0,0,c.width,c.height);
+  if(over&&n!=='原画')ctx.drawImage(await load(n+'.png'),x,y,w,h,0,0,c.width,c.height);
+  if(t!==token)return;
+ }
+}
+for(const id of ['a','b','sort','overlay'])$(id).onchange=()=>{
+ if($('a').value===$('b').value)$(id==='a'?'b':'a').value=versions.find(v=>v!==$(id).value);
+ draw()
+};
+draw()
+</script>
+</html>

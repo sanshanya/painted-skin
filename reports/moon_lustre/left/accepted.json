@@ -1,0 +1,689 @@
+{
+ "box": [
+  445,
+  638,
+  668,
+  865
+ ],
+ "title": "左侧发梢与水痕",
+ "events": [
+  {
+   "op": "stroke",
+   "id": "lustre_left_00",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#816f90",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 11.0,
+   "group": "左侧发梢与水痕",
+   "intent": "颊上投影的上挑尖端",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.97,
+   "control_points": [
+    [
+     512.25,
+     717.13,
+     0.044,
+     0
+    ],
+    [
+     531.62,
+     730.93,
+     0.57,
+     136
+    ],
+    [
+     568.93,
+     734.27,
+     0.754,
+     332
+    ],
+    [
+     603.57,
+     729.0,
+     0.592,
+     510
+    ],
+    [
+     635.32,
+     718.48,
+     0.04,
+     695
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_01",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#fae8f0",
+   "opacity": 0.74,
+   "flow": 1.0,
+   "diameter_px": 5,
+   "group": "左侧发梢与水痕",
+   "intent": "投影上沿的肤色缺口",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     585.75,
+     722.62,
+     0.05,
+     0
+    ],
+    [
+     604.25,
+     720.25,
+     0.81,
+     116
+    ],
+    [
+     623.68,
+     718.38,
+     0.908,
+     218
+    ],
+    [
+     636.25,
+     712.25,
+     0.128,
+     290
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_02",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#514a62",
+   "opacity": 0.76,
+   "flow": 1.0,
+   "diameter_px": 1.71,
+   "group": "左侧发梢与水痕",
+   "intent": "颊侧发丝下的暗缘",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     502.6,
+     706.4,
+     0.154,
+     0
+    ],
+    [
+     529.4,
+     724.0,
+     0.568,
+     172
+    ],
+    [
+     561.5,
+     729.0,
+     0.6,
+     348
+    ],
+    [
+     598.88,
+     724.2,
+     0.966,
+     544
+    ],
+    [
+     630.32,
+     707.8,
+     0.28,
+     733
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_03",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#c8d2f1",
+   "opacity": 0.86,
+   "flow": 1.0,
+   "diameter_px": 8.47,
+   "group": "左侧发梢与水痕",
+   "intent": "发梢的浅蓝转面",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     487.47,
+     664.0,
+     0.06,
+     0
+    ],
+    [
+     517.62,
+     696.32,
+     0.844,
+     239
+    ],
+    [
+     540.25,
+     718.75,
+     0.996,
+     400
+    ],
+    [
+     578.25,
+     728.28,
+     0.05,
+     607
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_04",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#504c5a",
+   "opacity": 0.78,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "左侧发梢与水痕",
+   "intent": "颧骨上方逆向发尖的投影",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     509.62,
+     715.38,
+     0.302,
+     0
+    ],
+    [
+     519.32,
+     729.05,
+     0.726,
+     86
+    ],
+    [
+     532.5,
+     747.3,
+     0.65,
+     206
+    ],
+    [
+     556.25,
+     763.75,
+     0.04,
+     358
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_05",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#e4e7f2",
+   "opacity": 0.811,
+   "flow": 1.0,
+   "diameter_px": 3.509,
+   "group": "左侧发梢与水痕",
+   "intent": "上层碎发高光",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.52,
+   "control_points": [
+    [
+     521.93,
+     687.62,
+     0.272,
+     0
+    ],
+    [
+     546.98,
+     701.77,
+     0.41,
+     158
+    ],
+    [
+     562.75,
+     707.25,
+     0.522,
+     238
+    ],
+    [
+     585.25,
+     716.75,
+     0.26,
+     379
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_09",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#6d5873",
+   "opacity": 0.74,
+   "flow": 1.0,
+   "diameter_px": 5.103,
+   "group": "左侧发梢与水痕",
+   "intent": "发梢下方深色折影",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.99,
+   "control_points": [
+    [
+     562.75,
+     789.75,
+     0.05,
+     0
+    ],
+    [
+     583.23,
+     798.37,
+     0.53,
+     120
+    ],
+    [
+     602.68,
+     802.63,
+     0.838,
+     240
+    ],
+    [
+     622.18,
+     799.0,
+     0.492,
+     337
+    ],
+    [
+     637.75,
+     791.5,
+     0.146,
+     422
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_10",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#887492",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 4.455,
+   "group": "左侧发梢与水痕",
+   "intent": "压住多余的蓝色转折",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     572.25,
+     811.75,
+     0.3,
+     0
+    ],
+    [
+     599.52,
+     805.65,
+     0.63,
+     135
+    ],
+    [
+     616.45,
+     799.95,
+     0.508,
+     239
+    ],
+    [
+     633.38,
+     794.88,
+     0.142,
+     326
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_11",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#625474",
+   "opacity": 0.863,
+   "flow": 1.0,
+   "diameter_px": 1.256,
+   "group": "左侧发梢与水痕",
+   "intent": "鬓角细线一路收尖",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     543.67,
+     781.05,
+     0.112,
+     0
+    ],
+    [
+     562.1,
+     791.12,
+     0.49,
+     113
+    ],
+    [
+     586.1,
+     798.67,
+     0.54,
+     241
+    ],
+    [
+     611.75,
+     798.3,
+     0.612,
+     373
+    ],
+    [
+     631.68,
+     786.75,
+     0.04,
+     509
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_13",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#60576b",
+   "opacity": 0.73,
+   "flow": 1.0,
+   "diameter_px": 1.28,
+   "group": "左侧发梢与水痕",
+   "intent": "颊侧透出的暗弧",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     533.8,
+     770.25,
+     0.298,
+     0
+    ],
+    [
+     556.68,
+     775.62,
+     0.65,
+     112
+    ],
+    [
+     590.25,
+     770.25,
+     0.65,
+     307
+    ],
+    [
+     611.5,
+     753.25,
+     0.262,
+     449
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_14",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#ced3f4",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 4.1,
+   "group": "左侧发梢与水痕",
+   "intent": "下层发束亮面连到尖端",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     558.57,
+     791.45,
+     0.31,
+     0
+    ],
+    [
+     584.8,
+     794.45,
+     0.976,
+     148
+    ],
+    [
+     609.25,
+     791.25,
+     0.57,
+     286
+    ],
+    [
+     630.25,
+     783.08,
+     0.04,
+     406
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_15",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#98d3a8",
+   "opacity": 0.4,
+   "flow": 1.0,
+   "diameter_px": 1.634,
+   "group": "左侧发梢与水痕",
+   "intent": "投影边缘的淡青光",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     585.32,
+     821.88,
+     0.3,
+     0
+    ],
+    [
+     601.32,
+     815.52,
+     0.84,
+     75
+    ],
+    [
+     613.25,
+     807.25,
+     0.57,
+     160
+    ],
+    [
+     626.25,
+     797.25,
+     0.226,
+     247
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_16",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#fffffc",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 2.871,
+   "group": "左侧发梢与水痕",
+   "intent": "发梢下方的白色小水光",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     559.28,
+     811.8,
+     0.248,
+     0
+    ],
+    [
+     566.48,
+     813.0,
+     0.67,
+     37
+    ],
+    [
+     569.22,
+     812.25,
+     0.578,
+     64
+    ],
+    [
+     573.43,
+     811.75,
+     0.068,
+     92
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_17",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#d0adb0",
+   "opacity": 0.151,
+   "flow": 1.0,
+   "diameter_px": 3.751,
+   "group": "左侧发梢与水痕",
+   "intent": "脸侧很浅的水迹",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.48,
+   "control_points": [
+    [
+     616.95,
+     804.68,
+     0.28,
+     0
+    ],
+    [
+     628.3,
+     825.0,
+     0.77,
+     116
+    ],
+    [
+     638.0,
+     836.25,
+     0.998,
+     197
+    ],
+    [
+     647.75,
+     848.25,
+     0.35,
+     273
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_left_18",
+   "layer": "lustre_left",
+   "preset": "taper",
+   "color": "#e5dcd2",
+   "opacity": 0.479,
+   "flow": 1.0,
+   "diameter_px": 2.662,
+   "group": "左侧发梢与水痕",
+   "intent": "水迹末端的折点",
+   "tags": [
+    "左侧发梢与水痕"
+   ],
+   "hardness": 0.6,
+   "control_points": [
+    [
+     636.67,
+     835.13,
+     0.258,
+     0
+    ],
+    [
+     643.87,
+     839.32,
+     1.0,
+     45
+    ],
+    [
+     644.08,
+     848.48,
+     0.286,
+     79
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ ]
+}

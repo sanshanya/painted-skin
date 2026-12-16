@@ -1,0 +1,265 @@
+{
+  "backend": "libmypaint 1.6.1_1",
+  "group": "hand_painted",
+  "note": "Starting presets frozen for Phase 1; calibration results in calibration/calibration_report.json.",
+  "presets": {
+    "airbrush": {
+      "anti_aliasing": 0.25,
+      "dabs_per_actual_radius": 1.6,
+      "diameter_default_px": 150.0,
+      "direction_filter": 0.0,
+      "elliptical_dab_angle_default_deg": 0.0,
+      "elliptical_dab_ratio": 1.0,
+      "file": "presets/airbrush.json",
+      "flow_curve": [
+        [
+          0.0,
+          0.08
+        ],
+        [
+          0.3,
+          0.38
+        ],
+        [
+          0.7,
+          0.78
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "hardness": 0.1,
+      "label_en": "Soft airbrush",
+      "label_zh": "柔边喷笔",
+      "opaque": 0.62,
+      "radius_curve": [
+        [
+          0.0,
+          -0.22
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.14
+        ]
+      ],
+      "response_note": "低流量、柔和衰减、可重复叠色；单次很淡，靠叠层建立渐变。",
+      "role": "暗场渐变、冷反光、空气光与柔化过渡",
+      "sha256": "7523ff6c4f7e60f55b11b8705b44baf93d204a31e3cb7e8a5f2e7cfbecb0e309"
+    },
+    "eraser": {
+      "anti_aliasing": 0.9,
+      "dabs_per_actual_radius": 5.0,
+      "diameter_default_px": 24.0,
+      "direction_filter": 1.0,
+      "elliptical_dab_angle_default_deg": 0.0,
+      "elliptical_dab_ratio": 1.0,
+      "eraser": 1.0,
+      "file": "presets/eraser.json",
+      "flow_curve": [
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.25,
+          0.55
+        ],
+        [
+          0.7,
+          0.94
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "hardness": 0.82,
+      "label_en": "Eraser",
+      "label_zh": "橡皮",
+      "opaque": 1.0,
+      "radius_curve": [
+        [
+          0.0,
+          -0.28
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.16
+        ]
+      ],
+      "response_note": "同一轨迹协议，削减目标图层 alpha；低压轻擦，中高压切出干净负形。",
+      "role": "指缝负形、亮边与袖口修整",
+      "sha256": "3faebf9593f792d7847058fd60b337f581c56f6c37dd1af313012b161b2abcd2"
+    },
+    "flat": {
+      "anti_aliasing": 0.8,
+      "dabs_per_actual_radius": 3.4,
+      "diameter_default_px": 46.0,
+      "direction_filter": 1.0,
+      "elliptical_dab_angle_default_deg": 90.0,
+      "elliptical_dab_ratio": 3.4,
+      "file": "presets/flat.json",
+      "flow_curve": [
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.22,
+          0.55
+        ],
+        [
+          0.6,
+          0.92
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "hardness": 0.9,
+      "label_en": "Opaque flat",
+      "label_zh": "不透明扁笔",
+      "opaque": 1.0,
+      "radius_curve": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.35,
+          -0.12
+        ],
+        [
+          0.7,
+          0.06
+        ],
+        [
+          1.0,
+          0.16
+        ]
+      ],
+      "response_note": "椭圆笔尖、方向可锁定、覆盖稳定；轻压收窄，中高压保持宽扁笔触。",
+      "role": "手背/前臂明暗面、袖口褶面与大面积铺色",
+      "sha256": "6629017236fdd7539a7ed3a670f87030c91b72848fa85fcbd1f4968f20d43539"
+    },
+    "pencil": {
+      "anti_aliasing": 1.0,
+      "dabs_per_actual_radius": 5.0,
+      "diameter_default_px": 3.2,
+      "direction_filter": 1.0,
+      "elliptical_dab_angle_default_deg": 0.0,
+      "elliptical_dab_ratio": 1.0,
+      "file": "presets/pencil.json",
+      "flow_curve": [
+        [
+          0.0,
+          0.02
+        ],
+        [
+          0.18,
+          0.26
+        ],
+        [
+          0.5,
+          0.68
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "hardness": 0.9,
+      "label_en": "Pencil",
+      "label_zh": "铅笔",
+      "opaque": 0.86,
+      "radius_curve": [
+        [
+          0.0,
+          -0.14
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.12
+        ]
+      ],
+      "response_note": "压力主要调透明度与印迹流量；半径仅轻微变化，硬边小直径。",
+      "role": "动势、指节定位、轻试探线",
+      "sha256": "4d71fa19ba55b78abc9660f959a9fc0c3d8da27fd3b60edde8169d049a7356f3"
+    },
+    "taper": {
+      "anti_aliasing": 0.9,
+      "dabs_per_actual_radius": 5.0,
+      "diameter_default_px": 10.0,
+      "direction_filter": 1.0,
+      "elliptical_dab_angle_default_deg": 0.0,
+      "elliptical_dab_ratio": 1.0,
+      "file": "presets/taper.json",
+      "flow_curve": [
+        [
+          0.0,
+          0.04
+        ],
+        [
+          0.18,
+          0.5
+        ],
+        [
+          0.55,
+          0.92
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "hardness": 0.9,
+      "label_en": "Tapered round",
+      "label_zh": "尖锋圆笔",
+      "opaque": 0.98,
+      "radius_curve": [
+        [
+          0.0,
+          -2.0
+        ],
+        [
+          0.12,
+          -1.35
+        ],
+        [
+          0.3,
+          -0.65
+        ],
+        [
+          0.55,
+          -0.1
+        ],
+        [
+          0.8,
+          0.2
+        ],
+        [
+          1.0,
+          0.38
+        ]
+      ],
+      "response_note": "压力显著调半径；低压自然收尖，高压饱满，适合长弧与收笔。",
+      "role": "手指轮廓、腕线、衣边、发丝与收尖",
+      "sha256": "fa6ce68957e0fc5da3a199c921fa6f136a96552fc5ecfa7626136ae9ab1309bc"
+    }
+  },
+  "schema": "draw_heart/presets-index/v1"
+}

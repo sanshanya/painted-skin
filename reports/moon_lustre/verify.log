@@ -1,0 +1,5 @@
+/private/var/folders/7n/19589x152lxfct5s4s0w89j80000gn/T/tmpfpepsh5p/replay/replay.py:52: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  Image.fromarray(rgba, mode="RGBA").save(out)
+/private/var/folders/7n/19589x152lxfct5s4s0w89j80000gn/T/tmpxrr2e7yw/replay/replay.py:52: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  Image.fromarray(rgba, mode="RGBA").save(out)
+{'version': 'R68', 'history_hash': '5ac3c77b621487ec1db9461b8578d835fbf61b80d830947755868fa37a1d54a0', 'path': ['Moon_R28', 'Moon_R29', 'Moon_R30', 'Moon_R31', 'Moon_R33', 'Moon_R34', 'Moon_R35', 'Moon_R36', 'Moon_R38', 'Moon_R39', 'Moon_R40', 'Moon_R41', 'Moon_R42', 'Moon_R43', 'Moon_R44', 'Moon_R45', 'Moon_R46', 'Moon_R47', 'Moon_R48', 'Moon_R49', 'Moon_R50', 'Moon_R51', 'Moon_R52', 'Moon_R53', 'Moon_R54', 'Moon_R55', 'Moon_R58', 'Moon_R60', 'Moon_R61', 'Moon_R62', 'Moon_R63', 'Moon_R64', 'Moon_R65', 'Moon_R66', 'Moon_R67', 'Moon_R68'], 'stroke_count': 3983, 'history_match': True, 'isolated_png_match': [0, 1], 'png_sha256': '9d25d55b6b972ea52c8e8fd2dbb18df0b38835eadbb79bec2a3f962fcc79e6f8'}

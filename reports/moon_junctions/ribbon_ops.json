@@ -1,0 +1,2040 @@
+[
+ {
+  "op": "create_layer",
+  "id": "make_junction_ribbon",
+  "layer": "junction_ribbon",
+  "name": "颈带接触暗线与透光",
+  "after": "lustre_fore_10"
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_00",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#84759d",
+   "opacity": 0.51,
+   "flow": 1.0,
+   "diameter_px": 28.512,
+   "group": "颈带接触暗线与透光",
+   "intent": "颈侧斜落的冷灰紫影",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.43,
+   "control_points": [
+    [
+     619.05,
+     906.48,
+     0.05,
+     0
+    ],
+    [
+     647.28,
+     923.38,
+     0.452,
+     175
+    ],
+    [
+     674.8,
+     939.8,
+     0.87,
+     355
+    ],
+    [
+     704.25,
+     978.25,
+     0.63,
+     617
+    ],
+    [
+     722.25,
+     1000.25,
+     0.044,
+     767
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "make_junction_ribbon",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_01",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#302744",
+   "opacity": 0.74,
+   "flow": 1.0,
+   "diameter_px": 24.3,
+   "group": "颈带接触暗线与透光",
+   "intent": "左颈带暗绸面",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.95,
+   "control_points": [
+    [
+     625.75,
+     959.25,
+     0.042,
+     0
+    ],
+    [
+     652.75,
+     949.32,
+     0.71,
+     152
+    ],
+    [
+     678.62,
+     944.28,
+     0.954,
+     305
+    ],
+    [
+     704.2,
+     942.87,
+     0.868,
+     431
+    ],
+    [
+     730.4,
+     945.42,
+     0.712,
+     579
+    ],
+    [
+     748.62,
+     948.25,
+     0.056,
+     683
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_00",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_02",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#93809c",
+   "opacity": 0.756,
+   "flow": 1.0,
+   "diameter_px": 19.8,
+   "group": "颈带接触暗线与透光",
+   "intent": "中段缎面反光",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.58,
+   "control_points": [
+    [
+     701.25,
+     921.27,
+     0.24,
+     0
+    ],
+    [
+     704.42,
+     932.93,
+     0.782,
+     53
+    ],
+    [
+     709.75,
+     945.18,
+     0.892,
+     124
+    ],
+    [
+     707.77,
+     959.23,
+     0.508,
+     188
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_01",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_03",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#9486ae",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 7.128,
+   "group": "颈带接触暗线与透光",
+   "intent": "下缘外露的颈部肤色",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     664.55,
+     972.23,
+     0.056,
+     0
+    ],
+    [
+     685.5,
+     966.5,
+     0.67,
+     117
+    ],
+    [
+     707.75,
+     963.03,
+     0.814,
+     233
+    ],
+    [
+     736.75,
+     964.25,
+     0.28,
+     387
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_02",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_04",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#30223f",
+   "opacity": 0.8,
+   "flow": 1.0,
+   "diameter_px": 1.742,
+   "group": "颈带接触暗线与透光",
+   "intent": "上缘接触暗线",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.98,
+   "control_points": [
+    [
+     620.05,
+     952.38,
+     0.262,
+     0
+    ],
+    [
+     648.57,
+     935.3,
+     0.846,
+     175
+    ],
+    [
+     677.57,
+     927.37,
+     0.72,
+     328
+    ],
+    [
+     701.77,
+     924.85,
+     0.76,
+     460
+    ],
+    [
+     722.88,
+     927.3,
+     0.65,
+     582
+    ],
+    [
+     752.5,
+     935.57,
+     0.122,
+     735
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_03",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_05",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#110e17",
+   "opacity": 0.82,
+   "flow": 1.0,
+   "diameter_px": 1.588,
+   "group": "颈带接触暗线与透光",
+   "intent": "顺颈带中线勾出缝隙",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.99,
+   "control_points": [
+    [
+     633.57,
+     967.07,
+     0.06,
+     0
+    ],
+    [
+     656.43,
+     951.7,
+     0.782,
+     151
+    ],
+    [
+     678.43,
+     943.75,
+     0.796,
+     276
+    ],
+    [
+     701.25,
+     941.0,
+     0.77,
+     398
+    ],
+    [
+     721.05,
+     942.0,
+     0.932,
+     493
+    ],
+    [
+     751.75,
+     950.18,
+     0.3,
+     651
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_04",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_06",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#769294",
+   "opacity": 0.759,
+   "flow": 1.0,
+   "diameter_px": 2.106,
+   "group": "颈带接触暗线与透光",
+   "intent": "下沿青灰色反光",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     652.22,
+     975.25,
+     0.068,
+     0
+    ],
+    [
+     677.72,
+     963.27,
+     0.772,
+     151
+    ],
+    [
+     704.68,
+     960.37,
+     0.63,
+     280
+    ],
+    [
+     727.25,
+     962.27,
+     0.924,
+     417
+    ],
+    [
+     741.52,
+     967.75,
+     0.27,
+     489
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_05",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_07",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#1f242f",
+   "opacity": 0.81,
+   "flow": 1.0,
+   "diameter_px": 2.308,
+   "group": "颈带接触暗线与透光",
+   "intent": "下缘压住颈部投影",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     641.68,
+     983.25,
+     0.06,
+     0
+    ],
+    [
+     667.13,
+     965.95,
+     0.57,
+     175
+    ],
+    [
+     684.38,
+     959.7,
+     0.918,
+     265
+    ],
+    [
+     703.77,
+     957.4,
+     0.822,
+     372
+    ],
+    [
+     725.32,
+     958.55,
+     0.652,
+     477
+    ],
+    [
+     747.75,
+     963.82,
+     0.358,
+     597
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_06",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_09",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#e6ebec",
+   "opacity": 0.82,
+   "flow": 1.0,
+   "diameter_px": 2.632,
+   "group": "颈带接触暗线与透光",
+   "intent": "水光顺着颈带流下",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     656.95,
+     959.75,
+     0.04,
+     0
+    ],
+    [
+     660.0,
+     971.68,
+     0.67,
+     69
+    ],
+    [
+     665.7,
+     980.55,
+     0.394,
+     133
+    ],
+    [
+     681.25,
+     999.75,
+     0.144,
+     256
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_07",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_10",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#4b435a",
+   "opacity": 0.59,
+   "flow": 1.0,
+   "diameter_px": 24,
+   "group": "颈带接触暗线与透光",
+   "intent": "右边丝带的亮部",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     756.75,
+     947.75,
+     0.046,
+     0
+    ],
+    [
+     779.5,
+     932.95,
+     0.832,
+     137
+    ],
+    [
+     801.25,
+     924.37,
+     0.73,
+     278
+    ],
+    [
+     824.25,
+     924.3,
+     0.044,
+     399
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_09",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_11",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#352c3d",
+   "opacity": 0.76,
+   "flow": 1.0,
+   "diameter_px": 1.742,
+   "group": "颈带接触暗线与透光",
+   "intent": "右段丝带上缘",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     756.48,
+     936.75,
+     0.282,
+     0
+    ],
+    [
+     778.42,
+     918.48,
+     0.852,
+     153
+    ],
+    [
+     792.62,
+     910.85,
+     0.67,
+     240
+    ],
+    [
+     811.32,
+     908.2,
+     0.75,
+     330
+    ],
+    [
+     828.52,
+     910.25,
+     0.252,
+     427
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_10",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_12",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#1c1b2c",
+   "opacity": 0.81,
+   "flow": 1.0,
+   "diameter_px": 1.693,
+   "group": "颈带接触暗线与透光",
+   "intent": "右侧中缝沿包边走向",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     761.7,
+     951.58,
+     0.08,
+     0
+    ],
+    [
+     780.55,
+     936.3,
+     0.572,
+     127
+    ],
+    [
+     799.6,
+     925.8,
+     0.958,
+     244
+    ],
+    [
+     818.13,
+     923.3,
+     0.62,
+     339
+    ],
+    [
+     835.73,
+     928.25,
+     0.182,
+     434
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_11",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_13",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#536f74",
+   "opacity": 0.826,
+   "flow": 1.0,
+   "diameter_px": 3.19,
+   "group": "颈带接触暗线与透光",
+   "intent": "颈带里侧冷色受光",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     772.25,
+     954.25,
+     0.06,
+     0
+    ],
+    [
+     792.7,
+     946.0,
+     0.654,
+     118
+    ],
+    [
+     814.75,
+     939.57,
+     0.96,
+     233
+    ],
+    [
+     830.75,
+     944.75,
+     0.27,
+     308
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_12",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_14",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#24192e",
+   "opacity": 0.78,
+   "flow": 1.0,
+   "diameter_px": 2.475,
+   "group": "颈带接触暗线与透光",
+   "intent": "右侧暗线与皮肤相接",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     774.55,
+     958.75,
+     0.31,
+     0
+    ],
+    [
+     792.68,
+     946.3,
+     0.676,
+     118
+    ],
+    [
+     808.4,
+     940.0,
+     0.78,
+     212
+    ],
+    [
+     829.68,
+     939.52,
+     0.21,
+     312
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_13",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_15",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#352a3f",
+   "opacity": 0.77,
+   "flow": 1.0,
+   "diameter_px": 2.43,
+   "group": "颈带接触暗线与透光",
+   "intent": "垂带左侧接触阴影",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     734.25,
+     953.05,
+     0.33,
+     0
+    ],
+    [
+     739.38,
+     970.5,
+     0.766,
+     87
+    ],
+    [
+     740.75,
+     998.75,
+     0.73,
+     229
+    ],
+    [
+     736.75,
+     1032.75,
+     0.746,
+     409
+    ],
+    [
+     727.25,
+     1048.87,
+     0.102,
+     514
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_14",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_16",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#222a28",
+   "opacity": 0.76,
+   "flow": 1.0,
+   "diameter_px": 1.86,
+   "group": "颈带接触暗线与透光",
+   "intent": "左侧褶线接到扣底",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     739.25,
+     1050.47,
+     0.3,
+     0
+    ],
+    [
+     747.0,
+     1027.45,
+     0.886,
+     130
+    ],
+    [
+     749.0,
+     1002.88,
+     0.986,
+     252
+    ],
+    [
+     747.25,
+     971.25,
+     0.39,
+     415
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_15",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_17",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#ac96b2",
+   "opacity": 0.931,
+   "flow": 1.0,
+   "diameter_px": 9.8,
+   "group": "颈带接触暗线与透光",
+   "intent": "露出两片垂带之间的肤色",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     775.25,
+     994.32,
+     0.104,
+     0
+    ],
+    [
+     777.45,
+     1013.75,
+     0.606,
+     101
+    ],
+    [
+     780.63,
+     1033.48,
+     0.99,
+     212
+    ],
+    [
+     782.75,
+     1050.75,
+     0.318,
+     296
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_16",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_18",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#3f7d56",
+   "opacity": 0.7,
+   "flow": 1.0,
+   "diameter_px": 2.52,
+   "group": "颈带接触暗线与透光",
+   "intent": "垂带内侧透绿的反光",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     772.25,
+     976.75,
+     0.06,
+     0
+    ],
+    [
+     776.07,
+     1006.57,
+     0.772,
+     163
+    ],
+    [
+     775.82,
+     1029.02,
+     0.962,
+     285
+    ],
+    [
+     772.83,
+     1055.75,
+     0.31,
+     417
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_17",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_19",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#37283e",
+   "opacity": 0.76,
+   "flow": 1.0,
+   "diameter_px": 1.976,
+   "group": "颈带接触暗线与透光",
+   "intent": "垂带背光硬边",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     773.98,
+     970.45,
+     0.334,
+     0
+    ],
+    [
+     774.25,
+     1001.75,
+     0.7,
+     148
+    ],
+    [
+     774.52,
+     1023.75,
+     0.834,
+     264
+    ],
+    [
+     772.73,
+     1059.52,
+     0.084,
+     460
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_18",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_20",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#73557f",
+   "opacity": 0.58,
+   "flow": 1.0,
+   "diameter_px": 3.025,
+   "group": "颈带接触暗线与透光",
+   "intent": "暗缎面上细窄的纵向明线",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     769.75,
+     980.75,
+     0.06,
+     0
+    ],
+    [
+     767.43,
+     1006.75,
+     0.818,
+     137
+    ],
+    [
+     767.88,
+     1023.25,
+     0.974,
+     242
+    ],
+    [
+     764.25,
+     1050.25,
+     0.112,
+     385
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_19",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_21",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#26212e",
+   "opacity": 0.829,
+   "flow": 1.0,
+   "diameter_px": 2.36,
+   "group": "颈带接触暗线与透光",
+   "intent": "暗缎面上细窄的纵向暗线",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     767.75,
+     974.37,
+     0.054,
+     0
+    ],
+    [
+     768.52,
+     995.75,
+     0.996,
+     113
+    ],
+    [
+     769.77,
+     1023.88,
+     0.854,
+     265
+    ],
+    [
+     764.2,
+     1070.5,
+     0.33,
+     509
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_20",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_22",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#3c2c43",
+   "opacity": 0.81,
+   "flow": 1.0,
+   "diameter_px": 1.944,
+   "group": "颈带接触暗线与透光",
+   "intent": "右侧斜垂带压住投影",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     776.25,
+     983.75,
+     0.25,
+     0
+    ],
+    [
+     781.3,
+     1001.87,
+     0.942,
+     106
+    ],
+    [
+     788.5,
+     1023.58,
+     0.69,
+     227
+    ],
+    [
+     801.75,
+     1047.25,
+     0.69,
+     376
+    ],
+    [
+     817.45,
+     1067.98,
+     0.342,
+     510
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_21",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_23",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#617a76",
+   "opacity": 0.7,
+   "flow": 1.0,
+   "diameter_px": 3,
+   "group": "颈带接触暗线与透光",
+   "intent": "右侧包边外缘的青光",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     784.3,
+     948.7,
+     0.054,
+     0
+    ],
+    [
+     798.75,
+     978.58,
+     0.66,
+     169
+    ],
+    [
+     818.68,
+     1005.52,
+     0.838,
+     351
+    ],
+    [
+     838.48,
+     1025.0,
+     0.956,
+     492
+    ],
+    [
+     861.02,
+     1039.68,
+     0.292,
+     638
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_22",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_24",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#34283a",
+   "opacity": 0.79,
+   "flow": 1.0,
+   "diameter_px": 1.962,
+   "group": "颈带接触暗线与透光",
+   "intent": "右侧垂带碰到皮肤的硬边",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     786.2,
+     953.87,
+     0.336,
+     0
+    ],
+    [
+     801.5,
+     981.68,
+     0.792,
+     155
+    ],
+    [
+     820.05,
+     1006.0,
+     0.748,
+     325
+    ],
+    [
+     837.88,
+     1023.0,
+     0.668,
+     455
+    ],
+    [
+     863.42,
+     1038.38,
+     0.28,
+     616
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_23",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_25",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#292034",
+   "opacity": 0.81,
+   "flow": 1.0,
+   "diameter_px": 2.299,
+   "group": "颈带接触暗线与透光",
+   "intent": "垂带上反光中的一根暗线",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     784.38,
+     962.62,
+     0.242,
+     0
+    ],
+    [
+     799.3,
+     984.7,
+     0.87,
+     142
+    ],
+    [
+     819.75,
+     1013.87,
+     0.812,
+     319
+    ],
+    [
+     841.25,
+     1033.0,
+     0.814,
+     483
+    ],
+    [
+     863.77,
+     1043.98,
+     0.302,
+     615
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_24",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_26",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#ebe6e9",
+   "opacity": 0.71,
+   "flow": 1.0,
+   "diameter_px": 1.782,
+   "group": "颈带接触暗线与透光",
+   "intent": "右侧垂带上缘的白亮转折",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     807.62,
+     997.38,
+     0.058,
+     0
+    ],
+    [
+     822.95,
+     1017.12,
+     0.53,
+     127
+    ],
+    [
+     839.25,
+     1032.3,
+     0.7,
+     251
+    ],
+    [
+     852.25,
+     1038.75,
+     0.11,
+     326
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_25",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_27",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#282332",
+   "opacity": 0.79,
+   "flow": 1.0,
+   "diameter_px": 3.078,
+   "group": "颈带接触暗线与透光",
+   "intent": "宝石托底的暗弧",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     744.73,
+     944.32,
+     0.31,
+     0
+    ],
+    [
+     739.88,
+     963.17,
+     0.53,
+     90
+    ],
+    [
+     746.75,
+     974.48,
+     0.758,
+     151
+    ],
+    [
+     761.25,
+     980.75,
+     0.74,
+     241
+    ],
+    [
+     775.47,
+     977.3,
+     0.778,
+     312
+    ],
+    [
+     785.68,
+     964.25,
+     0.3,
+     386
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_26",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_28",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#1e1c1e",
+   "opacity": 0.76,
+   "flow": 1.0,
+   "diameter_px": 3.6,
+   "group": "颈带接触暗线与透光",
+   "intent": "宝石高光下缘的深紫",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     745.15,
+     954.75,
+     0.36,
+     0
+    ],
+    [
+     754.25,
+     950.38,
+     0.986,
+     61
+    ],
+    [
+     770.23,
+     954.27,
+     0.73,
+     137
+    ],
+    [
+     776.75,
+     966.43,
+     0.09,
+     207
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_27",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_30",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#2c2334",
+   "opacity": 0.76,
+   "flow": 1.0,
+   "diameter_px": 2.475,
+   "group": "颈带接触暗线与透光",
+   "intent": "宝石圆顶暗线",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     738.32,
+     960.68,
+     0.252,
+     0
+    ],
+    [
+     744.05,
+     941.32,
+     0.602,
+     87
+    ],
+    [
+     754.62,
+     937.68,
+     0.71,
+     155
+    ],
+    [
+     767.43,
+     940.73,
+     0.986,
+     231
+    ],
+    [
+     779.52,
+     950.75,
+     0.778,
+     320
+    ],
+    [
+     785.75,
+     969.7,
+     0.39,
+     416
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_28",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_31",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#f0e4e3",
+   "opacity": 0.874,
+   "flow": 1.0,
+   "diameter_px": 8.2,
+   "group": "颈带接触暗线与透光",
+   "intent": "宝石高光留出白芯",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     761.75,
+     945.75,
+     0.044,
+     0
+    ],
+    [
+     767.75,
+     948.03,
+     0.806,
+     35
+    ],
+    [
+     771.68,
+     950.27,
+     0.726,
+     76
+    ],
+    [
+     771.25,
+     955.57,
+     0.06,
+     98
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_30",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_32",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#4f4b64",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 16.2,
+   "group": "颈带接触暗线与透光",
+   "intent": "挽回宝石底下垂带的绸面",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.66,
+   "control_points": [
+    [
+     750.75,
+     971.5,
+     0.08,
+     0
+    ],
+    [
+     756.68,
+     992.5,
+     0.75,
+     100
+    ],
+    [
+     756.62,
+     1015.75,
+     0.87,
+     221
+    ],
+    [
+     754.75,
+     1031.3,
+     0.28,
+     308
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_31",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_33",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#1b1925",
+   "opacity": 0.8,
+   "flow": 1.0,
+   "diameter_px": 2.066,
+   "group": "颈带接触暗线与透光",
+   "intent": "宝石下托的弧线",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     740.52,
+     954.43,
+     0.238,
+     0
+    ],
+    [
+     744.18,
+     970.87,
+     0.782,
+     75
+    ],
+    [
+     753.25,
+     976.75,
+     0.69,
+     139
+    ],
+    [
+     766.32,
+     973.82,
+     0.72,
+     208
+    ],
+    [
+     778.25,
+     966.0,
+     0.91,
+     275
+    ],
+    [
+     778.78,
+     955.62,
+     0.274,
+     328
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_32",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_34",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#9c2798",
+   "opacity": 0.71,
+   "flow": 1.0,
+   "diameter_px": 2.349,
+   "group": "颈带接触暗线与透光",
+   "intent": "宝石高光右缘的紫红反射",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     768.75,
+     941.95,
+     0.05,
+     0
+    ],
+    [
+     775.75,
+     949.95,
+     0.73,
+     49
+    ],
+    [
+     769.75,
+     958.68,
+     0.336,
+     98
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_33",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_35",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#893e8b",
+   "opacity": 0.71,
+   "flow": 1.0,
+   "diameter_px": 2.228,
+   "group": "颈带接触暗线与透光",
+   "intent": "竖起的缎带外青内紫",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     742.55,
+     974.75,
+     0.204,
+     0
+    ],
+    [
+     739.77,
+     996.77,
+     0.68,
+     126
+    ],
+    [
+     737.7,
+     1023.52,
+     0.612,
+     269
+    ],
+    [
+     730.87,
+     1052.07,
+     0.296,
+     419
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_34",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_36",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#f9fcff",
+   "opacity": 0.821,
+   "flow": 1.0,
+   "diameter_px": 1.863,
+   "group": "颈带接触暗线与透光",
+   "intent": "左侧水膜在颈带上留一截光",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     630.52,
+     914.75,
+     0.04,
+     0
+    ],
+    [
+     638.25,
+     921.55,
+     0.776,
+     64
+    ],
+    [
+     649.5,
+     929.87,
+     0.196,
+     128
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_35",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_37",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#dde2f3",
+   "opacity": 0.69,
+   "flow": 1.0,
+   "diameter_px": 1.434,
+   "group": "颈带接触暗线与透光",
+   "intent": "水流穿过左颈带后的细弧",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     660.25,
+     972.28,
+     0.122,
+     0
+    ],
+    [
+     671.25,
+     988.3,
+     0.728,
+     102
+    ],
+    [
+     685.25,
+     1004.3,
+     0.392,
+     214
+    ],
+    [
+     701.75,
+     1013.5,
+     0.09,
+     307
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_36",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_38",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#f8f2ff",
+   "opacity": 0.8,
+   "flow": 1.0,
+   "diameter_px": 1.89,
+   "group": "颈带接触暗线与透光",
+   "intent": "水流从颈侧斜落到垂带",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     692.25,
+     1012.75,
+     0.178,
+     0
+    ],
+    [
+     710.7,
+     1027.0,
+     0.49,
+     127
+    ],
+    [
+     726.85,
+     1039.0,
+     0.73,
+     224
+    ],
+    [
+     749.87,
+     1046.2,
+     0.162,
+     352
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_37",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_39",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#e2eef7",
+   "opacity": 0.964,
+   "flow": 1.0,
+   "diameter_px": 3.025,
+   "group": "颈带接触暗线与透光",
+   "intent": "垂带上水光的折射",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     779.3,
+     1050.48,
+     0.054,
+     0
+    ],
+    [
+     800.68,
+     1052.45,
+     0.54,
+     106
+    ],
+    [
+     811.93,
+     1053.62,
+     0.994,
+     176
+    ],
+    [
+     829.25,
+     1047.2,
+     0.044,
+     282
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_38",
+  "gap_ms": 415
+ },
+ {
+  "op": "insert",
+  "event": {
+   "op": "stroke",
+   "id": "junction_ribbon_40",
+   "layer": "junction_ribbon",
+   "preset": "taper",
+   "color": "#fcf7fe",
+   "opacity": 0.88,
+   "flow": 1.0,
+   "diameter_px": 2.34,
+   "group": "颈带接触暗线与透光",
+   "intent": "带上的一颗小水光",
+   "tags": [
+    "颈带接触暗线与透光"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     753.75,
+     1049.27,
+     0.05,
+     0
+    ],
+    [
+     757.55,
+     1049.0,
+     0.772,
+     21
+    ],
+    [
+     761.75,
+     1049.82,
+     0.266,
+     53
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  "after": "junction_ribbon_39",
+  "gap_ms": 415
+ }
+]

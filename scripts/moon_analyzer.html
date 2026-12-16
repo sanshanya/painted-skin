@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逐笔误差分析器 · Moon</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:18px 2.2vw;background:#10141d;color:#edf1fa;max-width:1510px;font:14px/1.55 system-ui;font-variant-numeric:tabular-nums}h1{font-size:21px;margin:0}h2{font-size:17px;margin:0}p{margin:6px 0;color:#b3c0d6}header,.line,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header,.between{justify-content:space-between}nav{margin:12px 0}select,button,a{font:inherit;font-size:13px;background:#202b40;color:#e1e9ff;border:1px solid #394b64;cursor:pointer;border-radius:7px;padding:6px 10px;text-decoration:none;max-width:100%}button:hover,a:hover{background:#324364}input{accent-color:#6de3cc;min-width:100px;flex:1}main{display:grid;grid-template-columns:minmax(320px,0.86fr) minmax(465px,1.14fr);gap:12px;align-items:start}article{min-width:0;background:#192130;border-radius:13px;padding:14px}canvas{display:block;width:100%;border-radius:5px;cursor:crosshair}#painting{max-height:73vh;width:auto;max-width:100%;margin:9px auto;aspect-ratio:1727/2428}b,.ok{color:#77e3cb}.bad{color:#ffae81}small{color:#a4b5ce}#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}#metrics button{display:block;text-align:left;padding:6px 9px;min-width:0}#metrics span{display:block;font-size:17px}#curve{margin:4px 0}#strip{margin:5px 0;cursor:default}.labels{text-align:center;display:grid;grid-template-columns:repeat(3,1fr);color:#ccdcf5}.warn{font-size:13px;border-left:3px solid #efab75;padding:3px 9px;background:#292734}#problems{max-width:100%}details{margin:14px 0}summary{cursor:pointer;color:#bccdea}.minor{margin:8px 0}#plotLabel{font-size:13px}#table{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:5px 8px;border-bottom:1px solid #354157}td:first-child,th:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover,tr.selected{background:#253750}#step{max-width:290px}
+@media(max-width:870px){main{display:block}article{padding:10px;margin-bottom:10px}body{padding:10px}#painting{width:100%;max-width:390px;height:auto;max-height:none}#metrics{grid-template-columns:repeat(2,1fr)}#step{max-width:68vw}nav input{flex-basis:95%}select{padding:6px}}
+</style>
+<header><h1>Moon　逐笔误差分析器</h1><small id="sub"></small></header>
+<nav><button id="prev">上一步</button><select id="step" aria-label="绘画阶段"></select><button id="next">下一步</button><input id="seek" type="range" min="0" aria-label="绘画进度"></nav>
+<main><article>
+<div class="line between"><select id="mode" aria-label="画布显示"><option value="split">原画 ↔ 当前阶段</option><option value="prev">上一步 ↔ 当前阶段</option><option value="stage">本阶段误差</option><option value="rgb">逐像素绝对误差</option><option value="color">连续偏色</option><option value="edges">漏边、多边与杂点</option></select><label><input type="checkbox" id="box" checked style="min-width:0">定位框</label></div>
+<canvas id="painting" width="864" height="1214"></canvas>
+<div class="line" id="swipe"><small id="left">原画</small><input type="range" id="split" min="0" max="100" aria-label="左右占比"><small>当前</small></div>
+<p id="legend"></p>
+</article><article>
+<div class="line between"><h2 id="title"></h2><b id="strokes"></b></div>
+<p id="advice"></p><div id="metrics"></div>
+<div class="line between"><select id="area" aria-label="区域"></select><select id="metric" aria-label="趋势指标"></select><span id="plotLabel"></span></div>
+<canvas id="curve" width="1120" height="216"></canvas>
+<div class="line between minor"><h2>局部复查</h2><button id="trace">追溯银饰</button><select id="problems" aria-label="定位问题"></select></div>
+<div class="labels"><span>原画</span><span>上一步</span><span>当前</span></div>
+<canvas id="strip" width="1080" height="282"></canvas><p id="diagnosis"></p>
+<div id="warning" class="warn"></div>
+<details><summary>亮线与暗线的剖面分类</summary><p id="classes"></p></details>
+</article></main>
+<details open><summary>逐阶段记录 · 点击行跳转</summary><div id="table"><table><thead><tr><th>阶段</th><th>累计笔数</th><th>本步重点</th><th>读数</th><th>同指标变化</th><th>全图 RGB</th><th>细节</th><th>漏边</th><th>多边</th><th>连续偏色块</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>检测方法、单位与限制</summary>
+<p>检查重点按绘画章节递进。曲线单独使用同一个区域和指标回看所有节点。负变化通常代表改善，橙色代表该项数值升高。草稿的结构距离按已落笔结构线的采样点到最近原画边缘的平均距离计算，单位为像素。它不衡量未画的部分。前七个节点含部分透明像素，按与旧报告相同的独立 RGB 通道测量，预览使用暗底。尚未铺色时，全图 RGB 只供参考。</p>
+<p>原画与画布同坐标。每个色块窗口先对带正负号的 RGB 差值求均值，再取三通道绝对值的平均。1 px 对应逐像素平均绝对差。黑白灰使用 129 px 窗口的亮度差。细节比较两个模糊尺度间的亮度变化。宽亮面与彩边分别比较局部正亮度差和轮廓两侧的色度变化。亮暗线沿原画法线取样对比。漏边、多边按相距超过 3 px 的轮廓点数统计。</p>
+<p>连续偏色取 9 × 9 窗口，通道平均差极差超过 18 且方向一致度超过 80%，合并相邻的位置，至少 25 个中心点。下拉框列出面积前 60 块。大色稿可能出现跨越多个物体的区域。主图点选可绕过排序。区域可重叠。所有阈值均为本图实验设置，诊断不直接修改画布。</p></details>
+<script>
+const D=/*DATA*/,F=D.frames,$=q=>document.querySelector(q),[W,H]=D.size;
+let idx=F.length-1,rect,reason,epoch=0;
+const names={c1:'RGB 逐像素',c129:'129 px 色块',c65:'65 px 色块',c33:'33 px 色块',c17:'17 px 色块',c9:'9 px 色块',c5:'5 px 色块',value:'129 px 明暗',guide:'结构线距离',tone:'大明暗',detail:'细节',miss:'漏边点',extra:'多余边缘点',noisy:'平坦区杂点',light:'亮线剖面',dark:'暗线剖面',soft:'宽亮面',fringe:'彩边',p95:'RGB 第95百分位'};
+const add=(node,key,text)=>$(node).add(new Option(text,key)),fmt=x=>x==null?'—':Number.isInteger(x)?x.toLocaleString():x.toFixed(3),delta=x=>x==null?'—':(x>0?'+':'')+fmt(x);
+const stepName=f=>(f.revision?f.revision+' · ':'')+f.name;
+$('#sub').textContent=W+' × '+H+'　/　'+F.length+' 个实测节点　/　'+Object.keys(D.areas).length+' 个观察范围';
+$('#seek').max=F.length-1;
+F.forEach((f,i)=>{add('#step',i,stepName(f));let el=document.createElement('tr'),g=f.rows['全图'],v=f.change?.delta;el.innerHTML=[stepName(f),f.strokes,names[f.primary],fmt(g[f.primary]),delta(v),fmt(g.c1),fmt(g.detail),fmt(g.miss),fmt(g.extra),f.block_count].map((t,k)=>'<td class="'+(k===4?(v>0?'bad':'ok'):'')+'">'+t+'</td>').join('');el.onclick=()=>jump(i);$('tbody').append(el)});
+for(const k of Object.keys(D.areas))add('#area',k,k);
+for(const k in names)add('#metric',k,names[k]);
+$('#area').value='全图';
+const load=src=>{let im=new Image();im.src=src;return im.decode().then(()=>im)};
+const ref=load('reference.jpg');
+let images=[];
+function paint(){
+ if(!images.length)return;
+ const c=$('#painting'),g=c.getContext('2d'),w=c.width,h=c.height,mode=$('#mode').value;
+ g.fillStyle='#10141d';g.fillRect(0,0,w,h);
+ g.drawImage(images[2],0,0,w,h);
+ if(mode==='split'||mode==='prev'){
+  const x=w*$('#split').value/100;
+  g.save();g.beginPath();g.rect(0,0,x,h);g.clip();g.drawImage(images[mode==='split'?0:1],0,0,w,h);g.restore();
+  g.fillStyle='#fff';g.fillRect(x-1,0,2,h)
+ }else if(images[3]){g.globalAlpha=mode==='edges' ? .94 : .84;g.drawImage(images[3],0,0,w,h);g.globalAlpha=1}
+ if(rect&&$('#box').checked){let [l,t,r,b]=rect;for(const [s,v] of [['#10141d',6],['#ffdb7f',3]]){g.lineWidth=v;g.strokeStyle=s;g.strokeRect(l*w/W,t*h/H,(r-l)*w/W,(b-t)*h/H)}}
+ const z=$('#strip').getContext('2d');z.clearRect(0,0,1080,282);
+ const [l,t,r,b]=rect,cx=(l+r)/2,cy=(t+b)/2;
+ const ww=Math.min(W,H*350/280,Math.max(105,1.35*(r-l),1.7*(b-t))),hh=ww*280/350;
+ images.slice(0,3).forEach((im,i)=>z.drawImage(im,Math.max(0,Math.min(W-ww,cx-ww/2)),Math.max(0,Math.min(H-hh,cy-hh/2)),ww,hh,360*i,0,350,280));
+}
+async function refresh(){
+ const token=++epoch,f=F[idx],mode=$('#mode').value,split=['split','prev'].includes(mode);
+ $('#swipe').style.display=split?'flex':'none';$('#left').textContent=mode==='prev'?'上一步':'原画';
+ $('#legend').textContent=split?'拖动滑杆对比，单击画面查看局部。':mode==='edges'?'橙色漏边 · 青色多边 · 紫色杂点':mode==='color'?'亮处为方向一致的偏色，点选右侧列表查看修正方向。':'暗紫到亮黄表示误差增加。显示上限 48。';
+ try{const arr=await Promise.all([ref,load('frames/'+F[Math.max(0,idx-1)].path),load('frames/'+f.path),split?null:load('maps/'+f.path.split('.')[0]+'-'+mode+'.png')]);if(token===epoch){images=arr;paint()}}catch(e){if(token===epoch)$('#legend').textContent='未载入图像，请保留整个报告目录。'}
+}
+function plot(){
+ const k=$('#metric').value,group=$('#area').value,a=F.map(f=>f.rows[group][k]),g=$('#curve').getContext('2d');
+ g.clearRect(0,0,1120,216);g.fillStyle='#121924';g.fillRect(0,0,1120,216);
+ const max=Math.max(.001,...a.filter(x=>x!=null)),X=i=>40+i*1040/Math.max(1,a.length-1),Y=x=>166-139*x/max;
+ g.font='22px system-ui';g.textAlign='center';
+ a.forEach((v,i)=>{const x=X(i);g.fillStyle=i===idx?'#fff1b3':'#a8b6ce';g.fillText(i+1,x,202);if(v==null)return;
+ let color=i&&a[i-1]!=null&&v>a[i-1]?'#ffab70':'#70dfcd';
+ if(i&&a[i-1]!=null){g.beginPath();g.strokeStyle=color;g.lineWidth=4;g.moveTo(X(i-1),Y(a[i-1]));g.lineTo(x,Y(v));g.stroke()}
+ g.beginPath();g.fillStyle=i===idx?'#ffe68e':color;g.arc(x,Y(v),i===idx?10:6,0,Math.PI*2);g.fill()});
+ $('#plotLabel').textContent=fmt(a[idx])+'　Δ '+delta(F[idx].change?.regions[group]?.[k])
+}
+function focus(){
+ const f=F[idx],key=$('#problems').value,i=Number(key.slice(1));
+ if(key[0]==='b'){let o=f.blocks[i];rect=o.box;reason='连续偏色第 '+(i+1)+' 块，共 '+o.area+' 个点。原画减当前的平均 RGB 差为 '+o.delta.join(' / ')+'，方向一致度 '+Math.round(o.agreement*100)+'%。先回看覆盖这块区域的底色和受光笔画。'}
+ if(key[0]==='h'){let o=f.issues[i];rect=o.box;reason='中心 ('+o.point.join(', ')+')，附近平均误差 '+fmt(o.score)+'。'+f.advice}
+ if(key[0]==='g'){let o=f.guides[i], [x,y]=o.point;rect=around(x,y);reason=o.id+' 距最近原画边缘平均 '+fmt(o.distance)+' px，框中为偏差最大的采样位置。'}
+ if(key[0]==='t'){
+  let trace=D.traces[i], [x,y]=trace.point;rect=around(x,y);
+  let history=trace.changes.filter(c=>c.seq<=f.stop),last=history.at(-1);
+  reason='坐标 ('+x+', '+y+')。'+(last?'上次改变该点的操作为 '+last.stage+' · '+last.id+' · '+last.intent+'，合成 RGB 为 '+last.rgb.join(' / ')+'。近期记录 · '+history.slice(-6).map(c=>c.id).join(' → '):'没有已记录的颜色变化。')
+ }
+ if(key==='region'){rect=D.areas[$('#area').value];reason='观察范围 · '+$('#area').value+'。'+f.advice}
+ $('#diagnosis').textContent=reason;paint()
+}
+function around(x,y){return [Math.max(0,x-47),Math.max(0,y-47),Math.min(W,x+47),Math.min(H,y+47)]}
+function jump(i){
+ idx=Math.max(0,Math.min(F.length-1,i));const f=F[idx],g=f.rows['全图'],ch=f.change?.regions['全图']||{};
+ $('#step').value=idx;$('#seek').value=idx;$('#title').textContent=(idx+1)+' / '+F.length+'　'+f.phase;$('#strokes').textContent=f.strokes+' 笔　+'+(f.strokes-(F[idx-1]?.strokes||0));
+ $('#advice').textContent=f.advice;
+ $('#metrics').replaceChildren();
+ const cards=f.primary==='guide'?['guide','value','c129','c1']:['value','c65','c33','c17'].includes(f.primary)?[f.primary,'c1','tone','soft']:[f.primary,'c1','miss','extra'];
+ for(const key of cards){const el=document.createElement('button');el.innerHTML=names[key]+'<span>'+fmt(g[key])+'</span><small class="'+(ch[key]>0?'bad':'ok')+'">Δ '+delta(ch[key])+'</small>';el.onclick=()=>{$('#metric').value=key;$('#area').value='全图';plot()};$('#metrics').append(el)}
+ const changes=Object.entries(f.change?.regions||{}).filter(([a,v])=>a!=='全图'&&v.c1>0.001).sort((a,b)=>b[1].c1-a[1].c1);
+ $('#warning').textContent=f.primary==='guide'?'只评价已落笔结构线与原画边缘的距离。草图线增加时，RGB 误差可能暂时升高。':!idx?'第一步为起点，上一步显示相同画面。':(changes.length?'局部 RGB 回退　'+changes.slice(0,3).map(([a,v])=>a+' '+delta(v.c1)).join('　'):'所列局部 RGB 无明显回退。')+'　'+['miss','extra','noisy'].filter(k=>ch[k]>0).map(k=>names[k]+' '+delta(ch[k])).join('　');
+ $('#classes').textContent=Object.entries(f.classes).map(([k,o])=>names[k]+'　'+Object.entries(o).map(([name,n])=>name+' '+n).join(' · ')).join('。');
+ $('#problems').replaceChildren();
+ f.guides.forEach((o,j)=>add('#problems','g'+j,'结构线 · '+o.id));
+ f.issues.forEach((o,j)=>add('#problems','h'+j,'阶段热点 '+(j+1)+' · '+o.point.join(', ')));
+ add('#problems','region','所选观察范围');
+ D.traces.forEach((o,j)=>add('#problems','t'+j,'笔画追溯 · '+o.point.join(', ')));
+ if(f.primary!=='guide')f.blocks.forEach((o,j)=>add('#problems','b'+j,'偏色 '+(j+1)+' · '+o.point.join(', ')));
+ if($('#area').value!=='全图')$('#problems').value='region';
+ [...$('tbody').rows].forEach((tr,k)=>tr.classList.toggle('selected',idx===k));images=[];focus();plot();refresh()
+}
+for(const k of ['#seek','#step'])$(k).oninput=e=>jump(+e.target.value);
+$('#prev').onclick=()=>jump(idx-1);$('#next').onclick=()=>jump(idx+1);
+$('#metric').onchange=plot;$('#mode').onchange=refresh;$('#split').oninput=paint;$('#box').onchange=paint;
+$('#area').onchange=()=>{$('#problems').value='region';focus();plot()};$('#problems').onchange=focus;
+$('#curve').onclick=e=>{let b=e.target.getBoundingClientRect();jump(Math.round(((e.clientX-b.left)*1120/b.width-40)/1040*(F.length-1)))};
+$('#painting').onclick=e=>{let b=e.target.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*W),y=Math.floor((e.clientY-b.top)/b.height*H);rect=around(x,y);$('#problems').selectedIndex=-1;$('#diagnosis').textContent='选中位置 ('+x+', '+y+')　'+F[idx].advice;paint()};
+$('#trace').hidden=!D.traces.some(t=>t.point[0]===410&&t.point[1]===1812);
+$('#trace').onclick=()=>{$('#area').value='左臂银饰亮面';$('#metric').value='c9';plot();$('#problems').value='t'+D.traces.findIndex(t=>t.point[0]===410&&t.point[1]===1812);focus()};
+jump(idx);
+</script></html>

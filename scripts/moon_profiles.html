@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>边缘与光泽 · 亮度剖面</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0 auto;max-width:1340px;padding:22px 3vw;background:#10141d;color:#e9ecf5;font:14px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:23px;margin:0 0 4px}p{margin:5px 0 12px;color:#acb7cf}button,select,a{border:1px solid #3a4963;border-radius:7px;background:#1d2636;color:#e0e9ff;font:inherit;padding:6px 10px;text-decoration:none;cursor:pointer}button:hover,a:hover{background:#253b53}
+header,nav,.labels{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+nav{justify-content:flex-start;margin:12px 0}label{cursor:pointer}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+article{border-radius:12px;background:#19202e;padding:15px;min-width:0}
+canvas{width:100%;display:block;background:#10141d;border-radius:6px}
+#map{cursor:crosshair;margin:10px 0} #strip{margin-bottom:12px}#chart{margin-top:7px}
+strong{font-size:16px}small{color:#a4b4cf}table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:7px 3px;border-bottom:1px solid #303c52}td:first-child,th:first-child{text-align:left}th{color:#b1bed5;font-weight:400;font-size:12px}
+.stats{padding:6px 0 10px;color:#ddeaff}summary{cursor:pointer;color:#b7cbe6}details{margin-top:16px}#result{font-weight:600;color:#c9e5ff}#labels{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:0 0 5px;font-weight:600}
+@media(max-width:850px){main{grid-template-columns:1fr}body{padding:14px 8px}article{padding:10px}header a{font-size:12px}nav{gap:6px}button,select{padding:5px 7px}td{font-size:13px}}
+</style>
+<header><h1>边缘与光泽 · 亮度剖面</h1><div><a href="full.html">原画与 R56</a> <a href="change.html">R55 与 R56</a></div></header>
+<p>在原画上点选一个标记，查看同一位置横穿线条的亮度变化。三幅局部图中的短线对应下方曲线的横轴。</p>
+<nav><select id="region" aria-label="区域"></select><select id="kind" aria-label="特征"><option value="1">亮线与高光</option><option value="-1">暗线</option></select>
+<select id="status" aria-label="筛选"><option>改善较多</option><option>仍有差距</option><option>退步</option><option>未匹配</option><option>偏位</option><option>偏弱</option><option>过宽</option><option>过窄</option><option>偏强</option><option>接近</option><option>全部</option></select>
+<button id="prev">上一点</button><button id="next">下一点</button><label><input id="dots" type="checkbox" checked>显示点位</label></nav>
+<main><article><div class="labels"><strong id="area"></strong><span id="count"></span></div>
+<div id="stats" class="stats"></div><canvas id="map"></canvas><div id="broad"></div>
+<small>浅蓝点为筛选结果，黄色圆环为当前点。误差取该区域同类全部采样点中心两侧各 6 像素的平均亮度绝对差，越小越好。</small>
+</article><article><div id="labels"><span style="color:#f7d58a">原画</span><span style="color:#b09af9">R55</span><span style="color:#60dfd2">R56 试画</span></div><canvas id="strip"></canvas>
+<div id="result"></div><canvas id="chart"></canvas>
+<table><thead><tr><th>版本</th><th>位置 px</th><th>亮度</th><th>反差</th><th>半高宽 px</th><th>邻距</th><th>判断</th></tr></thead><tbody></tbody></table>
+<p id="note"></p><small>亮度范围 0–255。反差指峰或谷相对附近底色的高度，半高宽越大，亮带或暗线越宽。位置以采样中心为零点。邻距为同侧最近反向峰谷的距离，单位为像素。</small></article></main>
+<details><summary>怎么看这些判断与限制</summary>
+<p>宽亮面误差衡量较大范围的受光差异。取亮度在 3 和 12 像素高斯尺度下的正差，选原画正差至少 6 的位置。彩边误差在原画明显边缘周围 2 像素内比较 Cr、Cb 色度分量在 0.75 和 2.5 像素尺度下的变化。两项都显示 R55 和 R56 相对原画的平均绝对差，不能确定彩边来自绘画还是图像处理。</p><p>程序只从原画选点，在每个 6 × 6 像素格内分别取较强的亮、暗候选点。用局部梯度估计轮廓法线，沿法线每 0.5 像素取样，并沿切向做轻度平均。保留局部反差至少 12、半高宽 1 至 8 像素的峰谷。点数反映线条长度和局部复杂程度，同一条线会被测量多次。</p>
+<p>原画在中心左右 1 像素内定位，重画在左右 4 像素内寻找同向峰谷。取两侧各 6 像素内较浅的一侧计算反差。重画反差小于 4 或原画的 22% 时标为未匹配，可能是漏画、偏移较远或被覆盖。位置相差至少 1.5 像素记为偏位。宽度超过 138% 且相差超过 0.8 像素记为过宽。反差低于 68% 或高于 140% 时记为偏弱或偏强。宽度低于 65% 且相差超过 0.8 像素记为过窄。以上按顺序匹配一项，都是本次试验的经验阈值。</p>
+<p>改善和退步以中心左右 6 像素内曲线误差变化超过 1 个亮度单位为界，局部筛选使用图表取整值。其他状态按 R56 分类。邻距只在原画存在反向峰谷时，沿原画确定的一侧查找 1 到 8 像素内的反向峰谷，两极亮度差至少 8，反向局部起伏至少 5。密集交叉线可能错配，未匹配不代表作者漏画。此方法主要检查细线和局部高光，无法单独判断大面积明暗、色相、材料或作者意图。</p></details>
+<script>
+const data=/*DATA*/,raw=atob(data.profiles),$=s=>document.querySelector(s),region=$('#region'),kind=$('#kind'),status=$('#status'),images=data.images.map(src=>{let im=new Image();im.src=src;return im}),colors=['#f7d58a','#b09af9','#60dfd2'];
+let rows=[],index=0,box,mapData;
+for(const k of Object.keys(data.views))region.add(new Option(k,k));region.value='左臂与银环';
+function draw(id,w,h){const c=$(id);c.width=w;c.height=h;return c.getContext('2d')}
+function value(i,v,j){return raw.charCodeAt(i*147+v*49+j)}
+function mae(i,v){let a=0;for(let j=12;j<=36;j++)a+=Math.abs(value(i,v,j)-value(i,0,j));return a/25}
+function update(){
+ box=data.views[region.value];const [l,t,r,b]=box;let total=0,sum=[0,0];rows=[];
+ data.pts.forEach((p,i)=>{if(p[4]!=kind.value||p[0]<l||p[0]>=r||p[1]<t||p[1]>=b)return;
+ const a=mae(i,1),z=mae(i,2),key=status.value;sum[0]+=a;sum[1]+=z;total++;
+ if(key==='改善较多'?a-z>1:key==='退步'?z-a>1:key==='仍有差距'?z>=10:key==='全部'||key===p[6][1])rows.push({p,i,score:key==='改善较多'?a-z:key==='退步'?z-a:z})});
+ const light=data.wide[region.value];
+ $('#broad').textContent='宽亮面误差　'+light.soft.join(' → ')+'　　彩边误差　'+light.fringe.join(' → ');
+ rows.sort((a,b)=>b.score-a.score);index=0;
+ $('#area').textContent=region.value+' · '+total+' 个采样点';
+ $('#stats').textContent=total?'区域剖面误差　R55  '+(sum[0]/total).toFixed(2)+'　→　R56  '+(sum[1]/total).toFixed(2):'此处没有符合条件的采样点';
+ show()
+}
+function show(){
+ const [l,t,r,b]=box,s=Math.min(1150/(r-l),1150/(b-t)),w=Math.round(s*(r-l)),h=Math.round(s*(b-t));
+ const ctx=draw('#map',1150,Math.max(h,330)),x0=(1150-w)/2,y0=(ctx.canvas.height-h)/2;mapData={x0,y0,s,l,t};
+ ctx.drawImage(images[0],l,t,r-l,b-t,x0,y0,w,h);
+ const item=rows[index];$('#count').textContent=rows.length?(index+1)+' / '+rows.length:'筛选结果为空';
+ for(const el of ['#chart','#strip','table','#note'])$(el).hidden=!item;
+ if($('#dots').checked)for(const {p} of rows){ctx.beginPath();ctx.arc(x0+(p[0]-l+.5)*s,y0+(p[1]-t+.5)*s,s<1?2:4,0,2*Math.PI);ctx.fillStyle='#4bddff';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#14324e';ctx.stroke()}
+ const strip=draw('#strip',1050,320),c=draw('#chart',1050,390);$('tbody').innerHTML='';$('#note').textContent='';
+ if(!item){$('#result').textContent='试试其他区域或筛选条件';return}
+ const {p,i}=item,[x,y,nx,ny,sign,vals,tags]=p;
+ ctx.beginPath();ctx.arc(x0+(x-l+.5)*s,y0+(y-t+.5)*s,17,0,2*Math.PI);ctx.strokeStyle='#141921';ctx.lineWidth=9;ctx.stroke();ctx.lineWidth=5;ctx.strokeStyle='#ffd15a';ctx.stroke();
+ $('#result').textContent='坐标 ('+x+', '+y+')　'+tags.join(' → ');
+ for(let v=0;v<3;v++){
+  const cx=175+350*v,cy=160;
+  strip.drawImage(images[v],x-46,y-43,93,87,cx-171,0,342,320);
+  if($('#dots').checked){
+   strip.beginPath();strip.moveTo(cx-nx*44,cy-ny*44);strip.lineTo(cx+nx*44,cy+ny*44);strip.lineWidth=6;strip.strokeStyle='#060c1fa0';strip.stroke();strip.strokeStyle='#ffe693';strip.lineWidth=3;strip.stroke();
+   strip.beginPath();strip.arc(cx+nx*44,cy+ny*44,5,0,Math.PI*2);strip.fillStyle='#ffe693';strip.fill()
+  }
+  function opposite(v,side){
+   if(v&&tags[v-1]==='未匹配')return null;
+   const j=24+Math.round(vals[v][0]*2),a=Array.from({length:49},(_,k)=>sign*value(i,v,k));
+   for(let d=2;d<=16;d++){
+    const k=j+d*side;
+    if(k<2||k>46)break;
+    if(a[k]<=a[k-1]&&a[k]<=a[k+1]&&a[j]-a[k]>=8&&Math.max(...a.slice(Math.max(0,k-6),k+1))-a[k]>=5&&Math.max(...a.slice(k,k+7))-a[k]>=5)return d/2;
+   }
+   return null
+  }
+  const neg=opposite(0,-1),pos=opposite(0,1),side=neg&&(!pos||neg<pos)?-1:1;
+  const dist=neg||pos?opposite(v,side):null;
+  let parts=[0,3,1,2].map(k=>vals[v][k].toFixed(1)),label=v?tags[v-1]:'基准';
+  if(label==='未匹配')parts=['—','—','—','—'];
+  $('tbody').insertAdjacentHTML('beforeend','<tr><td style="color:'+colors[v]+'">'+['原画','R55','R56'][v]+'</td><td>'+parts.join('</td><td>')+'</td><td>'+(dist?dist.toFixed(1):'—')+'</td><td>'+label+'</td></tr>')
+ }
+ const X=j=>78+j*19.3,Y=y=>325-y*1.13;
+ c.font='24px system-ui';c.fillStyle='#bdc8dc';c.textAlign='right';c.lineWidth=1.5;
+ for(const n of [0,64,128,192,255]){c.strokeStyle='#374156';c.beginPath();c.moveTo(X(0),Y(n));c.lineTo(X(48),Y(n));c.stroke();c.fillText(n,66,Y(n)+8)}
+ c.textAlign='center';for(let j=0;j<=48;j+=8){c.strokeStyle=j===24?'#8796aa':'#2e3548';c.beginPath();c.moveTo(X(j),34);c.lineTo(X(j),325);c.stroke();c.fillText((j-24)/2+' px',X(j),364)}
+ for(let v=0;v<3;v++){c.beginPath();c.strokeStyle=colors[v];c.lineWidth=v===0?6:4;c.setLineDash(v===1?[10,5]:[]);for(let j=0;j<=48;j++)c.lineTo(X(j),Y(value(i,v,j)));c.stroke()}
+ $('#note').textContent='本点误差　'+mae(i,1).toFixed(1)+' → '+mae(i,2).toFixed(1)+'　·　短线圆点朝横轴正方向。'
+}
+$('#map').onclick=e=>{const rect=e.target.getBoundingClientRect(),{x0,y0,s,l,t}=mapData,x=l+((e.clientX-rect.left)*1150/rect.width-x0)/s-.5,y=t+((e.clientY-rect.top)*e.target.height/rect.height-y0)/s-.5;
+ let best=Infinity;rows.forEach(({p},i)=>{let d=(x-p[0])**2+(y-p[1])**2;if(d<best){best=d;index=i}});show()};
+for(const el of [region,kind,status])el.onchange=update;
+$('#dots').onchange=show;
+for(let [id,n] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{if(rows.length){index=(index+n+rows.length)%rows.length;show()}};
+Promise.all(images.map(im=>im.decode())).then(update);
+</script></html>

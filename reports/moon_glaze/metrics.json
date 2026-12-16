@@ -1,0 +1,364 @@
+{
+  "areas": {
+    "水流全段": [
+      330,
+      1700,
+      402,
+      1908
+    ],
+    "交界": [
+      342,
+      1758,
+      384,
+      1832
+    ],
+    "下游": [
+      341,
+      1823,
+      385,
+      1894
+    ],
+    "臂饰": [
+      345,
+      1760,
+      467,
+      1880
+    ],
+    "上段亮光": [
+      357,
+      1732,
+      376,
+      1777
+    ],
+    "中间暗面": [
+      356,
+      1777,
+      376,
+      1805
+    ],
+    "全幅": [
+      0,
+      0,
+      1727,
+      2428
+    ]
+  },
+  "edits": {
+    "before": 3776,
+    "after": 3786,
+    "inserted": [
+      "glaze_shadow",
+      "glaze_bevel",
+      "glaze_turn",
+      "glaze_return",
+      "glaze_warm",
+      "glaze_facet",
+      "glaze_rim",
+      "glaze_cool",
+      "glaze_fall",
+      "glaze_ink"
+    ],
+    "deleted": [],
+    "changed_fields": {
+      "stream_cast": [
+        "opacity",
+        "color"
+      ],
+      "stream_film": [
+        "opacity",
+        "color"
+      ],
+      "stream_bend": [
+        "control_points",
+        "diameter_px",
+        "opacity",
+        "color"
+      ],
+      "stream_refraction": [
+        "control_points",
+        "diameter_px",
+        "opacity",
+        "color"
+      ],
+      "stream_lilac": [
+        "opacity",
+        "color"
+      ],
+      "stream_dark": [
+        "control_points",
+        "opacity",
+        "color"
+      ],
+      "stream_violet": [
+        "control_points",
+        "opacity",
+        "color"
+      ],
+      "stream_green": [
+        "control_points",
+        "opacity",
+        "color"
+      ],
+      "stream_lip": [
+        "control_points",
+        "opacity",
+        "color"
+      ],
+      "stream_reflect": [
+        "control_points",
+        "diameter_px",
+        "opacity",
+        "color"
+      ]
+    },
+    "reordered": false
+  },
+  "dark": {
+    "ref": 0.0,
+    "R63": 10.521428108215332,
+    "R64": 6.229166507720947,
+    "base63": 11.665475845336914,
+    "base64": 8.405357360839844,
+    "oldNew": 8.870833396911621,
+    "newOld": 7.933928489685059,
+    "water": 9.616666793823242,
+    "base": 6.702381134033203,
+    "return": 6.5630950927734375,
+    "sheen": 6.229166507720947
+  },
+  "view": [
+    336,
+    1725,
+    400,
+    1875
+  ],
+  "R63": {
+    "水流全段": {
+      "rgb": 8.031650641350012,
+      "tone": 2.526760671892737,
+      "detail": 3.737542448517604,
+      "p95": 20.0,
+      "miss": 165,
+      "extra": 5,
+      "noisy": 173,
+      "ref_edges": 1472,
+      "image_edges": 1287,
+      "flat": 3292,
+      "miss_pct": 11.209239130434783,
+      "extra_pct": 0.3885003885003885,
+      "noisy_pct": 5.255164034021871
+    },
+    "交界": {
+      "rgb": 10.832046334903826,
+      "tone": 2.359779727351558,
+      "detail": 4.968186731964465,
+      "p95": 25.66666603088379,
+      "miss": 54,
+      "extra": 5,
+      "noisy": 5,
+      "ref_edges": 491,
+      "image_edges": 436,
+      "flat": 25,
+      "miss_pct": 10.9979633401222,
+      "extra_pct": 1.146788990825688,
+      "noisy_pct": 20.0
+    },
+    "下游": {
+      "rgb": 8.57842509926472,
+      "tone": 2.6496195432929164,
+      "detail": 4.083553820962942,
+      "p95": 19.0,
+      "miss": 0,
+      "extra": 0,
+      "noisy": 86,
+      "ref_edges": 468,
+      "image_edges": 445,
+      "flat": 307,
+      "miss_pct": 0.0,
+      "extra_pct": 0.0,
+      "noisy_pct": 28.01302931596091
+    },
+    "臂饰": {
+      "rgb": 8.016165758105494,
+      "tone": 2.3784926247727025,
+      "detail": 3.575251521178282,
+      "p95": 24.0,
+      "miss": 42,
+      "extra": 27,
+      "noisy": 43,
+      "ref_edges": 1741,
+      "image_edges": 1709,
+      "flat": 4356,
+      "miss_pct": 2.4124066628374496,
+      "extra_pct": 1.579871269748391,
+      "noisy_pct": 0.9871441689623508
+    },
+    "上段亮光": {
+      "rgb": 11.28732944455063,
+      "tone": 2.771512947305601,
+      "detail": 4.958065786975169,
+      "p95": 28.33333396911621,
+      "miss": 0,
+      "extra": 0,
+      "noisy": 0,
+      "ref_edges": 160,
+      "image_edges": 163,
+      "flat": 0,
+      "miss_pct": 0.0,
+      "extra_pct": 0.0,
+      "noisy_pct": null
+    },
+    "中间暗面": {
+      "rgb": 10.52142857760191,
+      "tone": 1.4132382256644114,
+      "detail": 5.2312111513955255,
+      "p95": 24.66666603088379,
+      "miss": 3,
+      "extra": 0,
+      "noisy": 0,
+      "ref_edges": 84,
+      "image_edges": 81,
+      "flat": 0,
+      "miss_pct": 3.5714285714285716,
+      "extra_pct": 0.0,
+      "noisy_pct": null
+    },
+    "全幅": {
+      "rgb": 6.054456755452588,
+      "tone": 2.29948964468381,
+      "detail": 2.8741844477391467,
+      "p95": 20.0,
+      "miss": 22375,
+      "extra": 6578,
+      "noisy": 4839,
+      "ref_edges": 162234,
+      "image_edges": 142053,
+      "flat": 2175967,
+      "miss_pct": 13.791806896211645,
+      "extra_pct": 4.63066601902107,
+      "noisy_pct": 0.22238388725564312
+    }
+  },
+  "R64": {
+    "水流全段": {
+      "rgb": 7.625779023202948,
+      "tone": 2.3647743868522153,
+      "detail": 3.610940868910561,
+      "p95": 18.66666603088379,
+      "miss": 151,
+      "extra": 5,
+      "noisy": 173,
+      "ref_edges": 1472,
+      "image_edges": 1316,
+      "flat": 3292,
+      "miss_pct": 10.258152173913043,
+      "extra_pct": 0.3799392097264438,
+      "noisy_pct": 5.255164034021871
+    },
+    "交界": {
+      "rgb": 9.202917202511273,
+      "tone": 1.6506348859082471,
+      "detail": 4.380947617490319,
+      "p95": 22.88330078125,
+      "miss": 40,
+      "extra": 5,
+      "noisy": 4,
+      "ref_edges": 491,
+      "image_edges": 467,
+      "flat": 25,
+      "miss_pct": 8.146639511201629,
+      "extra_pct": 1.0706638115631693,
+      "noisy_pct": 16.0
+    },
+    "下游": {
+      "rgb": 8.319462227683976,
+      "tone": 2.384090826544963,
+      "detail": 4.051461319917295,
+      "p95": 18.33333396911621,
+      "miss": 0,
+      "extra": 0,
+      "noisy": 87,
+      "ref_edges": 468,
+      "image_edges": 444,
+      "flat": 307,
+      "miss_pct": 0.0,
+      "extra_pct": 0.0,
+      "noisy_pct": 28.338762214983714
+    },
+    "臂饰": {
+      "rgb": 7.61445810658847,
+      "tone": 2.2061973876640444,
+      "detail": 3.4526145109061988,
+      "p95": 22.66666603088379,
+      "miss": 28,
+      "extra": 27,
+      "noisy": 43,
+      "ref_edges": 1741,
+      "image_edges": 1739,
+      "flat": 4356,
+      "miss_pct": 1.6082711085583,
+      "extra_pct": 1.5526164462334675,
+      "noisy_pct": 0.9871441689623508
+    },
+    "上段亮光": {
+      "rgb": 10.926705652370787,
+      "tone": 2.790894759328742,
+      "detail": 4.833397201627319,
+      "p95": 28.09999656677246,
+      "miss": 0,
+      "extra": 0,
+      "noisy": 0,
+      "ref_edges": 160,
+      "image_edges": 166,
+      "flat": 0,
+      "miss_pct": 0.0,
+      "extra_pct": 0.0,
+      "noisy_pct": null
+    },
+    "中间暗面": {
+      "rgb": 6.229166663757392,
+      "tone": 0.9814386504037039,
+      "detail": 3.0109603881835936,
+      "p95": 15.349995613098145,
+      "miss": 0,
+      "extra": 0,
+      "noisy": 0,
+      "ref_edges": 84,
+      "image_edges": 90,
+      "flat": 0,
+      "miss_pct": 0.0,
+      "extra_pct": 0.0,
+      "noisy_pct": null
+    },
+    "全幅": {
+      "rgb": 6.053007171093367,
+      "tone": 2.298909935991157,
+      "detail": 2.873732305159821,
+      "p95": 20.0,
+      "miss": 22361,
+      "extra": 6578,
+      "noisy": 4839,
+      "ref_edges": 162234,
+      "image_edges": 142082,
+      "flat": 2175967,
+      "miss_pct": 13.783177385751445,
+      "extra_pct": 4.629720865415746,
+      "noisy_pct": 0.22238388725564312
+    }
+  },
+  "changed": 1879,
+  "bounds": [
+    355,
+    1713,
+    398,
+    1884
+  ],
+  "roundoff63": {
+    "max": 1.0,
+    "mean": 0.06718750298023224
+  },
+  "roundoff64": {
+    "max": 1.0,
+    "mean": 0.0706944465637207
+  }
+}

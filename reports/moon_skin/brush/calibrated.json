@@ -1,0 +1,70 @@
+[
+ {
+  "op": "patch",
+  "id": "s1261",
+  "values": {
+   "hardness": 0.85
+  }
+ },
+ {
+  "op": "patch",
+  "id": "s1262",
+  "values": {
+   "hardness": 0.9,
+   "color": "#fbe4e7"
+  }
+ },
+ {
+  "op": "insert",
+  "after": "stream_fade",
+  "gap_ms": 420,
+  "event": {
+   "id": "skin_slope_blur",
+   "op": "stroke",
+   "preset": "blur",
+   "layer": "detail13",
+   "diameter_px": 26,
+   "control_points": [
+    [
+     784,
+     2209,
+     0.11
+    ],
+    [
+     854,
+     2124,
+     0.83
+    ],
+    [
+     910,
+     2067,
+     0.92
+    ],
+    [
+     956,
+     2023,
+     0.93
+    ],
+    [
+     1016,
+     1970,
+     0.53
+    ],
+    [
+     1048,
+     1951,
+     0.1
+    ]
+   ],
+   "sample_step_px": 1.5,
+   "hardness": 0.14,
+   "strength": 0.78,
+   "intent": "斜前臂柔化明暗交界",
+   "group": "肤色过渡",
+   "tags": [
+    "皮肤"
+   ],
+   "blur_radius_px": 1.8
+  }
+ }
+]

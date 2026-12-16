@@ -1,0 +1,1584 @@
+[
+ {
+  "path": "scripts/build_adapter.sh",
+  "category": "core",
+  "bytes": 501,
+  "modified": "2026-12-16 11:35",
+  "summary": ""
+ },
+ {
+  "path": "src/__init__.py",
+  "category": "core",
+  "bytes": 0,
+  "modified": "2026-12-16 11:22",
+  "summary": ""
+ },
+ {
+  "path": "src/adapter.py",
+  "category": "core",
+  "bytes": 6563,
+  "modified": "2026-12-16 20:22",
+  "summary": "ctypes binding for the compiled libmypaint adapter. The adapter exposes only: create/clear/free a transparent surface, export premultiplied RGBA16 as straight RGBA8, create/free a brush, load a MyPaint-compatible JSON preset, submit samples"
+ },
+ {
+  "path": "src/brush_limits.py",
+  "category": "core",
+  "bytes": 9450,
+  "modified": "2026-12-16 20:22",
+  "summary": "Moon brush contract. Validate authored gestures, then derive dense input locally. Bounds are safeguards for this 1727 x 2428 study, not physiological measurements. The restricted player knows nothing about the subject or reference file."
+ },
+ {
+  "path": "src/engine.py",
+  "category": "core",
+  "bytes": 15458,
+  "modified": "2026-12-16 20:15",
+  "summary": "Deterministic layered painting canvas backed by libmypaint. Only blank surfaces + registered generic presets + event records are used. The engine never reads the reference image. Layer buffers are libmypaint premultiplied RGBA16 surfaces; c"
+ },
+ {
+  "path": "src/mixing.py",
+  "category": "core",
+  "bytes": 2430,
+  "modified": "2026-12-16 20:15",
+  "summary": "Colourless, layer-local strokes. Travel, not replay speed, controls deposition."
+ },
+ {
+  "path": "src/native/paint_adapter.c",
+  "category": "core",
+  "bytes": 10857,
+  "modified": "2026-12-16 20:15",
+  "summary": ""
+ },
+ {
+  "path": "src/paintlib.py",
+  "category": "core",
+  "bytes": 20293,
+  "modified": "2026-12-16 11:34",
+  "summary": "Authoring helpers for the hand-painted Phase 1 study. Everything here produces ordinary stroke events (or layer property events): a polygon fill is expanded into multiple legal flat-brush strokes in the event log; there is no fill/vector-tr"
+ },
+ {
+  "path": "src/presets.py",
+  "category": "core",
+  "bytes": 4647,
+  "modified": "2026-12-16 20:22",
+  "summary": "Preset loading and deterministic MyPaint brush-document construction."
+ },
+ {
+  "path": "src/sampling.py",
+  "category": "core",
+  "bytes": 11433,
+  "modified": "2026-12-16 11:21",
+  "summary": "Deterministic control-point interpolation and execution-sample freezing. A stroke event stores sparse, independently editable control points ``[x, y, pressure, t_ms]`` (t relative to stroke start). Execution samples ``[x, y, pressure, t_ms]"
+ },
+ {
+  "path": "scripts/audit_moon_brush.py",
+  "category": "current_moon",
+  "bytes": 3651,
+  "modified": "2026-12-16 20:15",
+  "summary": "Publish and test sparse, paced Moon gestures in an isolated replay tree."
+ },
+ {
+  "path": "scripts/check_moon_detail.py",
+  "category": "current_moon",
+  "bytes": 1732,
+  "modified": "2026-12-16 14:51",
+  "summary": "Render with only the engine, presets and one event stream in a temporary directory."
+ },
+ {
+  "path": "scripts/check_moon_direct.py",
+  "category": "current_moon",
+  "bytes": 1615,
+  "modified": "2026-12-16 14:29",
+  "summary": "Verify event budgets, order and independent replay of the selected candidate."
+ },
+ {
+  "path": "scripts/check_moon_replay.sh",
+  "category": "current_moon",
+  "bytes": 1037,
+  "modified": "2026-12-16 14:17",
+  "summary": ""
+ },
+ {
+  "path": "scripts/inspect_moon_brush.py",
+  "category": "current_moon",
+  "bytes": 2541,
+  "modified": "2026-12-16 16:29",
+  "summary": "Isolate actual single gestures on blank paper for inspection, without an image input."
+ },
+ {
+  "path": "scripts/make_moon_contact_sheets.py",
+  "category": "current_moon",
+  "bytes": 2784,
+  "modified": "2026-12-16 20:47",
+  "summary": "Build labelled contact sheets for the two Moon lesson videos."
+ },
+ {
+  "path": "scripts/measure_moon_clarity.py",
+  "category": "current_moon",
+  "bytes": 2604,
+  "modified": "2026-12-16 15:29",
+  "summary": "Full replay evaluation, with distinct flat-area and true-edge checks."
+ },
+ {
+  "path": "scripts/moon_accents.py",
+  "category": "current_moon",
+  "bytes": 687,
+  "modified": "2026-12-16 14:50",
+  "summary": ""
+ },
+ {
+  "path": "scripts/moon_align.py",
+  "category": "current_moon",
+  "bytes": 4180,
+  "modified": "2026-12-16 14:26",
+  "summary": "Use local image registration to propose control points, never to warp the painting."
+ },
+ {
+  "path": "scripts/moon_analysis.py",
+  "category": "current_moon",
+  "bytes": 9920,
+  "modified": "2026-12-16 20:47",
+  "summary": "Stage-aware Moon measurements. All comparisons use unmodified reference coordinates."
+ },
+ {
+  "path": "scripts/moon_analyzer.py",
+  "category": "current_moon",
+  "bytes": 5309,
+  "modified": "2026-12-16 18:53",
+  "summary": "Build an offline review from a real Moon painting timeline. No writes to painting history."
+ },
+ {
+  "path": "scripts/moon_audit.py",
+  "category": "current_moon",
+  "bytes": 9224,
+  "modified": "2026-12-16 20:05",
+  "summary": "Independent audit of a Moon candidate against its base and the reference. Read-only: never edits runs/ or reference/. Produces JSON + a review board. Usage: python3 -B scripts/moon_audit.py --candidate R64 --base R63 --out reports/moon_audi"
+ },
+ {
+  "path": "scripts/moon_balance.py",
+  "category": "current_moon",
+  "bytes": 2932,
+  "modified": "2026-12-16 14:16",
+  "summary": "Last pass. Test brush width, opacity, whole-stroke colour and tiny translations."
+ },
+ {
+  "path": "scripts/moon_borders.py",
+  "category": "current_moon",
+  "bytes": 5348,
+  "modified": "2026-12-16 15:18",
+  "summary": "Long strokes following the two sides of a transition, then selected ink lines."
+ },
+ {
+  "path": "scripts/moon_budget.py",
+  "category": "current_moon",
+  "bytes": 240,
+  "modified": "2026-12-16 15:02",
+  "summary": "Sweep the edge-aware pruning budget after the upstream refit."
+ },
+ {
+  "path": "scripts/moon_choose_fields.py",
+  "category": "current_moon",
+  "bytes": 1542,
+  "modified": "2026-12-16 15:28",
+  "summary": "Select the final glazes and reject second outlines."
+ },
+ {
+  "path": "scripts/moon_clarity.py",
+  "category": "current_moon",
+  "bytes": 4500,
+  "modified": "2026-12-16 15:19",
+  "summary": "Refit actual brush colours, penalizing unmotivated contrast at two scales."
+ },
+ {
+  "path": "scripts/moon_clean.py",
+  "category": "current_moon",
+  "bytes": 3062,
+  "modified": "2026-12-16 14:47",
+  "summary": "Adjust a single constant colour per mark. Preserve existing curves and alpha. Fit at three scales. Dampen isolated contrast where the reference is smooth."
+ },
+ {
+  "path": "scripts/moon_cleanup.py",
+  "category": "current_moon",
+  "bytes": 18144,
+  "modified": "2026-12-16 16:21",
+  "summary": "R45. Rebuild overlapping locks in depth order, then compare full brush strokes."
+ },
+ {
+  "path": "scripts/moon_cleanup_report.py",
+  "category": "current_moon",
+  "bytes": 3908,
+  "modified": "2026-12-16 16:21",
+  "summary": "Compare full, chronological replays of the R44 parent and the chosen revision."
+ },
+ {
+  "path": "scripts/moon_color_blocks.py",
+  "category": "current_moon",
+  "bytes": 1496,
+  "modified": "2026-12-16 18:42",
+  "summary": "Read-only multiscale scan of locally consistent colour residuals."
+ },
+ {
+  "path": "scripts/moon_compare_full.py",
+  "category": "current_moon",
+  "bytes": 874,
+  "modified": "2026-12-16 18:18",
+  "summary": "Package unmodified original and replay PNG in a portable offline comparison."
+ },
+ {
+  "path": "scripts/moon_complete_lines.py",
+  "category": "current_moon",
+  "bytes": 1683,
+  "modified": "2026-12-16 15:57",
+  "summary": "Complete open silhouettes and select which guides also need a finishing mark."
+ },
+ {
+  "path": "scripts/moon_contour_probe.py",
+  "category": "current_moon",
+  "bytes": 5324,
+  "modified": "2026-12-16 14:58",
+  "summary": "Probe: trace high-residual reference contours inside a hotspot with thin taper strokes."
+ },
+ {
+  "path": "scripts/moon_detail.py",
+  "category": "current_moon",
+  "bytes": 8072,
+  "modified": "2026-12-16 14:44",
+  "summary": "Trial brush strokes from elongated differences in lightness. No raster stamps. The image analysis proposes sparse curves. Scoring uses libmypaint coverage and the result is always replayed from blank by the regular engine."
+ },
+ {
+  "path": "scripts/moon_direct.py",
+  "category": "current_moon",
+  "bytes": 3603,
+  "modified": "2026-12-16 14:26",
+  "summary": "Solve brush colours and sparse landmark motion on Moon_R9. No reference needed for replay."
+ },
+ {
+  "path": "scripts/moon_drop_pair.py",
+  "category": "current_moon",
+  "bytes": 3428,
+  "modified": "2026-12-16 17:20",
+  "summary": "Revisit the final glint and its contact shadow together, without new strokes."
+ },
+ {
+  "path": "scripts/moon_edge_strokes_probe.py",
+  "category": "current_moon",
+  "bytes": 6150,
+  "modified": "2026-12-16 14:48",
+  "summary": "Probe: residual-ridge following fine strokes on top of R12a."
+ },
+ {
+  "path": "scripts/moon_edges.py",
+  "category": "current_moon",
+  "bytes": 4631,
+  "modified": "2026-12-16 14:29",
+  "summary": "Fit small strokes to reference ridges. Keep all motion in editable brush controls."
+ },
+ {
+  "path": "scripts/moon_eye_commit.py",
+  "category": "current_moon",
+  "bytes": 2263,
+  "modified": "2026-12-16 15:53",
+  "summary": "Archive the selected gestures. Preserve the shared structure of the sketch."
+ },
+ {
+  "path": "scripts/moon_eye_fit.py",
+  "category": "current_moon",
+  "bytes": 10467,
+  "modified": "2026-12-16 15:52",
+  "summary": "Turn the eye study into an early stage with stable junctions and foreground locks."
+ },
+ {
+  "path": "scripts/moon_eyes.py",
+  "category": "current_moon",
+  "bytes": 2455,
+  "modified": "2026-12-16 15:49",
+  "summary": "Rebuild the eyes as early, ordered, connected gestures."
+ },
+ {
+  "path": "scripts/moon_finish_detail.py",
+  "category": "current_moon",
+  "bytes": 5942,
+  "modified": "2026-12-16 14:46",
+  "summary": "Prefer continuous light transitions and penalize extraneous edges."
+ },
+ {
+  "path": "scripts/moon_finish_fields.py",
+  "category": "current_moon",
+  "bytes": 1041,
+  "modified": "2026-12-16 15:27",
+  "summary": "Curated strokes for areas where isolated dabs interrupt a large surface."
+ },
+ {
+  "path": "scripts/moon_fit.py",
+  "category": "current_moon",
+  "bytes": 6087,
+  "modified": "2026-12-16 14:09",
+  "summary": "Bounded brush trials. Only the scoring side sees the reference. No pixel colours are sampled for paint. Keep control count, layer, order and brush. The score is a proxy over a reduced-size composite of brush alpha footprints. All final meas"
+ },
+ {
+  "path": "scripts/moon_glaze.py",
+  "category": "current_moon",
+  "bytes": 9925,
+  "modified": "2026-12-16 19:43",
+  "summary": "Local source-over measurements for a hand-authored set of Moon strokes. Only the preview solver sees the reference. It produces ordinary single-colour brush edits."
+ },
+ {
+  "path": "scripts/moon_glaze_report.py",
+  "category": "current_moon",
+  "bytes": 4304,
+  "modified": "2026-12-16 19:44",
+  "summary": "Check archived paintings, swap complete water passes and expose true composited alpha."
+ },
+ {
+  "path": "scripts/moon_gloss.py",
+  "category": "current_moon",
+  "bytes": 8071,
+  "modified": "2026-12-16 18:27",
+  "summary": "Propose sparse pressure strokes from light and dark ridges, evaluate complete marks."
+ },
+ {
+  "path": "scripts/moon_gloss_marks.py",
+  "category": "current_moon",
+  "bytes": 1049,
+  "modified": "2026-12-16 18:29",
+  "summary": "Short accents with hand-set tangents and locally adjustable position."
+ },
+ {
+  "path": "scripts/moon_gloss_report.py",
+  "category": "current_moon",
+  "bytes": 2584,
+  "modified": "2026-12-16 18:33",
+  "summary": ""
+ },
+ {
+  "path": "scripts/moon_guard.py",
+  "category": "current_moon",
+  "bytes": 276,
+  "modified": "2026-12-16 15:02",
+  "summary": "Same edge-aware pruning rule with and without early changes."
+ },
+ {
+  "path": "scripts/moon_hand_accents.py",
+  "category": "current_moon",
+  "bytes": 2670,
+  "modified": "2026-12-16 17:37",
+  "summary": ""
+ },
+ {
+  "path": "scripts/moon_hand_build.py",
+  "category": "current_moon",
+  "bytes": 3339,
+  "modified": "2026-12-16 17:32",
+  "summary": ""
+ },
+ {
+  "path": "scripts/moon_hand_commit.py",
+  "category": "current_moon",
+  "bytes": 2009,
+  "modified": "2026-12-16 17:38",
+  "summary": "Use four connected dividers underneath the independent wing and shadow layers."
+ },
+ {
+  "path": "scripts/moon_hand_edges.py",
+  "category": "current_moon",
+  "bytes": 3171,
+  "modified": "2026-12-16 17:36",
+  "summary": "Check thin contours with a margin around the target and both underpaintings."
+ },
+ {
+  "path": "scripts/moon_hand_finish.py",
+  "category": "current_moon",
+  "bytes": 1931,
+  "modified": "2026-12-16 17:35",
+  "summary": "Lock the occluded knuckles, then re-fit only butterfly strokes and contact shadows."
+ },
+ {
+  "path": "scripts/moon_hand_fit.py",
+  "category": "current_moon",
+  "bytes": 5674,
+  "modified": "2026-12-16 17:45",
+  "summary": "Fit the visible butterfly independently of inferred knuckles. Use only sparse brush events."
+ },
+ {
+  "path": "scripts/moon_hand_refine.py",
+  "category": "current_moon",
+  "bytes": 2390,
+  "modified": "2026-12-16 17:35",
+  "summary": ""
+ },
+ {
+  "path": "scripts/moon_hand_report.py",
+  "category": "current_moon",
+  "bytes": 2578,
+  "modified": "2026-12-16 17:46",
+  "summary": "Lay out side-by-side, labelled review sheets from exported comparisons."
+ },
+ {
+  "path": "scripts/moon_hand_silhouette.py",
+  "category": "current_moon",
+  "bytes": 7644,
+  "modified": "2026-12-16 17:46",
+  "summary": "Evaluate both wing opacity and colour. The outline is a scoring guide only."
+ },
+ {
+  "path": "scripts/moon_hand_split.py",
+  "category": "current_moon",
+  "bytes": 692,
+  "modified": "2026-12-16 17:30",
+  "summary": "Explicit review of stroke ownership in R52. Remove butterfly marks for analysis."
+ },
+ {
+  "path": "scripts/moon_hand_trace.py",
+  "category": "current_moon",
+  "bytes": 1363,
+  "modified": "2026-12-16 17:29",
+  "summary": ""
+ },
+ {
+  "path": "scripts/moon_hand_verify.py",
+  "category": "current_moon",
+  "bytes": 2802,
+  "modified": "2026-12-16 17:45",
+  "summary": "Replay the paired alternatives at full resolution; never read a generated plate here."
+ },
+ {
+  "path": "scripts/moon_history.py",
+  "category": "current_moon",
+  "bytes": 7257,
+  "modified": "2026-12-16 16:27",
+  "summary": "Local, append-only history of painting goals, independent of repository Git. Each branch is a digest of its parent, the target, and a compact edit list. A complete base is stored once. Checkpoints reference prefixes rather than PNGs."
+ },
+ {
+  "path": "scripts/moon_inlay.py",
+  "category": "current_moon",
+  "bytes": 1849,
+  "modified": "2026-12-16 15:23",
+  "summary": "Restore continuous design lines in the same editable event timeline."
+ },
+ {
+  "path": "scripts/moon_lash_accents.py",
+  "category": "current_moon",
+  "bytes": 4345,
+  "modified": "2026-12-16 16:00",
+  "summary": "Use the linked early geometry, and give lash and fringe edges distinct values."
+ },
+ {
+  "path": "scripts/moon_linework.py",
+  "category": "current_moon",
+  "bytes": 7238,
+  "modified": "2026-12-16 15:55",
+  "summary": "Build an early editable drawing. Match sparse lines to reference ridges."
+ },
+ {
+  "path": "scripts/moon_loupe.py",
+  "category": "current_moon",
+  "bytes": 4826,
+  "modified": "2026-12-16 19:13",
+  "summary": "Read-only inspection of a Moon painting. All coordinates in reference pixels."
+ },
+ {
+  "path": "scripts/moon_lustre.py",
+  "category": "current_moon",
+  "bytes": 23343,
+  "modified": "2026-12-16 20:40",
+  "summary": "Moon R67 local studies. Images enter measurements only, never the drawing score."
+ },
+ {
+  "path": "scripts/moon_lustre_base.py",
+  "category": "current_moon",
+  "bytes": 4674,
+  "modified": "2026-12-16 20:40",
+  "summary": "Check softness of existing shadow strokes, before water and light."
+ },
+ {
+  "path": "scripts/moon_lustre_finish.py",
+  "category": "current_moon",
+  "bytes": 3057,
+  "modified": "2026-12-16 20:35",
+  "summary": "Remove unsupported trial strokes and archive the accepted pressure gestures."
+ },
+ {
+  "path": "scripts/moon_lustre_review.py",
+  "category": "current_moon",
+  "bytes": 2953,
+  "modified": "2026-12-16 20:38",
+  "summary": "Build R68 review from archived renders. All measurements use original coordinates."
+ },
+ {
+  "path": "scripts/moon_metal.py",
+  "category": "current_moon",
+  "bytes": 10049,
+  "modified": "2026-12-16 19:16",
+  "summary": "Hand-authored branch studies. Produces previews only unless explicitly archived."
+ },
+ {
+  "path": "scripts/moon_metal_report.py",
+  "category": "current_moon",
+  "bytes": 4686,
+  "modified": "2026-12-16 19:20",
+  "summary": "Make a portable inspection page from archived renders. No event or history writes."
+ },
+ {
+  "path": "scripts/moon_optics.py",
+  "category": "current_moon",
+  "bytes": 17094,
+  "modified": "2026-12-16 21:04",
+  "summary": "Paired brush trials for armlet and butterfly. No image data is emitted to the score."
+ },
+ {
+  "path": "scripts/moon_optics_check.py",
+  "category": "current_moon",
+  "bytes": 2037,
+  "modified": "2026-12-16 20:01",
+  "summary": "Separate Canny continuity changes from actual degradation at the same points."
+ },
+ {
+  "path": "scripts/moon_optics_report.py",
+  "category": "current_moon",
+  "bytes": 3663,
+  "modified": "2026-12-16 20:02",
+  "summary": "Build the viewer only from archived paintings and brush replays."
+ },
+ {
+  "path": "scripts/moon_optics_trials.py",
+  "category": "current_moon",
+  "bytes": 2422,
+  "modified": "2026-12-16 20:03",
+  "summary": "Paired controls. Hold all other brush parameters constant for each ablation."
+ },
+ {
+  "path": "scripts/moon_patch_review.py",
+  "category": "current_moon",
+  "bytes": 5695,
+  "modified": "2026-12-16 20:15",
+  "summary": "Read-only local review of a plan authored by a person or a language model."
+ },
+ {
+  "path": "scripts/moon_profiles.py",
+  "category": "current_moon",
+  "bytes": 6208,
+  "modified": "2026-12-16 18:34",
+  "summary": "Same-location normal sections across reference ridges. Diagnostic use only."
+ },
+ {
+  "path": "scripts/moon_progress.py",
+  "category": "current_moon",
+  "bytes": 4235,
+  "modified": "2026-12-16 18:52",
+  "summary": "Replay true chapter ends. A later trial is included only as a verified extension."
+ },
+ {
+  "path": "scripts/moon_prune.py",
+  "category": "current_moon",
+  "bytes": 5225,
+  "modified": "2026-12-16 15:02",
+  "summary": "Compare deletion with upstream edits on R21. Final measurements require a cold replay."
+ },
+ {
+  "path": "scripts/moon_quiet.py",
+  "category": "current_moon",
+  "bytes": 1754,
+  "modified": "2026-12-16 15:25",
+  "summary": "Use the reference to choose long glazes with small lateral colour variation."
+ },
+ {
+  "path": "scripts/moon_reduce_clarity.py",
+  "category": "current_moon",
+  "bytes": 2518,
+  "modified": "2026-12-16 15:25",
+  "summary": "Remove redundant repainting while protecting the clean field and line work."
+ },
+ {
+  "path": "scripts/moon_regions.py",
+  "category": "current_moon",
+  "bytes": 6423,
+  "modified": "2026-12-16 17:06",
+  "summary": "Read-only regional review for Moon. Keep reference areas fixed across versions."
+ },
+ {
+  "path": "scripts/moon_relief.py",
+  "category": "current_moon",
+  "bytes": 2828,
+  "modified": "2026-12-16 20:35",
+  "summary": "Read-only ridge and trough review for the Moon analyser. The two flanks must both support the sign. A single step has near-zero response. A candidate is evidence of a local contrast deficit, not a semantic label."
+ },
+ {
+  "path": "scripts/moon_repair.py",
+  "category": "current_moon",
+  "bytes": 1695,
+  "modified": "2026-12-16 14:42",
+  "summary": "Extend a recorded Moon study with sparse repair strokes."
+ },
+ {
+  "path": "scripts/moon_retouch_probe.py",
+  "category": "current_moon",
+  "bytes": 5404,
+  "modified": "2026-12-16 14:47",
+  "summary": "Probe: greedy residual-driven taper dabs on top of an existing Moon render."
+ },
+ {
+  "path": "scripts/moon_review.py",
+  "category": "current_moon",
+  "bytes": 2346,
+  "modified": "2026-12-16 16:35",
+  "summary": "Inspection only. All displays are derived from source JPEG or unmodified replay outputs."
+ },
+ {
+  "path": "scripts/moon_review_finish.py",
+  "category": "current_moon",
+  "bytes": 3976,
+  "modified": "2026-12-16 16:41",
+  "summary": "Select whole, single-colour finishing strokes against the live R47 composite."
+ },
+ {
+  "path": "scripts/moon_review_fit.py",
+  "category": "current_moon",
+  "bytes": 6756,
+  "modified": "2026-12-16 16:38",
+  "summary": "Fit sparse existing brush gestures through the whole visible layer stack."
+ },
+ {
+  "path": "scripts/moon_review_ink.py",
+  "category": "current_moon",
+  "bytes": 3493,
+  "modified": "2026-12-16 16:44",
+  "summary": "Fit one sparse ink pass to unresolved highlights and dark ridges."
+ },
+ {
+  "path": "scripts/moon_review_viewer.py",
+  "category": "current_moon",
+  "bytes": 625,
+  "modified": "2026-12-16 16:45",
+  "summary": "Bundle unaltered files for an offline wipe comparison."
+ },
+ {
+  "path": "scripts/moon_revise.py",
+  "category": "current_moon",
+  "bytes": 4369,
+  "modified": "2026-12-16 14:59",
+  "summary": "Move early repairs and refit upstream brush choices through the surviving overpaint."
+ },
+ {
+  "path": "scripts/moon_rollback.py",
+  "category": "current_moon",
+  "bytes": 2977,
+  "modified": "2026-12-16 17:16",
+  "summary": "Counterfactual replay. Restore one historical stroke plus linked guides at a time."
+ },
+ {
+  "path": "scripts/moon_scale_probe.py",
+  "category": "current_moon",
+  "bytes": 4704,
+  "modified": "2026-12-16 16:49",
+  "summary": "Read-only R49 study. Same physical gestures at two detail-layer resolutions."
+ },
+ {
+  "path": "scripts/moon_sections.py",
+  "category": "current_moon",
+  "bytes": 4591,
+  "modified": "2026-12-16 20:03",
+  "summary": "Optical evidence from aligned originals and painting replays. Report missing ridges."
+ },
+ {
+  "path": "scripts/moon_select.py",
+  "category": "current_moon",
+  "bytes": 1409,
+  "modified": "2026-12-16 15:04",
+  "summary": "Restore a short list of sensitive strokes after inspecting the economy pass."
+ },
+ {
+  "path": "scripts/moon_silver.py",
+  "category": "current_moon",
+  "bytes": 4482,
+  "modified": "2026-12-16 19:01",
+  "summary": "Authored R55 silver inlay study. Try a specified plan without changing saved history."
+ },
+ {
+  "path": "scripts/moon_silver_fit.py",
+  "category": "current_moon",
+  "bytes": 7710,
+  "modified": "2026-12-16 19:13",
+  "summary": "A ruler for the specific silver study. Nudge selected handles, keep strokes and layers fixed."
+ },
+ {
+  "path": "scripts/moon_silver_report.py",
+  "category": "current_moon",
+  "bytes": 3219,
+  "modified": "2026-12-16 19:06",
+  "summary": "Build review artifacts from saved full renders, without changing their history."
+ },
+ {
+  "path": "scripts/moon_skin_finish.py",
+  "category": "current_moon",
+  "bytes": 669,
+  "modified": "2026-12-16 20:19",
+  "summary": "Selected edits, kept separate from the six diagnostic variants."
+ },
+ {
+  "path": "scripts/moon_skin_probe.py",
+  "category": "current_moon",
+  "bytes": 4113,
+  "modified": "2026-12-16 20:08",
+  "summary": "Read-only skin study. Measure candidate operations without exporting altered paintings."
+ },
+ {
+  "path": "scripts/moon_skin_render.py",
+  "category": "current_moon",
+  "bytes": 2320,
+  "modified": "2026-12-16 20:18",
+  "summary": "Full canvas comparisons. Reuse unchanged layers only, never carry over a changed surface."
+ },
+ {
+  "path": "scripts/moon_skin_report.py",
+  "category": "current_moon",
+  "bytes": 614,
+  "modified": "2026-12-16 20:08",
+  "summary": "Standalone cross-section viewer, source crops and measured curves only."
+ },
+ {
+  "path": "scripts/moon_skin_review.py",
+  "category": "current_moon",
+  "bytes": 3951,
+  "modified": "2026-12-16 20:20",
+  "summary": "Build a standalone side-by-side viewer from brush replays. No fitting at export."
+ },
+ {
+  "path": "scripts/moon_skin_section.py",
+  "category": "current_moon",
+  "bytes": 2406,
+  "modified": "2026-12-16 20:07",
+  "summary": "Oblique profiles across the arm. Hypothetical blends only return measurements."
+ },
+ {
+  "path": "scripts/moon_skin_trials.py",
+  "category": "current_moon",
+  "bytes": 8209,
+  "modified": "2026-12-16 20:22",
+  "summary": "Replay brush trials only on the indicated layers, then verify with full canvas renders."
+ },
+ {
+  "path": "scripts/moon_soften.py",
+  "category": "current_moon",
+  "bytes": 2791,
+  "modified": "2026-12-16 14:48",
+  "summary": "Repaint gradients with soft brush paths. Reject large changes near other edges."
+ },
+ {
+  "path": "scripts/moon_spray.py",
+  "category": "current_moon",
+  "bytes": 522,
+  "modified": "2026-12-16 14:49",
+  "summary": "Use continuous spray at an explicitly recorded dab spacing."
+ },
+ {
+  "path": "scripts/moon_surface.py",
+  "category": "current_moon",
+  "bytes": 3376,
+  "modified": "2026-12-16 17:17",
+  "summary": "Material pass. A continuous base with independent secondary shadows and glints."
+ },
+ {
+  "path": "scripts/moon_surface_review.py",
+  "category": "current_moon",
+  "bytes": 2823,
+  "modified": "2026-12-16 17:20",
+  "summary": "Compare full native replays with independently disabled layers. No input image in rendering."
+ },
+ {
+  "path": "scripts/moon_timeline.py",
+  "category": "current_moon",
+  "bytes": 7585,
+  "modified": "2026-12-16 20:15",
+  "summary": "Compile an editable plan into a chronological Moon event stream. IDs survive edits. Only seq, timestamps and chapter boundaries are regenerated. Each move specifies a point in time independently of its target layer."
+ },
+ {
+  "path": "scripts/moon_tone_probe.py",
+  "category": "current_moon",
+  "bytes": 3900,
+  "modified": "2026-12-16 14:56",
+  "summary": "Probe: broad airbrush tone correction restricted to a hotspot box."
+ },
+ {
+  "path": "scripts/moon_unspot.py",
+  "category": "current_moon",
+  "bytes": 645,
+  "modified": "2026-12-16 15:29",
+  "summary": "Replace the disconnected spot by the continuous background shadow."
+ },
+ {
+  "path": "scripts/moon_visible_review.py",
+  "category": "current_moon",
+  "bytes": 1510,
+  "modified": "2026-12-16 17:13",
+  "summary": "Trace the final visible contribution in review windows back to editable strokes."
+ },
+ {
+  "path": "scripts/moon_water.py",
+  "category": "current_moon",
+  "bytes": 8237,
+  "modified": "2026-12-16 19:27",
+  "summary": "Study a translucent runnel crossing the left armlet. All marks are sparse pressure paths."
+ },
+ {
+  "path": "scripts/moon_water_report.py",
+  "category": "current_moon",
+  "bytes": 3491,
+  "modified": "2026-12-16 19:30",
+  "summary": "An archive of all eight combinations of the three real water layers."
+ },
+ {
+  "path": "scripts/render_moon_strokes.py",
+  "category": "current_moon",
+  "bytes": 102817,
+  "modified": "2026-12-16 20:46",
+  "summary": "Moon 逐笔绘画视频：75% 画布 + 25% 原图参考 / 步骤讲解（无声版）。 两种模式： full R62 成稿从空白画布逐笔重放（3,745 笔，12x 快放，短笔至少 2 帧） revisions R58 → R60 → R61 → R62 改笔逐笔回放（22 改笔、21 新增、2 撤下） 左 75% 为画布：画布全览 + 自动跟笔特写；右 25% 自上而下是原图参考、 步骤、注重点、正在画什么、本笔参数。视频无音轨、无配音。 用法： python3 script"
+ },
+ {
+  "path": "scripts/validate_moon_lesson.py",
+  "category": "current_moon",
+  "bytes": 3233,
+  "modified": "2026-12-16 20:23",
+  "summary": "Validate the rendered Moon lesson videos against the source final PNGs."
+ },
+ {
+  "path": "scripts/verify_moon_clarity.py",
+  "category": "current_moon",
+  "bytes": 2450,
+  "modified": "2026-12-16 15:28",
+  "summary": "Check the clarity revision against archived plans and two isolated replays."
+ },
+ {
+  "path": "scripts/verify_moon_history.py",
+  "category": "current_moon",
+  "bytes": 3780,
+  "modified": "2026-12-16 15:08",
+  "summary": "Recreate the experiment's labels, check edit scopes and verify replay from history."
+ },
+ {
+  "path": "scripts/write_moon_manifest.py",
+  "category": "current_moon",
+  "bytes": 8749,
+  "modified": "2026-12-16 21:04",
+  "summary": "Write reports/moon_lesson/manifest.json + README.md for the Moon lesson videos."
+ },
+ {
+  "path": "scripts/lead_ai_apply.py",
+  "category": "deprecated_mlp",
+  "bytes": 2625,
+  "modified": "2026-12-16 19:04",
+  "summary": "Apply learned stroke edits to Moon_R55 and render full canvas (Lead AI branch)."
+ },
+ {
+  "path": "scripts/lead_ai_batch.py",
+  "category": "deprecated_mlp",
+  "bytes": 2103,
+  "modified": "2026-12-16 19:04",
+  "summary": "Batch-render top-K learned / rule edit candidates on top of R55."
+ },
+ {
+  "path": "scripts/lead_ai_batch2.py",
+  "category": "deprecated_mlp",
+  "bytes": 2051,
+  "modified": "2026-12-16 19:09",
+  "summary": "Larger-budget MLP/rule edits on R55 and on LeadX4 base."
+ },
+ {
+  "path": "scripts/lead_ai_batch3.py",
+  "category": "deprecated_mlp",
+  "bytes": 2045,
+  "modified": "2026-12-16 19:12",
+  "summary": "Budget sweep: MLP around the knee, plus rule baselines at matched budgets."
+ },
+ {
+  "path": "scripts/lead_ai_batch4.py",
+  "category": "deprecated_mlp",
+  "bytes": 1088,
+  "modified": "2026-12-16 19:21",
+  "summary": ""
+ },
+ {
+  "path": "scripts/lead_ai_batch_stage.py",
+  "category": "deprecated_mlp",
+  "bytes": 1121,
+  "modified": "2026-12-16 19:27",
+  "summary": "Render top-K stage-normalized MLP edits on LeadX4."
+ },
+ {
+  "path": "scripts/lead_ai_board.py",
+  "category": "deprecated_mlp",
+  "bytes": 4101,
+  "modified": "2026-12-16 19:52",
+  "summary": ""
+ },
+ {
+  "path": "scripts/lead_ai_eval.py",
+  "category": "deprecated_mlp",
+  "bytes": 3932,
+  "modified": "2026-12-16 19:47",
+  "summary": "Evaluate AI edit candidates against R55/reference; save reports/moon_lead_ai/eval.json."
+ },
+ {
+  "path": "scripts/lead_ai_html.py",
+  "category": "deprecated_mlp",
+  "bytes": 33113,
+  "modified": "2026-12-16 19:52",
+  "summary": ""
+ },
+ {
+  "path": "scripts/lead_ai_model.py",
+  "category": "deprecated_mlp",
+  "bytes": 7349,
+  "modified": "2026-12-16 19:01",
+  "summary": "Learned stroke-edit ranker trained on real brush-footprint trials (Lead branch). Features are pre-edit only. Target is log1p(proxy reward) from moon_ai/trials.json. The model only ranks which existing gesture to revisit; final acceptance is"
+ },
+ {
+  "path": "scripts/lead_ai_model_random.py",
+  "category": "deprecated_mlp",
+  "bytes": 2674,
+  "modified": "2026-12-16 19:17",
+  "summary": "Random 5-fold CV for the edit-reward ranker; saves OOF and full-data ensemble."
+ },
+ {
+  "path": "scripts/lead_ai_model_stage.py",
+  "category": "deprecated_mlp",
+  "bytes": 3811,
+  "modified": "2026-12-16 19:26",
+  "summary": "Stage-normalized edit ranker trained only on editable trials (Lead AI branch). Target: z-score of log1p(proxy reward) within each drawing stage, among editable strokes. Random 5-fold CV; final 5-seed ensemble trained on all editable trials."
+ },
+ {
+  "path": "scripts/lead_ai_probe.py",
+  "category": "deprecated_mlp",
+  "bytes": 2707,
+  "modified": "2026-12-16 19:23",
+  "summary": "Probe alternative targets/architectures for the trial ranker (CV only, no rendering)."
+ },
+ {
+  "path": "scripts/lead_ai_probe2.py",
+  "category": "deprecated_mlp",
+  "bytes": 1233,
+  "modified": "2026-12-16 19:25",
+  "summary": ""
+ },
+ {
+  "path": "scripts/lead_ai_probe_stage_loso.py",
+  "category": "deprecated_mlp",
+  "bytes": 1225,
+  "modified": "2026-12-16 19:41",
+  "summary": ""
+ },
+ {
+  "path": "scripts/lead_ai_report.py",
+  "category": "deprecated_mlp",
+  "bytes": 5465,
+  "modified": "2026-12-16 19:16",
+  "summary": "Assemble ML experiment metrics: CV ranking, baselines, permutation importance, actual single-edit gains."
+ },
+ {
+  "path": "scripts/lead_ai_report_final.py",
+  "category": "deprecated_mlp",
+  "bytes": 5401,
+  "modified": "2026-12-16 19:36",
+  "summary": "Final report metrics: stage-normalized MLP CV, permutation importance, single-edit verification."
+ },
+ {
+  "path": "scripts/lead_ai_single.py",
+  "category": "deprecated_mlp",
+  "bytes": 1417,
+  "modified": "2026-12-16 19:06",
+  "summary": "Render single-stroke edits for top candidates; measure actual full-canvas gain."
+ },
+ {
+  "path": "scripts/lead_ai_single96.py",
+  "category": "deprecated_mlp",
+  "bytes": 1311,
+  "modified": "2026-12-16 19:14",
+  "summary": "Single-edit full-canvas trials for the top-96 MLP-selected edits (labels vs proxy check)."
+ },
+ {
+  "path": "scripts/lead_ai_single_stage.py",
+  "category": "deprecated_mlp",
+  "bytes": 1315,
+  "modified": "2026-12-16 19:31",
+  "summary": "Single-edit full-canvas verification of the final stage-model top-192 selection."
+ },
+ {
+  "path": "scripts/lead_ai_trials.py",
+  "category": "deprecated_mlp",
+  "bytes": 5590,
+  "modified": "2026-12-16 19:00",
+  "summary": "Estimate edit rewards from real brush footprints (Lead branch). Adapted from the shared moon_ai trial generator; writes to reports/moon_lead_ai only. Only the full-canvas replay is authoritative; these rewards are training labels."
+ },
+ {
+  "path": "scripts/agent_forensics.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 19802,
+  "modified": "2026-12-16 14:45",
+  "summary": "Read-only forensic error analysis of Moon_R11 vs reference/source.jpg. Writes only reports/moon_diag/agent_* artifacts. Does not touch runs/, other reports, or existing scripts. Re-run: python3 -B scripts/agent_forensics.py"
+ },
+ {
+  "path": "scripts/agent_probe.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 9419,
+  "modified": "2026-12-16 14:47",
+  "summary": "Diagnostic probe: append N=40 thin 'taper' strokes along dark residual ridges to Moon_R11's event stream, cold-replay with libmypaint, and measure MAE change. Read-only on existing runs. Writes only reports/moon_diag/agent_probe/*. Re-run: "
+ },
+ {
+  "path": "scripts/audit_actions.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 136933,
+  "modified": "2026-12-16 13:41",
+  "summary": "H1 action audit (M1.2 \"human-followable\" study) — reproducible, stdlib only. Reads (never writes): runs/H1/{events.jsonl,run.json,final.png} runs/B1/{events.jsonl,run.json} (M1.1 baseline, same script) scripts/{paint_h1.py,paint_b1.py,paint"
+ },
+ {
+  "path": "scripts/check_lesson_text.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3186,
+  "modified": "2026-12-16 12:57",
+  "summary": "Check lesson.md wording against actual event geometry/order. Rules verified: 1. Chapter 07 four-finger block-in strokes s0198..s0201 start at the fingertip (smaller viewport x) and end at the finger root (larger x). lesson.md must describe "
+ },
+ {
+  "path": "scripts/compare_moon.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 2526,
+  "modified": "2026-12-16 13:47",
+  "summary": "Read-only evaluation of already rendered passes. No drawing code depends on this file."
+ },
+ {
+  "path": "scripts/compare_moon_detail.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 5292,
+  "modified": "2026-12-16 14:52",
+  "summary": "Diagnostic only. No composites used in any replay."
+ },
+ {
+  "path": "scripts/compare_moon_direct.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3559,
+  "modified": "2026-12-16 14:29",
+  "summary": "Read-only evaluation of already rendered passes. No drawing code depends on this file."
+ },
+ {
+  "path": "scripts/compare_moon_next.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 2999,
+  "modified": "2026-12-16 14:19",
+  "summary": "Read-only evaluation of already rendered passes. No drawing code depends on this file."
+ },
+ {
+  "path": "scripts/evaluate_c.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 68353,
+  "modified": "2026-12-16 12:42",
+  "summary": "Evaluate the C-class painting-method reconstruction experiment (M1.1). Reads runs/C_*/events.jsonl + final.png + run.json (never modifies existing B0/B1 outputs), verifies cold-replay determinism under PYTHONHASHSEED=0/1, computes structura"
+ },
+ {
+  "path": "scripts/evaluate_h1.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 100446,
+  "modified": "2026-12-16 13:43",
+  "summary": "M1.2 H1 evaluation: rendered-canvas structure metrics + reference-seeded fingertip probes. Scope (frozen inputs, never modified here) reference/analysis/study_viewport_ref.png 647x1410 reference viewport runs/H1/final.png 647x1410 rendered "
+ },
+ {
+  "path": "scripts/lead_clarity.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3136,
+  "modified": "2026-12-16 15:49",
+  "summary": "Apply the clarity colour refit directly to an event stream (Lead branch)."
+ },
+ {
+  "path": "scripts/lead_manual.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3164,
+  "modified": "2026-12-16 16:46",
+  "summary": "Hand-placed fine ink/highlight accents for critic must-fix ROIs (Lead branch)."
+ },
+ {
+  "path": "scripts/lead_sweep.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3067,
+  "modified": "2026-12-16 15:47",
+  "summary": "Residual-ridge paint sweep on top of an arbitrary event stream (Lead branch)."
+ },
+ {
+  "path": "scripts/lead_targeted.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3396,
+  "modified": "2026-12-16 16:26",
+  "summary": "ROI-targeted residual-ridge strokes on top of an event stream (Lead branch)."
+ },
+ {
+  "path": "scripts/lead_targeted_taper.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3393,
+  "modified": "2026-12-16 16:38",
+  "summary": "ROI-targeted residual-ridge strokes on top of an event stream (Lead branch)."
+ },
+ {
+  "path": "scripts/lead_water.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3316,
+  "modified": "2026-12-16 18:21",
+  "summary": "Water-streak micro dabs on top of an event stream (Lead branch)."
+ },
+ {
+  "path": "scripts/make_assets.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 2583,
+  "modified": "2026-12-16 11:54",
+  "summary": "Create assets/ comparison cards from the actual rendered frames."
+ },
+ {
+  "path": "scripts/make_calibration.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 11846,
+  "modified": "2026-12-16 11:39",
+  "summary": "M0 calibration: five presets × pressure/speed, arcs, overlaps, eraser, clip. Outputs calibration/calibration_sheet.png, calibration/m0_self_test.png and calibration/m0_report.json. Everything is rendered from blank surfaces with the same ev"
+ },
+ {
+  "path": "scripts/make_manifest.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 11373,
+  "modified": "2026-12-16 12:11",
+  "summary": "Build manifest.json: deliverables, hashes, versions, verification and review index."
+ },
+ {
+  "path": "scripts/make_manifest_m1_1.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 13911,
+  "modified": "2026-12-16 12:48",
+  "summary": "Build M1.1 manifest.json: M1.0 deliverables (unchanged) + B1/C/teaching/sync/reviews."
+ },
+ {
+  "path": "scripts/make_manifest_m1_2.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 11605,
+  "modified": "2026-12-16 14:32",
+  "summary": "Build M1.2 manifest.json: M1.2 deliverables + preserved M1.1 history + reviews."
+ },
+ {
+  "path": "scripts/make_presets.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 8805,
+  "modified": "2026-12-16 11:38",
+  "summary": "Build the five frozen MyPaint-compatible presets for Phase 1. The upstream `modelling.myb` is used only as a complete schema template (every setting/input gets reset below). All response curves are authored for this project; they are starti"
+ },
+ {
+  "path": "scripts/make_variants.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 26377,
+  "modified": "2026-12-16 12:05",
+  "summary": "M1 optimisation experiment: B0 baseline -> A (delete/merge), B (trajectory refit), AB. Everything is derived deterministically from runs/B0/events.jsonl. The script renders each variant from blank surfaces, checks the protection gates relat"
+ },
+ {
+  "path": "scripts/paint_b1.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 58420,
+  "modified": "2026-12-16 12:27",
+  "summary": "B1 structural rebuild (M1.1): hand / wrist / forearm / cuff / butterfly. All marks are ordinary libmypaint stroke events generated from hand-authored geometry; replay from blank surfaces yields the checkpoint images. Nothing here reads refe"
+ },
+ {
+  "path": "scripts/paint_c_variants.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 47472,
+  "modified": "2026-12-16 12:39",
+  "summary": "C-class painting-method reconstruction experiment (M1.1). Four subject regions, each painted with substantively different methods, using ordinary libmypaint stroke events only (Painter / fill_polygon / ribbon). No reference pixels are read "
+ },
+ {
+  "path": "scripts/paint_h1.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 39266,
+  "modified": "2026-12-16 13:27",
+  "summary": "H1 — human-followable hand / wrist / forearm study (M1.2). H-group rules: every mark is a hand-authored, continuous or segmented brush stroke on a generic preset (pencil / taper / flat / airbrush / eraser). No fill_polygon(), no blob(), no "
+ },
+ {
+  "path": "scripts/paint_moon.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3596,
+  "modified": "2026-12-16 13:48",
+  "summary": "Full-size eight-pass painting study. Input is a handwritten score, one line per stroke. No reference image, external paths, pixel reads, fills, generated contours or stamps. Coordinates are canvas pixels. Pressures are percentages. Nominal "
+ },
+ {
+  "path": "scripts/paint_moon_next.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 3429,
+  "modified": "2026-12-16 14:17",
+  "summary": "Replay bounded edits of the Moon study and optional hand-written finishing passes. Inputs are gestures, presets and the frozen per-stroke edits. No reference needed."
+ },
+ {
+  "path": "scripts/paint_study.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 53336,
+  "modified": "2026-12-16 11:34",
+  "summary": "Hand-authored Phase 1 study: raised hand, wrist, forearm and ruffled cuff. Coordinates are local to the 647x1410 viewport whose top-left is at (1080, 120) in the 1727x2428 reference. The script only writes stroke / layer events; libmypaint "
+ },
+ {
+  "path": "scripts/render_comparison_sync.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 13310,
+  "modified": "2026-12-16 12:42",
+  "summary": "State-aligned comparison video: B0 | variant | |variant-B0| x22. Synchronisation rule (replaces \"same % of total duration\"): each pause is anchored to the completion time of one named B0 stroke (same s-id / same painting intent). The varian"
+ },
+ {
+  "path": "scripts/render_lesson.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 24070,
+  "modified": "2026-12-16 12:06",
+  "summary": "Streaming lesson video renderer. Renders runs/B0/events.jsonl incrementally: layer surfaces start blank and every sample is fed into libmypaint at its event time. The canvas is composited from the live layer surfaces each frame (never from "
+ },
+ {
+  "path": "scripts/render_teaching_b1.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 31408,
+  "modified": "2026-12-16 12:58",
+  "summary": "Render B1 full replay and the teaching-edited edition (real events only). Outputs lesson_b1_full.mp4 1080x1920, 12 fps, every B1 event from t=0 to t_end, HUD per stroke lesson_b1_teaching.mp4 1920x1080, 20 fps, 160 s storyboard: 观察/骨架负形 15%"
+ },
+ {
+  "path": "scripts/render_teaching_h1.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 186580,
+  "modified": "2026-12-16 14:12",
+  "summary": "M1.2 H1 教学视频渲染器 —— 完整重放 + 事件驱动镜头教学版。 产物（默认 --mode all）： lesson_h1_full.mp4 118 笔 + 8 条图层操作完整重放，1.00× 真实事件时间，15 fps，1920x1080 lesson_h1_teaching.mp4 事件驱动镜头 + 六项教学卡 + 3 段错误示范→回退重画→对照，25 fps，1920x1080 reports/h1_teaching_manifest.json 逐帧清单 + 自"
+ },
+ {
+  "path": "scripts/structure_metrics.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 27015,
+  "modified": "2026-12-16 13:07",
+  "summary": "Absolute structural error of a painted hand study against the actual reference. Inputs reference/analysis/study_viewport_ref.png (647x1410 crop of the real attachment) runs/<version>/final.png (replayed 647x1410 RGBA/RGB) Outputs reports/st"
+ },
+ {
+  "path": "scripts/try_moon_eyes.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 982,
+  "modified": "2026-12-16 15:52",
+  "summary": ""
+ },
+ {
+  "path": "scripts/verify_m1_1.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 20027,
+  "modified": "2026-12-16 12:55",
+  "summary": "M1.1 verification: four separated acceptances + real cold replay + video probes. Writes verification_report.json (replaces M1.0 report; M1.0 archived in archive/m1_0/verification_report.json). VERIFY PASS is engineering evidence only and is"
+ },
+ {
+  "path": "scripts/verify_m1_2.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 17787,
+  "modified": "2026-12-16 13:58",
+  "summary": "M1.2 verification: six separated acceptances + cold replay + clean-room rebuild. Engineering VERIFY PASS is not painting-quality or teaching acceptance. Writes verification_report.json (M1.1 report archived at archive/m1_1/verification_repo"
+ },
+ {
+  "path": "scripts/verify_phase1.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 10277,
+  "modified": "2026-12-16 12:08",
+  "summary": "One-command verification for Phase 1 (M0–M1). Writes verification_report.json."
+ },
+ {
+  "path": "scripts/view_moon_eyes.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 2361,
+  "modified": "2026-12-16 15:46",
+  "summary": "Local evaluation of the eye construction through the original brush engine."
+ },
+ {
+  "path": "scripts/view_moon_layers.py",
+  "category": "legacy_phase1_or_lead",
+  "bytes": 2116,
+  "modified": "2026-12-16 15:07",
+  "summary": "Review sheets for the chapter and final composites."
+ },
+ {
+  "path": "scripts/measure_moon_eyes.py",
+  "category": "moon_experiment",
+  "bytes": 2825,
+  "modified": "2026-12-16 16:00",
+  "summary": "Compare true stage renders with the original and check sketch-to-ink propagation."
+ },
+ {
+  "path": "scripts/measure_moon_layers.py",
+  "category": "moon_experiment",
+  "bytes": 2260,
+  "modified": "2026-12-16 15:08",
+  "summary": "Read-only reference comparisons with R21's crops and edge tolerance."
+ },
+ {
+  "path": "scripts/moon_gesture_fit.py",
+  "category": "moon_experiment",
+  "bytes": 4541,
+  "modified": "2026-12-16 14:15",
+  "summary": "Try small edits to the existing sparse anchors. No new points, paths or brushes."
+ },
+ {
+  "path": "scripts/moon_ink.py",
+  "category": "moon_experiment",
+  "bytes": 4499,
+  "modified": "2026-12-16 21:04",
+  "summary": "Evaluate hand-authored interface lines through the real stack and prefer early placement."
+ },
+ {
+  "path": "scripts/moon_ink_marks.py",
+  "category": "moon_experiment",
+  "bytes": 8709,
+  "modified": "2026-12-16 21:03",
+  "summary": "Unaided brush gestures in reference coordinates. Width and pressure follow the material."
+ },
+ {
+  "path": "scripts/moon_ink_refit.py",
+  "category": "moon_experiment",
+  "bytes": 4872,
+  "modified": "2026-12-16 20:59",
+  "summary": "R70. Revisit existing contours at their original depth, with all overpaint in place."
+ },
+ {
+  "path": "scripts/moon_ink_stack.py",
+  "category": "moon_experiment",
+  "bytes": 1460,
+  "modified": "2026-12-16 21:00",
+  "summary": "Cache only artwork replayed from the brush score for depth trials."
+ },
+ {
+  "path": "scripts/moon_junction_paint.py",
+  "category": "moon_experiment",
+  "bytes": 11780,
+  "modified": "2026-12-16 20:51",
+  "summary": "R69: two local repaints. Masks used by the inspection tool never enter the score."
+ },
+ {
+  "path": "scripts/moon_junction_review.py",
+  "category": "moon_experiment",
+  "bytes": 3340,
+  "modified": "2026-12-16 20:54",
+  "summary": "Junction diagnostics for the R68/R69 pressure-stroke comparison."
+ },
+ {
+  "path": "scripts/moon_junction_scan.py",
+  "category": "moon_experiment",
+  "bytes": 796,
+  "modified": "2026-12-16 20:54",
+  "summary": "Unlabelled survey before local review. No edits to brush events."
+ },
+ {
+  "path": "scripts/moon_junctions.py",
+  "category": "moon_experiment",
+  "bytes": 6780,
+  "modified": "2026-12-16 20:54",
+  "summary": "Read-only interface audit on registered RGB images. No paint or score output."
+ },
+ {
+  "path": "scripts/moon_palette.py",
+  "category": "moon_experiment",
+  "bytes": 2392,
+  "modified": "2026-12-16 14:19",
+  "summary": "Palette feasibility check. Only uses R9 gestures. No reference input."
+ },
+ {
+  "path": "scripts/moon_r12.py",
+  "category": "moon_experiment",
+  "bytes": 5887,
+  "modified": "2026-12-16 15:03",
+  "summary": "Independent R12 branch for Moon R11 -> R12_lead. Stages (all computed from reference/source.jpg; events remain ordinary libmypaint strokes replayable from blank): 1. color re-solve on the visible R11 marks (Moon_R12a) 2. local motion alignm"
+ },
+ {
+  "path": "scripts/moon_r12_metrics.py",
+  "category": "moon_experiment",
+  "bytes": 7328,
+  "modified": "2026-12-16 15:01",
+  "summary": "Read-only metrics for the independent R12 (Moon_R12_lead) branch. No drawing code depends on this file; writes only reports/moon_diag/r12_metrics.json."
+ },
+ {
+  "path": "scripts/moon_refine_ink.py",
+  "category": "moon_experiment",
+  "bytes": 2997,
+  "modified": "2026-12-16 15:24",
+  "summary": "Reuse the R32 line study with softer accents, honoring occlusion."
+ },
+ {
+  "path": "scripts/moon_revise_regions.py",
+  "category": "moon_experiment",
+  "bytes": 6638,
+  "modified": "2026-12-16 17:14",
+  "summary": "Use named review windows to find useful revisions to already visible gestures. The windows are for scoring only. Every candidate is rendered as one whole mark."
+ },
+ {
+  "path": "presets/_UPSTREAM_LICENSE.txt",
+  "category": "preset",
+  "bytes": 792,
+  "modified": "2026-12-16 11:20",
+  "summary": ""
+ },
+ {
+  "path": "presets/airbrush.json",
+  "category": "preset",
+  "bytes": 5614,
+  "modified": "2026-12-16 11:38",
+  "summary": ""
+ },
+ {
+  "path": "presets/eraser.json",
+  "category": "preset",
+  "bytes": 5616,
+  "modified": "2026-12-16 11:38",
+  "summary": ""
+ },
+ {
+  "path": "presets/flat.json",
+  "category": "preset",
+  "bytes": 5684,
+  "modified": "2026-12-16 11:38",
+  "summary": ""
+ },
+ {
+  "path": "presets/index.json",
+  "category": "preset",
+  "bytes": 5774,
+  "modified": "2026-12-16 11:38",
+  "summary": ""
+ },
+ {
+  "path": "presets/pencil.json",
+  "category": "preset",
+  "bytes": 5606,
+  "modified": "2026-12-16 11:38",
+  "summary": ""
+ },
+ {
+  "path": "presets/taper.json",
+  "category": "preset",
+  "bytes": 5791,
+  "modified": "2026-12-16 11:38",
+  "summary": ""
+ },
+ {
+  "path": "replay/B0_seed0.replay.json",
+  "category": "replay",
+  "bytes": 670,
+  "modified": "2026-12-16 11:39",
+  "summary": ""
+ },
+ {
+  "path": "replay/B0_seed1.replay.json",
+  "category": "replay",
+  "bytes": 670,
+  "modified": "2026-12-16 11:39",
+  "summary": ""
+ },
+ {
+  "path": "replay/brush_only.py",
+  "category": "replay",
+  "bytes": 816,
+  "modified": "2026-12-16 16:27",
+  "summary": "Render an audited Moon drawing from controls only. No image input."
+ },
+ {
+  "path": "replay/replay.py",
+  "category": "replay",
+  "bytes": 2945,
+  "modified": "2026-12-16 12:05",
+  "summary": "Cold replay CLI: draw an event log from blank libmypaint surfaces and hash it. Examples python3 replay/replay.py --events runs/B0/events.jsonl --out replay/B0.png PYTHONHASHSEED=1 python3 replay/replay.py --events runs/B0/events.jsonl --out"
+ },
+ {
+  "path": "replay/report.json",
+  "category": "replay",
+  "bytes": 722,
+  "modified": "2026-12-16 11:39",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_airbrush_spacing.py",
+  "category": "test",
+  "bytes": 914,
+  "modified": "2026-12-16 14:49",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_brush_limits.py",
+  "category": "test",
+  "bytes": 3701,
+  "modified": "2026-12-16 16:28",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_m0.py",
+  "category": "test",
+  "bytes": 10343,
+  "modified": "2026-12-16 11:36",
+  "summary": "M0 acceptance tests: adapter, presets, sampling, layers, cold replay."
+ },
+ {
+  "path": "tests/test_mixing.py",
+  "category": "test",
+  "bytes": 4040,
+  "modified": "2026-12-16 20:17",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_analysis.py",
+  "category": "test",
+  "bytes": 2282,
+  "modified": "2026-12-16 18:52",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_glaze.py",
+  "category": "test",
+  "bytes": 1359,
+  "modified": "2026-12-16 19:44",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_history.py",
+  "category": "test",
+  "bytes": 5777,
+  "modified": "2026-12-16 17:15",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_junctions.py",
+  "category": "test",
+  "bytes": 1796,
+  "modified": "2026-12-16 20:54",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_loupe.py",
+  "category": "test",
+  "bytes": 1237,
+  "modified": "2026-12-16 19:20",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_patch_review.py",
+  "category": "test",
+  "bytes": 1449,
+  "modified": "2026-12-16 19:08",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_profiles.py",
+  "category": "test",
+  "bytes": 1530,
+  "modified": "2026-12-16 18:34",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_regions.py",
+  "category": "test",
+  "bytes": 2011,
+  "modified": "2026-12-16 17:07",
+  "summary": ""
+ },
+ {
+  "path": "tests/test_moon_relief.py",
+  "category": "test",
+  "bytes": 1352,
+  "modified": "2026-12-16 20:35",
+  "summary": ""
+ },
+ {
+  "path": "scripts/catalog_project.py",
+  "category": "tooling",
+  "bytes": 6149,
+  "modified": "2026-12-16 20:45",
+  "summary": "Read-only project catalog: code files + one-line purpose + category -> docs/code_inventory.{json,csv}. No painting, replay or training. Run from anywhere: python3 -B scripts/catalog_project.py"
+ }
+]

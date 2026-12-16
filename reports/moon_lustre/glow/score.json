@@ -1,0 +1,777 @@
+{
+ "box": [
+  760,
+  1265,
+  1080,
+  1605
+ ],
+ "title": "胸前弧面反光与水线",
+ "events": [
+  {
+   "op": "stroke",
+   "id": "lustre_glow_00",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#d8adb2",
+   "opacity": 0.19,
+   "flow": 1.0,
+   "diameter_px": 22.68,
+   "group": "胸前弧面反光与水线",
+   "intent": "上缘斜面从暖灰转入肤色",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.29,
+   "control_points": [
+    [
+     789.75,
+     1289.33,
+     0.302,
+     0
+    ],
+    [
+     838.02,
+     1317.98,
+     0.726,
+     297
+    ],
+    [
+     911.7,
+     1346.1,
+     0.48,
+     710
+    ],
+    [
+     963.97,
+     1378.03,
+     0.26,
+     1030
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_01",
+   "layer": "lustre_glow",
+   "preset": "airbrush",
+   "color": "#fff0ea",
+   "opacity": 0.6,
+   "flow": 1.0,
+   "diameter_px": 73.81,
+   "group": "胸前弧面反光与水线",
+   "intent": "向上托起的浅暖色",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     797.25,
+     1352.75,
+     0.3,
+     0
+    ],
+    [
+     839.25,
+     1367.05,
+     0.944,
+     151
+    ],
+    [
+     908.75,
+     1382.25,
+     1.0,
+     377
+    ],
+    [
+     966.75,
+     1417.25,
+     0.32,
+     603
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_02",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#c995b1",
+   "opacity": 0.26,
+   "flow": 1.0,
+   "diameter_px": 25.11,
+   "group": "胸前弧面反光与水线",
+   "intent": "衣边上方暗灰转面",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.35,
+   "control_points": [
+    [
+     795.48,
+     1291.48,
+     0.204,
+     0
+    ],
+    [
+     840.38,
+     1310.87,
+     0.49,
+     254
+    ],
+    [
+     890.25,
+     1331.62,
+     0.5,
+     552
+    ],
+    [
+     924.25,
+     1343.25,
+     0.05,
+     743
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_03",
+   "layer": "lustre_glow",
+   "preset": "airbrush",
+   "color": "#c597bb",
+   "opacity": 0.5,
+   "flow": 1.0,
+   "diameter_px": 47.79,
+   "group": "胸前弧面反光与水线",
+   "intent": "下缘暗面转折",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     990.57,
+     1555.5,
+     0.06,
+     0
+    ],
+    [
+     1022.75,
+     1540.75,
+     0.47,
+     122
+    ],
+    [
+     1045.75,
+     1526.75,
+     0.51,
+     212
+    ],
+    [
+     1066.33,
+     1503.75,
+     0.06,
+     321
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_04",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#dab1ae",
+   "opacity": 0.23,
+   "flow": 1.0,
+   "diameter_px": 30.25,
+   "group": "胸前弧面反光与水线",
+   "intent": "沿着衣边的紫灰反射",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.42,
+   "control_points": [
+    [
+     790.25,
+     1385.25,
+     0.27,
+     0
+    ],
+    [
+     818.1,
+     1393.25,
+     0.9,
+     138
+    ],
+    [
+     846.25,
+     1409.75,
+     0.644,
+     315
+    ],
+    [
+     879.32,
+     1423.85,
+     0.05,
+     506
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_05",
+   "layer": "lustre_glow",
+   "preset": "airbrush",
+   "color": "#ffffff",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 38.7,
+   "group": "胸前弧面反光与水线",
+   "intent": "沿衣缘上方的宽光晕",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     830.55,
+     1388.98,
+     0.05,
+     0
+    ],
+    [
+     858.55,
+     1399.3,
+     0.6,
+     99
+    ],
+    [
+     893.2,
+     1412.07,
+     0.986,
+     224
+    ],
+    [
+     924.77,
+     1435.25,
+     0.81,
+     355
+    ],
+    [
+     951.7,
+     1461.5,
+     0.09,
+     489
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_06",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#fffffe",
+   "opacity": 0.74,
+   "flow": 1.0,
+   "diameter_px": 20.57,
+   "group": "胸前弧面反光与水线",
+   "intent": "暖白色反光由亮至暗",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.28,
+   "control_points": [
+    [
+     842.75,
+     1397.75,
+     0.044,
+     0
+    ],
+    [
+     870.25,
+     1404.75,
+     0.912,
+     167
+    ],
+    [
+     900.25,
+     1422.75,
+     0.92,
+     351
+    ],
+    [
+     920.62,
+     1436.75,
+     0.27,
+     476
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_07",
+   "layer": "lustre_glow",
+   "preset": "airbrush",
+   "color": "#fff9f5",
+   "opacity": 0.66,
+   "flow": 1.0,
+   "diameter_px": 15.39,
+   "group": "胸前弧面反光与水线",
+   "intent": "横向小光斑的暖白外晕",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "dabs_per_actual_radius": 7.0,
+   "control_points": [
+    [
+     838.75,
+     1382.23,
+     0.06,
+     0
+    ],
+    [
+     851.75,
+     1384.25,
+     0.908,
+     45
+    ],
+    [
+     862.2,
+     1387.25,
+     0.7,
+     87
+    ],
+    [
+     867.5,
+     1389.25,
+     0.05,
+     111
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_08",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#fffcf8",
+   "opacity": 0.82,
+   "flow": 1.0,
+   "diameter_px": 11,
+   "group": "胸前弧面反光与水线",
+   "intent": "小光斑的偏心亮面",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.42,
+   "control_points": [
+    [
+     842.75,
+     1384.75,
+     0.046,
+     0
+    ],
+    [
+     849.0,
+     1385.8,
+     0.904,
+     45
+    ],
+    [
+     857.5,
+     1387.8,
+     0.77,
+     82
+    ],
+    [
+     863.25,
+     1389.32,
+     0.06,
+     134
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_09",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#9d7961",
+   "opacity": 0.56,
+   "flow": 1.0,
+   "diameter_px": 1.069,
+   "group": "胸前弧面反光与水线",
+   "intent": "上缘从中间向两侧退掉的细线",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     814.32,
+     1299.15,
+     0.3,
+     0
+    ],
+    [
+     868.15,
+     1318.85,
+     0.324,
+     295
+    ],
+    [
+     915.05,
+     1336.25,
+     0.61,
+     559
+    ],
+    [
+     965.25,
+     1367.75,
+     0.62,
+     871
+    ],
+    [
+     1011.05,
+     1404.9,
+     0.204,
+     1188
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_10",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#b88297",
+   "opacity": 0.46,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "胸前弧面反光与水线",
+   "intent": "右侧转折的玫色暗边",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     1013.32,
+     1404.98,
+     0.09,
+     0
+    ],
+    [
+     1041.25,
+     1447.75,
+     0.52,
+     271
+    ],
+    [
+     1064.25,
+     1495.57,
+     0.58,
+     551
+    ],
+    [
+     1072.45,
+     1546.3,
+     0.816,
+     827
+    ],
+    [
+     1073.82,
+     1583.22,
+     0.3,
+     1027
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_11",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#deb8bd",
+   "opacity": 0.49,
+   "flow": 1.0,
+   "diameter_px": 6.82,
+   "group": "胸前弧面反光与水线",
+   "intent": "水膜下的小块暖粉反射",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.6,
+   "control_points": [
+    [
+     826.75,
+     1358.13,
+     0.176,
+     0
+    ],
+    [
+     830.7,
+     1359.3,
+     0.926,
+     27
+    ],
+    [
+     840.75,
+     1358.0,
+     0.584,
+     69
+    ],
+    [
+     849.8,
+     1358.5,
+     0.06,
+     117
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_12",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#fff5f6",
+   "opacity": 0.56,
+   "flow": 1.0,
+   "diameter_px": 1.823,
+   "group": "胸前弧面反光与水线",
+   "intent": "水光下缘的点状亮面",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     825.92,
+     1360.8,
+     0.108,
+     0
+    ],
+    [
+     829.77,
+     1364.05,
+     0.55,
+     33
+    ],
+    [
+     834.68,
+     1362.6,
+     0.112,
+     60
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_13",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#bd8c9a",
+   "opacity": 0.211,
+   "flow": 1.0,
+   "diameter_px": 2.97,
+   "group": "胸前弧面反光与水线",
+   "intent": "上部水膜的极浅弧线",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.5,
+   "control_points": [
+    [
+     885.75,
+     1366.55,
+     0.088,
+     0
+    ],
+    [
+     901.6,
+     1364.45,
+     0.616,
+     90
+    ],
+    [
+     932.48,
+     1367.38,
+     0.818,
+     249
+    ],
+    [
+     964.75,
+     1381.25,
+     0.33,
+     435
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_14",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#d8b1b5",
+   "opacity": 0.346,
+   "flow": 1.0,
+   "diameter_px": 3.96,
+   "group": "胸前弧面反光与水线",
+   "intent": "向下弯折的水痕投影",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.52,
+   "control_points": [
+    [
+     985.72,
+     1451.43,
+     0.25,
+     0
+    ],
+    [
+     1009.7,
+     1464.0,
+     0.998,
+     141
+    ],
+    [
+     1034.52,
+     1485.2,
+     0.798,
+     313
+    ],
+    [
+     1055.3,
+     1521.82,
+     0.57,
+     530
+    ],
+    [
+     1057.32,
+     1545.72,
+     0.04,
+     664
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_15",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#ad76a6",
+   "opacity": 0.24,
+   "flow": 1.0,
+   "diameter_px": 5.324,
+   "group": "胸前弧面反光与水线",
+   "intent": "水珠落在皮肤上的淡紫阴影",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.55,
+   "control_points": [
+    [
+     1049.25,
+     1516.75,
+     0.04,
+     0
+    ],
+    [
+     1057.75,
+     1529.75,
+     0.91,
+     73
+    ],
+    [
+     1059.75,
+     1539.75,
+     0.986,
+     127
+    ],
+    [
+     1055.38,
+     1543.75,
+     0.282,
+     153
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  },
+  {
+   "op": "stroke",
+   "id": "lustre_glow_16",
+   "layer": "lustre_glow",
+   "preset": "taper",
+   "color": "#fdfafa",
+   "opacity": 0.8,
+   "flow": 1.0,
+   "diameter_px": 3.52,
+   "group": "胸前弧面反光与水线",
+   "intent": "水珠收尾的白色反射",
+   "tags": [
+    "胸前弧面反光与水线"
+   ],
+   "hardness": 0.9,
+   "control_points": [
+    [
+     1049.88,
+     1516.42,
+     0.092,
+     0
+    ],
+    [
+     1053.7,
+     1526.52,
+     0.63,
+     57
+    ],
+    [
+     1056.0,
+     1531.25,
+     0.906,
+     94
+    ],
+    [
+     1056.3,
+     1538.05,
+     0.04,
+     116
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ ]
+}

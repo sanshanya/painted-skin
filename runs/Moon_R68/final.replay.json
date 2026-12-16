@@ -1,0 +1,21 @@
+{
+  "events": "runs/Moon_R68/events.jsonl",
+  "events_sha256": "062f251790c603c15c16408141ed844bb0d387f2aab8b02c3b5de6c40a0d4e57",
+  "out": "runs/Moon_R68/final.png",
+  "width": 1727,
+  "height": 2428,
+  "origin": [
+    0.0,
+    0.0
+  ],
+  "rgba_sha256": "55f7de93c8d30968d33b99a72c1479dde163f2377a28b4d3a9d79f05047cc99b",
+  "png_sha256": "9d25d55b6b972ea52c8e8fd2dbb18df0b38835eadbb79bec2a3f962fcc79e6f8",
+  "png_roundtrip_ok": true,
+  "n_events": 4016,
+  "n_strokes": 3983,
+  "python": "3.9.6",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "py_hash_seed": "<unset>",
+  "replay_seconds": 8.7,
+  "libmypaint": "472ad88aee9f49863aab6909465a13d28a9f951531a25ba985905e469241c4cb"
+}
