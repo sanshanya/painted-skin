@@ -28,7 +28,7 @@
 | `R66_viewer.html` | `reports/moon_optics/index.html` | R66 白蝶/银饰 |
 | `R64_board.png` / `R65_board.png` / `R66_board.png` | `reports/moon_audit/r*/review_board.png` | 独立复核五列板 |
 
-> 共 **35 个软链接**（`ls -l` 可见），全部已检查有效。R69 完整教学视频（1080p）与 R58→R68 改笔视频放在 [Releases · v0.69](https://github.com/sanshanya/painted-skin/releases/tag/v0.69)，不进入 Git 历史。
+> 共 **35 个软链接**（`ls -l` 可见），全部已检查有效。最新完整教学视频为 R68（R69 完整版渲染中）；`moon_R68_full_strokes_1080p.mp4` 与 `moon_R58_to_R68_revisions_1080p.mp4` 放在 [Releases · v0.69](https://github.com/sanshanya/painted-skin/releases/tag/v0.69)，不进入 Git 历史。
 
 ## 冷重放（R69）
 

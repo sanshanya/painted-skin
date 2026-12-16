@@ -154,7 +154,7 @@ python3 -B scripts/catalog_project.py
 - **参考原画版权**：`reference/source.jpg` 是用户随附的参考图（`124539880_p0.jpg`，1727×2428，sha256 `b7a2c6a9…`），仅用于技术研究、观察与对比；其版权归原作者/权利方所有。**公开再分发或商用前请自行确认授权。** 若你是权利人并希望移除，请开 issue。
 - **代码许可**：本仓库暂未声明开源许可证；默认保留所有权利。如需开源许可，请先与作者确认。
 - **平台**：在 macOS 26.6.2 arm64、Python 3.9.6、libmypaint 1.6.1 上验证；其它平台需自行重建原生适配器。
-- **教学视频**：无声，H.264；由真实事件重放 + 后加 HUD 生成，不改变绘画输入。R69 完整视频与 R58→R68 改笔视频见 [Releases](https://github.com/sanshanya/painted-skin/releases/tag/v0.69)。
+- **教学视频**：无声，H.264；由真实事件重放 + 后加 HUD 生成，不改变绘画输入。当前 Release 附：最新完整版 `moon_R68_full_strokes_1080p.mp4`（513 s，15,398 帧；R69 完整版尚在渲染）与 `moon_R58_to_R68_revisions_1080p.mp4`（改笔逐笔）。见 [Releases · v0.69](https://github.com/sanshanya/painted-skin/releases/tag/v0.69)。
 - **当前局限**：15 区整体 miss 仍 3593；R69 主要改善了交界/轮廓梯度，并不代表全幅所有指标都同步改善；R68 的 15 区退步项（胸前明暗/内侧阴影/垂落水珠）仍在 watchlist。独立审计目前覆盖 R64→R66，尚未对 R68/R69 做同口径 15 区独立复算。
 
 ## 名字与致谢
