@@ -85,7 +85,7 @@
 | `replay/` | 两个冷重放入口：`replay.py`（事件日志）与 `brush_only.py`（受限控件，固定 1727×2428） |
 | `tests/` | 62 项单测（引擎、混色、Moon 工具、审计） |
 | `scripts/` | 改画/观察/测量/审计/教学视频脚本与 `catalog_project.py`；分类见 `docs/code_inventory.json` |
-| `runs/Moon_R55, R58, R63–R69/` | 精选归档：`plan.json`、`events.jsonl`、`final.png`、`preview.png`、`run.json`（R68 起含 `final.replay.json`） |
+| `runs/B0/` · `runs/Moon_R55, R58, R63–R69/` | 早期 B0 基线 + 精选归档：`plan.json`、`events.jsonl`、`final.png`、`preview.png`、`run.json`（R68 起含 `final.replay.json`） |
 | `reports/moon_lustre/` | R68 15 区报告（`index.html`、`full.html`、`metrics.json`、局部对照） |
 | `reports/moon_junctions/` | R69 轮廓与交界报告（`index.html`、`full.html`、`R68.json`、`R69.json`、`results.log`） |
 | `reports/moon_water/` · `moon_glaze/` · `moon_optics/` · `moon_skin/` | R63 / R64 / R65–R66 / R67 的审查页与素材 |
