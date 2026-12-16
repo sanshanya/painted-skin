@@ -99,6 +99,7 @@
 | R69 验证 | [`reports/moon_junctions/verify.log`](reports/moon_junctions/verify.log) · [`R69.json`](reports/moon_junctions/R69.json) · [`R68.json`](reports/moon_junctions/R68.json) |
 | R69 动作契约 | [`reports/moon_brush/R69/audit.json`](reports/moon_brush/R69/audit.json) · [`controls.jsonl`](reports/moon_brush/R69/controls.jsonl) |
 | **Prompt Guide**（给接手 AI 的操作手册） | [`PROMPT_GUIDE.md`](PROMPT_GUIDE.md) |
+| **作画技巧总览**（R63–R70：顺序、笔刷、颜色、材质、试画与回退） | [`docs/PAINTING_TECHNIQUES.md`](docs/PAINTING_TECHNIQUES.md) |
 | 代码地图（230 个文件） | [`docs/CODE_MAP.md`](docs/CODE_MAP.md) · [`docs/code_inventory.json`](docs/code_inventory.json) |
 | 素材与资产指南 | [`docs/ASSETS_GUIDE.md`](docs/ASSETS_GUIDE.md) · [`assets/moon/README.md`](assets/moon/README.md) |
 | 教学视频（Release 资产） | [`v0.69` Releases](https://github.com/sanshanya/painted-skin/releases/tag/v0.69) |
