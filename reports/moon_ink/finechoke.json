@@ -1,0 +1,338 @@
+[
+ {
+  "depth": 4,
+  "gain": 2707.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finechoke_00",
+   "layer": "detail21",
+   "preset": "taper",
+   "color": "#160f25",
+   "opacity": 0.61,
+   "flow": 1.0,
+   "diameter_px": 1.377,
+   "group": "颈带中缝与扣托细线",
+   "intent": "上沿右段复勾",
+   "tags": [
+    "颈带中缝与扣托细线"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     700.25,
+     924.55,
+     0.072,
+     0
+    ],
+    [
+     716.85,
+     926.1,
+     0.642,
+     95
+    ],
+    [
+     733.95,
+     929.95,
+     0.768,
+     187
+    ],
+    [
+     751.45,
+     938.4,
+     0.318,
+     281
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 5620.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finechoke_03",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#79737c",
+   "opacity": 0.769,
+   "flow": 1.0,
+   "diameter_px": 1.6,
+   "group": "颈带中缝与扣托细线",
+   "intent": "绸带暗面上的亮丝",
+   "tags": [
+    "颈带中缝与扣托细线"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     678.15,
+     944.9,
+     0.318,
+     0
+    ],
+    [
+     701.45,
+     942.6,
+     0.786,
+     116
+    ],
+    [
+     720.8,
+     944.05,
+     0.756,
+     222
+    ],
+    [
+     738.4,
+     948.65,
+     0.318,
+     302
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 366.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finechoke_05",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#26192b",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.579,
+   "group": "颈带中缝与扣托细线",
+   "intent": "宝石外圈上沿",
+   "tags": [
+    "颈带中缝与扣托细线"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     739.0,
+     956.1,
+     0.126,
+     0
+    ],
+    [
+     745.55,
+     942.65,
+     0.642,
+     85
+    ],
+    [
+     753.35,
+     936.85,
+     0.642,
+     151
+    ],
+    [
+     766.15,
+     939.8,
+     0.816,
+     220
+    ],
+    [
+     782.7,
+     948.8,
+     0.216,
+     321
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 1366.3,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finechoke_06",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#4f3052",
+   "opacity": 0.7,
+   "flow": 1.0,
+   "diameter_px": 2.106,
+   "group": "颈带中缝与扣托细线",
+   "intent": "宝石的弧面转折",
+   "tags": [
+    "颈带中缝与扣托细线"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     753.4,
+     952.95,
+     0.21,
+     0
+    ],
+    [
+     765.45,
+     953.25,
+     0.642,
+     50
+    ],
+    [
+     772.85,
+     962.7,
+     0.654,
+     113
+    ],
+    [
+     770.05,
+     972.35,
+     0.318,
+     153
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 189.8,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finechoke_07",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#7b326a",
+   "opacity": 0.55,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "颈带中缝与扣托细线",
+   "intent": "紫红反光折边",
+   "tags": [
+    "颈带中缝与扣托细线"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     772.7,
+     949.35,
+     0.054,
+     0
+    ],
+    [
+     775.25,
+     952.45,
+     0.642,
+     32
+    ],
+    [
+     771.65,
+     956.4,
+     0.066,
+     63
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 3,
+  "gain": 2330.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finechoke_08",
+   "layer": "detail21",
+   "preset": "taper",
+   "color": "#251f25",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 1.862,
+   "group": "颈带中缝与扣托细线",
+   "intent": "外圈向右转折",
+   "tags": [
+    "颈带中缝与扣托细线"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     771.55,
+     976.95,
+     0.114,
+     0
+    ],
+    [
+     782.7,
+     967.55,
+     0.72,
+     82
+    ],
+    [
+     785.35,
+     954.6,
+     0.684,
+     141
+    ],
+    [
+     778.55,
+     942.4,
+     0.096,
+     221
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 4497.8,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finechoke_10",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#3d3244",
+   "opacity": 0.69,
+   "flow": 1.0,
+   "diameter_px": 1.458,
+   "group": "颈带中缝与扣托细线",
+   "intent": "右侧压住肤色的暗边",
+   "tags": [
+    "颈带中缝与扣托细线"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     830.85,
+     955.55,
+     0.12,
+     0
+    ],
+    [
+     837.75,
+     980.05,
+     0.642,
+     145
+    ],
+    [
+     851.95,
+     1001.3,
+     0.642,
+     281
+    ],
+    [
+     863.45,
+     1011.65,
+     0.216,
+     366
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]

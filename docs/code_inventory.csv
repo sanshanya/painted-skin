@@ -63,7 +63,19 @@ scripts/moon_hand_split.py,current_moon,Explicit review of stroke ownership in R
 scripts/moon_hand_trace.py,current_moon,,1363,2026-12-16 17:29
 scripts/moon_hand_verify.py,current_moon,Replay the paired alternatives at full resolution; never read a generated plate here.,2802,2026-12-16 17:45
 scripts/moon_history.py,current_moon,"Local, append-only history of painting goals, independent of repository Git. Each branch is a digest of its parent, the target, and a compact edit list. A complete base is stored once. Checkpoints reference prefixes rather than PNGs.",7257,2026-12-16 16:27
+scripts/moon_ink.py,current_moon,Evaluate hand-authored interface lines through the real stack and prefer early placement.,5603,2026-12-16 21:10
+scripts/moon_ink_check.py,current_moon,Compare every R69 inspection window after a full brush replay.,2200,2026-12-16 21:12
+scripts/moon_ink_guard.py,current_moon,Withdraw entire brush edits touching windows with worse fixed-reference gradients.,1175,2026-12-16 21:08
+scripts/moon_ink_marks.py,current_moon,Unaided brush gestures in reference coordinates. Width and pressure follow the material.,25097,2026-12-16 21:10
+scripts/moon_ink_process.py,current_moon,Show the actual chapter outputs in the changed branches.,1097,2026-12-16 21:12
+scripts/moon_ink_refit.py,current_moon,"R70. Revisit existing contours at their original depth, with all overpaint in place.",4872,2026-12-16 20:59
+scripts/moon_ink_review.py,current_moon,"Publish R70 strictly from the two archived renders, never the trial canvas.",4022,2026-12-16 21:11
+scripts/moon_ink_stack.py,current_moon,Cache only artwork replayed from the brush score for depth trials.,1460,2026-12-16 21:00
 scripts/moon_inlay.py,current_moon,Restore continuous design lines in the same editable event timeline.,1849,2026-12-16 15:23
+scripts/moon_junction_paint.py,current_moon,R69: two local repaints. Masks used by the inspection tool never enter the score.,11780,2026-12-16 20:51
+scripts/moon_junction_review.py,current_moon,Junction diagnostics for the R68/R69 pressure-stroke comparison.,3340,2026-12-16 20:54
+scripts/moon_junction_scan.py,current_moon,Unlabelled survey before local review. No edits to brush events.,796,2026-12-16 20:54
+scripts/moon_junctions.py,current_moon,Read-only interface audit on registered RGB images. No paint or score output.,6780,2026-12-16 20:54
 scripts/moon_lash_accents.py,current_moon,"Use the linked early geometry, and give lash and fringe edges distinct values.",4345,2026-12-16 16:00
 scripts/moon_linework.py,current_moon,Build an early editable drawing. Match sparse lines to reference ridges.,7238,2026-12-16 15:55
 scripts/moon_loupe.py,current_moon,Read-only inspection of a Moon painting. All coordinates in reference pixels.,4826,2026-12-16 19:13
@@ -121,7 +133,7 @@ scripts/render_moon_strokes.py,current_moon,"Moon 逐笔绘画视频：75% 画�
 scripts/validate_moon_lesson.py,current_moon,Validate the rendered Moon lesson videos against the source final PNGs.,3233,2026-12-16 20:23
 scripts/verify_moon_clarity.py,current_moon,Check the clarity revision against archived plans and two isolated replays.,2450,2026-12-16 15:28
 scripts/verify_moon_history.py,current_moon,"Recreate the experiment's labels, check edit scopes and verify replay from history.",3780,2026-12-16 15:08
-scripts/write_moon_manifest.py,current_moon,Write reports/moon_lesson/manifest.json + README.md for the Moon lesson videos.,8749,2026-12-16 21:04
+scripts/write_moon_manifest.py,current_moon,Write reports/moon_lesson/manifest.json + README.md for the Moon lesson videos.,8739,2026-12-16 21:06
 scripts/lead_ai_apply.py,deprecated_mlp,Apply learned stroke edits to Moon_R55 and render full canvas (Lead AI branch).,2625,2026-12-16 19:04
 scripts/lead_ai_batch.py,deprecated_mlp,Batch-render top-K learned / rule edit candidates on top of R55.,2103,2026-12-16 19:04
 scripts/lead_ai_batch2.py,deprecated_mlp,Larger-budget MLP/rule edits on R55 and on LeadX4 base.,2051,2026-12-16 19:09
@@ -145,14 +157,14 @@ scripts/lead_ai_single_stage.py,deprecated_mlp,Single-edit full-canvas verificat
 scripts/lead_ai_trials.py,deprecated_mlp,Estimate edit rewards from real brush footprints (Lead branch). Adapted from the shared moon_ai trial generator; writes to reports/moon_lead_ai only. Only the full-canvas replay is authoritative; these rewards are training labels.,5590,2026-12-16 19:00
 scripts/agent_forensics.py,legacy_phase1_or_lead,"Read-only forensic error analysis of Moon_R11 vs reference/source.jpg. Writes only reports/moon_diag/agent_* artifacts. Does not touch runs/, other reports, or existing scripts. Re-run: python3 -B scripts/agent_forensics.py",19802,2026-12-16 14:45
 scripts/agent_probe.py,legacy_phase1_or_lead,"Diagnostic probe: append N=40 thin 'taper' strokes along dark residual ridges to Moon_R11's event stream, cold-replay with libmypaint, and measure MAE change. Read-only on existing runs. Writes only reports/moon_diag/agent_probe/*. Re-run: ",9419,2026-12-16 14:47
-scripts/audit_actions.py,legacy_phase1_or_lead,"H1 action audit (M1.2 ""human-followable"" study) — reproducible, stdlib only. Reads (never writes): runs/H1/{events.jsonl,run.json,final.png} runs/B1/{events.jsonl,run.json} (M1.1 baseline, same script) scripts/{paint_h1.py,paint_b1.py,paint",136933,2026-12-16 13:41
+scripts/audit_actions.py,legacy_phase1_or_lead,"H1 action audit (M1.2 ""human-followable"" study) — reproducible, stdlib only. Reads (never writes): runs/H1/{events.jsonl,run.json,final.png} runs/B1/{events.jsonl,run.json} (M1.1 baseline, same script) scripts/{paint_h1.py,paint_b1.py,paint",136923,2026-12-16 21:06
 scripts/check_lesson_text.py,legacy_phase1_or_lead,Check lesson.md wording against actual event geometry/order. Rules verified: 1. Chapter 07 four-finger block-in strokes s0198..s0201 start at the fingertip (smaller viewport x) and end at the finger root (larger x). lesson.md must describe ,3186,2026-12-16 12:57
 scripts/compare_moon.py,legacy_phase1_or_lead,Read-only evaluation of already rendered passes. No drawing code depends on this file.,2526,2026-12-16 13:47
 scripts/compare_moon_detail.py,legacy_phase1_or_lead,Diagnostic only. No composites used in any replay.,5292,2026-12-16 14:52
 scripts/compare_moon_direct.py,legacy_phase1_or_lead,Read-only evaluation of already rendered passes. No drawing code depends on this file.,3559,2026-12-16 14:29
 scripts/compare_moon_next.py,legacy_phase1_or_lead,Read-only evaluation of already rendered passes. No drawing code depends on this file.,2999,2026-12-16 14:19
-scripts/evaluate_c.py,legacy_phase1_or_lead,"Evaluate the C-class painting-method reconstruction experiment (M1.1). Reads runs/C_*/events.jsonl + final.png + run.json (never modifies existing B0/B1 outputs), verifies cold-replay determinism under PYTHONHASHSEED=0/1, computes structura",68353,2026-12-16 12:42
-scripts/evaluate_h1.py,legacy_phase1_or_lead,"M1.2 H1 evaluation: rendered-canvas structure metrics + reference-seeded fingertip probes. Scope (frozen inputs, never modified here) reference/analysis/study_viewport_ref.png 647x1410 reference viewport runs/H1/final.png 647x1410 rendered ",100446,2026-12-16 13:43
+scripts/evaluate_c.py,legacy_phase1_or_lead,"Evaluate the C-class painting-method reconstruction experiment (M1.1). Reads runs/C_*/events.jsonl + final.png + run.json (never modifies existing B0/B1 outputs), verifies cold-replay determinism under PYTHONHASHSEED=0/1, computes structura",68343,2026-12-16 21:06
+scripts/evaluate_h1.py,legacy_phase1_or_lead,"M1.2 H1 evaluation: rendered-canvas structure metrics + reference-seeded fingertip probes. Scope (frozen inputs, never modified here) reference/analysis/study_viewport_ref.png 647x1410 reference viewport runs/H1/final.png 647x1410 rendered ",100436,2026-12-16 21:06
 scripts/lead_clarity.py,legacy_phase1_or_lead,Apply the clarity colour refit directly to an event stream (Lead branch).,3136,2026-12-16 15:49
 scripts/lead_manual.py,legacy_phase1_or_lead,Hand-placed fine ink/highlight accents for critic must-fix ROIs (Lead branch).,3164,2026-12-16 16:46
 scripts/lead_sweep.py,legacy_phase1_or_lead,Residual-ridge paint sweep on top of an arbitrary event stream (Lead branch).,3067,2026-12-16 15:47
@@ -186,14 +198,6 @@ scripts/view_moon_layers.py,legacy_phase1_or_lead,Review sheets for the chapter 
 scripts/measure_moon_eyes.py,moon_experiment,Compare true stage renders with the original and check sketch-to-ink propagation.,2825,2026-12-16 16:00
 scripts/measure_moon_layers.py,moon_experiment,Read-only reference comparisons with R21's crops and edge tolerance.,2260,2026-12-16 15:08
 scripts/moon_gesture_fit.py,moon_experiment,"Try small edits to the existing sparse anchors. No new points, paths or brushes.",4541,2026-12-16 14:15
-scripts/moon_ink.py,moon_experiment,Evaluate hand-authored interface lines through the real stack and prefer early placement.,4499,2026-12-16 21:04
-scripts/moon_ink_marks.py,moon_experiment,Unaided brush gestures in reference coordinates. Width and pressure follow the material.,8709,2026-12-16 21:03
-scripts/moon_ink_refit.py,moon_experiment,"R70. Revisit existing contours at their original depth, with all overpaint in place.",4872,2026-12-16 20:59
-scripts/moon_ink_stack.py,moon_experiment,Cache only artwork replayed from the brush score for depth trials.,1460,2026-12-16 21:00
-scripts/moon_junction_paint.py,moon_experiment,R69: two local repaints. Masks used by the inspection tool never enter the score.,11780,2026-12-16 20:51
-scripts/moon_junction_review.py,moon_experiment,Junction diagnostics for the R68/R69 pressure-stroke comparison.,3340,2026-12-16 20:54
-scripts/moon_junction_scan.py,moon_experiment,Unlabelled survey before local review. No edits to brush events.,796,2026-12-16 20:54
-scripts/moon_junctions.py,moon_experiment,Read-only interface audit on registered RGB images. No paint or score output.,6780,2026-12-16 20:54
 scripts/moon_palette.py,moon_experiment,Palette feasibility check. Only uses R9 gestures. No reference input.,2392,2026-12-16 14:19
 scripts/moon_r12.py,moon_experiment,Independent R12 branch for Moon R11 -> R12_lead. Stages (all computed from reference/source.jpg; events remain ordinary libmypaint strokes replayable from blank): 1. color re-solve on the visible R11 marks (Moon_R12a) 2. local motion alignm,5887,2026-12-16 15:03
 scripts/moon_r12_metrics.py,moon_experiment,Read-only metrics for the independent R12 (Moon_R12_lead) branch. No drawing code depends on this file; writes only reports/moon_diag/r12_metrics.json.,7328,2026-12-16 15:01
@@ -224,4 +228,4 @@ tests/test_moon_patch_review.py,test,,1449,2026-12-16 19:08
 tests/test_moon_profiles.py,test,,1530,2026-12-16 18:34
 tests/test_moon_regions.py,test,,2011,2026-12-16 17:07
 tests/test_moon_relief.py,test,,1352,2026-12-16 20:35
-scripts/catalog_project.py,tooling,"Read-only project catalog: code files + one-line purpose + category -> docs/code_inventory.{json,csv}. No painting, replay or training. Run from anywhere: python3 -B scripts/catalog_project.py",6149,2026-12-16 20:45
+scripts/catalog_project.py,tooling,"Read-only project catalog: code files + one-line purpose + category -> docs/code_inventory.{json,csv}. No painting, replay or training. Run from anywhere: python3 -B scripts/catalog_project.py",6425,2026-12-16 21:21

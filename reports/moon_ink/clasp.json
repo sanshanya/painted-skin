@@ -1,0 +1,1238 @@
+[
+ {
+  "depth": 0,
+  "gain": 1306.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_00",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#c1c6e4",
+   "opacity": 0.57,
+   "flow": 1.0,
+   "diameter_px": 6.48,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "肩头垂落的冷灰绳影",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     967.27,
+     1033.73,
+     0.316,
+     0
+    ],
+    [
+     1016.27,
+     1050.49,
+     0.824,
+     253
+    ],
+    [
+     1051.32,
+     1074.8,
+     0.644,
+     502
+    ],
+    [
+     1086.27,
+     1068.27,
+     0.644,
+     687
+    ],
+    [
+     1102.48,
+     1055.63,
+     0.316,
+     783
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 3,
+  "gain": 13297.7,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_01",
+   "layer": "detail21",
+   "preset": "taper",
+   "color": "#3a3c52",
+   "opacity": 0.649,
+   "flow": 1.0,
+   "diameter_px": 1.296,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "绳影上侧",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     972.79,
+     1027.31,
+     0.316,
+     0
+    ],
+    [
+     1010.27,
+     1048.65,
+     0.814,
+     200
+    ],
+    [
+     1050.63,
+     1064.08,
+     0.644,
+     451
+    ],
+    [
+     1085.85,
+     1066.2,
+     0.824,
+     646
+    ],
+    [
+     1100.45,
+     1055.18,
+     0.316,
+     735
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 6507.4,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_02",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#313a42",
+   "opacity": 0.65,
+   "flow": 1.0,
+   "diameter_px": 1.337,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "下绳外缘",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1000.15,
+     1039.7,
+     0.316,
+     0
+    ],
+    [
+     1029.22,
+     1065.0,
+     0.652,
+     199
+    ],
+    [
+     1063.03,
+     1085.0,
+     0.652,
+     407
+    ],
+    [
+     1091.3,
+     1088.65,
+     0.732,
+     550
+    ],
+    [
+     1104.37,
+     1076.72,
+     0.316,
+     637
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 6452.7,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_03",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#fdf4f7",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 2.662,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "下绳亮边",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1005.58,
+     1052.85,
+     0.048,
+     0
+    ],
+    [
+     1050.18,
+     1071.43,
+     0.644,
+     243
+    ],
+    [
+     1082.02,
+     1079.38,
+     0.99,
+     445
+    ],
+    [
+     1100.05,
+     1070.97,
+     0.048,
+     537
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 2920.4,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_06",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#ffffff",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 15.4,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "银带强反光",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1107.73,
+     1059.04,
+     0.294,
+     0
+    ],
+    [
+     1110.08,
+     1071.21,
+     0.848,
+     67
+    ],
+    [
+     1116.62,
+     1079.5,
+     0.666,
+     168
+    ],
+    [
+     1116.39,
+     1086.27,
+     0.048,
+     205
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 5036.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_07",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#fafafd",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 9.9,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "银带右反光",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1111.3,
+     1051.98,
+     0.048,
+     0
+    ],
+    [
+     1124.8,
+     1063.0,
+     0.87,
+     93
+    ],
+    [
+     1134.03,
+     1078.43,
+     0.842,
+     206
+    ],
+    [
+     1139.73,
+     1084.5,
+     0.18,
+     246
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 6673.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_09",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#2c353e",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "银带中缝",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1062.01,
+     1021.57,
+     0.132,
+     0
+    ],
+    [
+     1086.73,
+     1029.53,
+     0.644,
+     132
+    ],
+    [
+     1100.27,
+     1057.73,
+     0.644,
+     307
+    ],
+    [
+     1119.27,
+     1094.73,
+     0.644,
+     525
+    ],
+    [
+     1133.77,
+     1118.27,
+     0.838,
+     705
+    ],
+    [
+     1129.83,
+     1147.28,
+     0.922,
+     843
+    ],
+    [
+     1108.77,
+     1171.61,
+     0.316,
+     990
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 22134.0,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_10",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#323a45",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "外圈硬边",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1077.12,
+     1019.91,
+     0.304,
+     0
+    ],
+    [
+     1092.1,
+     1024.45,
+     0.688,
+     98
+    ],
+    [
+     1117.03,
+     1045.88,
+     0.644,
+     255
+    ],
+    [
+     1136.45,
+     1078.7,
+     0.644,
+     467
+    ],
+    [
+     1145.0,
+     1122.15,
+     0.968,
+     675
+    ],
+    [
+     1145.0,
+     1149.08,
+     0.902,
+     823
+    ],
+    [
+     1134.2,
+     1175.12,
+     0.294,
+     971
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 5463.3,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_11",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#89c4a3",
+   "opacity": 0.621,
+   "flow": 1.0,
+   "diameter_px": 1.455,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "银边淡绿反射",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1125.09,
+     1051.79,
+     0.316,
+     0
+    ],
+    [
+     1138.32,
+     1085.77,
+     0.948,
+     217
+    ],
+    [
+     1145.3,
+     1130.27,
+     0.644,
+     410
+    ],
+    [
+     1144.0,
+     1155.59,
+     0.99,
+     553
+    ],
+    [
+     1128.2,
+     1171.93,
+     0.316,
+     669
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 13657.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_12",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#190f18",
+   "opacity": 0.771,
+   "flow": 1.0,
+   "diameter_px": 1.62,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "外圈收口",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1147.22,
+     1147.28,
+     0.304,
+     0
+    ],
+    [
+     1137.0,
+     1165.58,
+     0.652,
+     106
+    ],
+    [
+     1135.35,
+     1171.58,
+     0.644,
+     148
+    ],
+    [
+     1157.33,
+     1179.0,
+     0.806,
+     287
+    ],
+    [
+     1173.58,
+     1188.38,
+     0.26,
+     385
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 2,
+  "gain": 9623.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_13",
+   "layer": "detail17",
+   "preset": "taper",
+   "color": "#190f14",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.337,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "穿发的细绳",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     998.23,
+     1124.65,
+     0.048,
+     0
+    ],
+    [
+     1024.25,
+     1132.0,
+     0.644,
+     156
+    ],
+    [
+     1069.45,
+     1150.0,
+     0.732,
+     406
+    ],
+    [
+     1097.31,
+     1162.7,
+     0.316,
+     571
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 5448.4,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_14",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#3d3446",
+   "opacity": 0.771,
+   "flow": 1.0,
+   "diameter_px": 15.84,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "银扣椭圆底托",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1084.47,
+     1163.82,
+     0.164,
+     0
+    ],
+    [
+     1097.73,
+     1165.65,
+     0.644,
+     73
+    ],
+    [
+     1109.87,
+     1165.73,
+     0.838,
+     143
+    ],
+    [
+     1115.52,
+     1168.53,
+     0.68,
+     213
+    ],
+    [
+     1131.75,
+     1179.07,
+     0.062,
+     289
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 9361.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_15",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#34223f",
+   "opacity": 0.903,
+   "flow": 1.0,
+   "diameter_px": 2.268,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "扣头上缘",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1074.13,
+     1172.06,
+     0.048,
+     0
+    ],
+    [
+     1090.62,
+     1157.17,
+     0.644,
+     101
+    ],
+    [
+     1107.57,
+     1156.7,
+     0.708,
+     192
+    ],
+    [
+     1116.25,
+     1154.73,
+     0.644,
+     264
+    ],
+    [
+     1120.44,
+     1141.33,
+     0.112,
+     339
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 5127.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_16",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#af94be",
+   "opacity": 0.571,
+   "flow": 1.0,
+   "diameter_px": 3.025,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "扣头反射",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1080.12,
+     1163.4,
+     0.246,
+     0
+    ],
+    [
+     1093.08,
+     1156.9,
+     0.642,
+     75
+    ],
+    [
+     1109.73,
+     1155.55,
+     0.776,
+     144
+    ],
+    [
+     1118.73,
+     1151.58,
+     0.316,
+     194
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 12660.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_18",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#748f92",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 8.0,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "扣头冷光底",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1095.8,
+     1169.19,
+     0.286,
+     0
+    ],
+    [
+     1107.0,
+     1169.17,
+     0.87,
+     35
+    ],
+    [
+     1112.06,
+     1172.0,
+     0.782,
+     85
+    ],
+    [
+     1115.5,
+     1167.78,
+     0.09,
+     119
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 13188.3,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_19",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#fbf9ff",
+   "opacity": 0.957,
+   "flow": 1.0,
+   "diameter_px": 5.5,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "扣头高光白芯",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1106.84,
+     1164.75,
+     0.076,
+     0
+    ],
+    [
+     1109.7,
+     1168.92,
+     0.684,
+     28
+    ],
+    [
+     1111.73,
+     1169.0,
+     0.848,
+     62
+    ],
+    [
+     1118.72,
+     1172.37,
+     0.048,
+     84
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 2223.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_20",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#75377a",
+   "opacity": 0.794,
+   "flow": 1.0,
+   "diameter_px": 2.43,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "扣头紫色反射",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1102.27,
+     1169.73,
+     0.276,
+     0
+    ],
+    [
+     1111.5,
+     1172.0,
+     0.948,
+     37
+    ],
+    [
+     1117.35,
+     1170.72,
+     0.666,
+     60
+    ],
+    [
+     1112.7,
+     1166.35,
+     0.126,
+     79
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 2,
+  "gain": 935.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_21",
+   "layer": "detail17",
+   "preset": "taper",
+   "color": "#2b2e3e",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 3.049,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "扣头暗部托住前发",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1098.73,
+     1158.52,
+     0.096,
+     0
+    ],
+    [
+     1103.77,
+     1168.85,
+     0.644,
+     50
+    ],
+    [
+     1112.88,
+     1174.0,
+     0.92,
+     116
+    ],
+    [
+     1122.48,
+     1171.18,
+     0.09,
+     179
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 27342.0,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_23",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#181121",
+   "opacity": 0.98,
+   "flow": 1.0,
+   "diameter_px": 1.944,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "银片下缘",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1075.33,
+     1173.97,
+     0.316,
+     0
+    ],
+    [
+     1094.98,
+     1187.0,
+     0.666,
+     102
+    ],
+    [
+     1116.02,
+     1193.32,
+     0.642,
+     245
+    ],
+    [
+     1159.98,
+     1204.0,
+     0.644,
+     456
+    ],
+    [
+     1195.36,
+     1213.12,
+     0.294,
+     677
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 13749.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_24",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#a0a1a6",
+   "opacity": 0.877,
+   "flow": 1.0,
+   "diameter_px": 2.224,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "银片高光",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1085.98,
+     1183.77,
+     0.048,
+     0
+    ],
+    [
+     1102.98,
+     1189.21,
+     0.644,
+     97
+    ],
+    [
+     1139.27,
+     1196.5,
+     0.828,
+     330
+    ],
+    [
+     1183.44,
+     1207.88,
+     0.316,
+     541
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 20379.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_25",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#aac9f7",
+   "opacity": 0.58,
+   "flow": 1.0,
+   "diameter_px": 9.72,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "前发浅蓝转面",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     957.42,
+     1121.5,
+     0.09,
+     0
+    ],
+    [
+     995.73,
+     1146.27,
+     0.652,
+     234
+    ],
+    [
+     1043.07,
+     1165.08,
+     0.838,
+     525
+    ],
+    [
+     1092.88,
+     1175.26,
+     0.666,
+     781
+    ],
+    [
+     1160.73,
+     1180.32,
+     0.644,
+     1122
+    ],
+    [
+     1187.67,
+     1190.27,
+     0.048,
+     1314
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 3,
+  "gain": 24729.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_26",
+   "layer": "detail21",
+   "preset": "taper",
+   "color": "#232330",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "发束穿过扣头的上边",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     992.73,
+     1104.02,
+     0.048,
+     0
+    ],
+    [
+     1021.03,
+     1132.12,
+     0.644,
+     213
+    ],
+    [
+     1061.5,
+     1158.7,
+     0.644,
+     494
+    ],
+    [
+     1094.66,
+     1170.53,
+     0.762,
+     652
+    ],
+    [
+     1127.68,
+     1176.88,
+     0.908,
+     855
+    ],
+    [
+     1173.23,
+     1182.18,
+     0.81,
+     1062
+    ],
+    [
+     1200.75,
+     1181.74,
+     0.316,
+     1199
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 7143.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_clasp_27",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#262846",
+   "opacity": 0.69,
+   "flow": 1.0,
+   "diameter_px": 1.782,
+   "group": "右肩银扣与蓝发的前后遮挡",
+   "intent": "发束穿过扣头的下边",
+   "tags": [
+    "右肩银扣与蓝发的前后遮挡"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     953.96,
+     1145.42,
+     0.234,
+     0
+    ],
+    [
+     987.54,
+     1160.35,
+     0.644,
+     210
+    ],
+    [
+     1043.43,
+     1170.33,
+     0.644,
+     489
+    ],
+    [
+     1087.82,
+     1179.0,
+     1.0,
+     766
+    ],
+    [
+     1141.04,
+     1187.0,
+     0.648,
+     1033
+    ],
+    [
+     1175.24,
+     1199.0,
+     0.688,
+     1227
+    ],
+    [
+     1201.8,
+     1211.12,
+     0.316,
+     1357
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]

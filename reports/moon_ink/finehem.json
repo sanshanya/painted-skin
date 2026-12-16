@@ -1,0 +1,164 @@
+[
+ {
+  "depth": 0,
+  "gain": 472.4,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finehem_02",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#383237",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.499,
+   "group": "丝带从暗面转到亮面",
+   "intent": "缎带中心的暗缝",
+   "tags": [
+    "丝带从暗面转到亮面"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     730.15,
+     1390.55,
+     0.042,
+     0
+    ],
+    [
+     778.05,
+     1402.9,
+     0.642,
+     260
+    ],
+    [
+     821.85,
+     1417.5,
+     0.702,
+     500
+    ],
+    [
+     866.55,
+     1438.45,
+     0.642,
+     759
+    ],
+    [
+     906.45,
+     1467.45,
+     0.642,
+     1036
+    ],
+    [
+     948.45,
+     1504.55,
+     0.042,
+     1328
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 3784.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finehem_03",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#f8f7fa",
+   "opacity": 0.95,
+   "flow": 1.0,
+   "diameter_px": 11.761,
+   "group": "丝带从暗面转到亮面",
+   "intent": "白色高光",
+   "tags": [
+    "丝带从暗面转到亮面"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     809.1,
+     1430.25,
+     0.156,
+     0
+    ],
+    [
+     834.75,
+     1440.1,
+     0.642,
+     125
+    ],
+    [
+     857.05,
+     1451.3,
+     0.642,
+     267
+    ],
+    [
+     884.45,
+     1468.55,
+     0.318,
+     437
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 1006.0,
+  "event": {
+   "op": "stroke",
+   "id": "ink_finehem_05",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#539b6e",
+   "opacity": 0.45,
+   "flow": 1.0,
+   "diameter_px": 1.444,
+   "group": "丝带从暗面转到亮面",
+   "intent": "下缘绿色反光",
+   "tags": [
+    "丝带从暗面转到亮面"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     794.65,
+     1427.75,
+     0.06,
+     0
+    ],
+    [
+     832.8,
+     1439.35,
+     0.642,
+     203
+    ],
+    [
+     872.3,
+     1461.0,
+     0.792,
+     441
+    ],
+    [
+     902.65,
+     1482.8,
+     0.792,
+     638
+    ],
+    [
+     930.1,
+     1507.3,
+     0.264,
+     825
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]

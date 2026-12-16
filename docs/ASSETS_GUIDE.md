@@ -1,13 +1,17 @@
-# Moon 素材与资产指南（R68 快照 · 2026-12-16 20:45 HKT）
+# Moon 素材与资产指南（R70 快照 · 2026-12-16）
 
 > 这份文档回答：**原画、成图、对照板、指标、视频、控件分别在哪？哪个是当前版本？哪些是历史/弃用？怎么打开与核验？**
 > 入口：[README.md](../README.md) · 代码：[docs/CODE_MAP.md](CODE_MAP.md) · Prompt：[PROMPT_GUIDE.md](../PROMPT_GUIDE.md)
 > 本轮只做整理与索引：**未删除、未移动、未覆盖**任何绘画归档或他人报告。
 
-> **R69 更新（21:05）**：仓库已新增 `runs/Moon_R69/`（成图/事件/计划/预览/run；4044 笔；sha256 `b54938d6aa7c1b51`）与 `reports/moon_junctions/`（「轮廓与交界 · R69」：`index.html`、`full.html`、`R68.json`、`R69.json`、`results.log`、`ribbon.png`、`hair.png`）。动作核验在 `reports/moon_brush/R69/`（`controls.jsonl`、`audit.json`）。R69 的指标口径是 10 个交界区 + 11 条路径（交界区 RGB 9.433→9.178、梯度 12.331→11.682；路径梯度 10.036→5.980，−40.4%）；R68 的 15 区全量评估仍见 `reports/moon_lustre/`。R70 探索（`reports/moon_ink/`）未收录。
+> **R69 更新（21:05）**：仓库已新增 `runs/Moon_R69/`（成图/事件/计划/预览/run；4044 笔；sha256 `b54938d6aa7c1b51`）与 `reports/moon_junctions/`（「轮廓与交界 · R69」：`index.html`、`full.html`、`R68.json`、`R69.json`、`results.log`、`ribbon.png`、`hair.png`）。动作核验在 `reports/moon_brush/R69/`（`controls.jsonl`、`audit.json`）。R69 的指标口径是 10 个交界区 + 11 条路径（交界区 RGB 9.433→9.178、梯度 12.331→11.682；路径梯度 10.036→5.980，−40.4%）；R68 的 15 区全量评估仍见 `reports/moon_lustre/`。
 
 
-## 0. 3 分钟路径（最新 R68）
+## R70 验收入口
+
+下载 [全幅滑块](../reports/moon_ink/full.html) 和 [17 个局部](../reports/moon_ink/index.html)，在浏览器中打开。[阶段图](moon_ink.md)展示了扣头、鬓发和颈带的遮挡顺序。另见 [4,245 笔成图](../runs/Moon_R70/final.png)、[受限控件](../reports/moon_brush/R70/controls.jsonl)与[重放记录](../runs/Moon_R70/final.replay.json)。
+
+## 0. R68 分区评估（历史）
 
 1. 打开 R68 交互审查页：`reports/moon_lustre/index.html`（标题「发影、反光与水痕 · R68」）——看原画 / 成画 / 15 个局部。
 2. 打开全幅原尺寸：`reports/moon_lustre/full.html`（可缩放）。
@@ -74,7 +78,9 @@
 
 | 轮次 | 报告目录 | 主题 | 备注 |
 |---|---|---|---|
-| R68 | `reports/moon_lustre/` | 发影、反光与水痕 | **当前最新** |
+| R70 | `reports/moon_ink/` | 精细化线稿与遮挡 | 337 个扫描窗口、17 个审查区域 |
+| R69 | `reports/moon_junctions/` | 交界与投影 | 10 个区域、11 条路径 |
+| R68 | `reports/moon_lustre/` | 发影、反光与水痕 | 15 区评估 |
 | R67 | `reports/moon_skin/` | 肤色柔化与带色笔 | 交互：`reports/moon_skin/brush/index.html`；A–E 试验、删五笔对照、`pick.png` / `lean.png` |
 | R66 | `reports/moon_optics/` | 手背白蝶 + 银饰水流 | 交互：`reports/moon_optics/index.html` |
 | R65 | `reports/moon_optics/` | 银饰水流高光 | 与 R66 同报告；提交 `silver/`、`polish/`、`butterfly/` |
@@ -171,4 +177,4 @@ shasum -a 256 runs/Moon_R68/final.png reference/source.jpg
 
 ---
 
-*最后更新：2026-12-16 20:45 HKT · 对应 `Moon_R68` · 26 个 `assets/moon/` 软链接全部有效（已检查）。*
+*2026-12-16 更新至 Moon_R70。早期快照与本地目录清单仅供追溯。*

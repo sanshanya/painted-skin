@@ -1,0 +1,350 @@
+[
+ {
+  "depth": 0,
+  "gain": 4394.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineside_01",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#fdf7f8",
+   "opacity": 0.794,
+   "flow": 1.0,
+   "diameter_px": 11.0,
+   "group": "袖缘与前臂之间的亮缝",
+   "intent": "两段银边中的白色反光",
+   "tags": [
+    "袖缘与前臂之间的亮缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1493.3,
+     1408.7,
+     0.042,
+     0
+    ],
+    [
+     1505.85,
+     1416.9,
+     0.648,
+     85
+    ],
+    [
+     1526.75,
+     1432.3,
+     0.834,
+     225
+    ],
+    [
+     1535.7,
+     1449.25,
+     0.168,
+     329
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 17036.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineside_02",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#3e3744",
+   "opacity": 0.897,
+   "flow": 1.0,
+   "diameter_px": 1.863,
+   "group": "袖缘与前臂之间的亮缝",
+   "intent": "袖口小转折",
+   "tags": [
+    "袖缘与前臂之间的亮缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1490.35,
+     1393.8,
+     0.042,
+     0
+    ],
+    [
+     1494.2,
+     1407.45,
+     0.642,
+     82
+    ],
+    [
+     1510.2,
+     1408.75,
+     0.642,
+     166
+    ],
+    [
+     1519.7,
+     1420.4,
+     0.9,
+     256
+    ],
+    [
+     1532.25,
+     1423.25,
+     0.318,
+     324
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 6951.3,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineside_03",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#474458",
+   "opacity": 0.863,
+   "flow": 1.0,
+   "diameter_px": 1.377,
+   "group": "袖缘与前臂之间的亮缝",
+   "intent": "袖口压住衣褶",
+   "tags": [
+    "袖缘与前臂之间的亮缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1431.45,
+     1358.6,
+     0.042,
+     0
+    ],
+    [
+     1477.4,
+     1393.5,
+     0.642,
+     311
+    ],
+    [
+     1509.3,
+     1425.95,
+     0.642,
+     549
+    ],
+    [
+     1543.05,
+     1458.35,
+     0.318,
+     799
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 299.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineside_04",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#443750",
+   "opacity": 0.69,
+   "flow": 1.0,
+   "diameter_px": 2.106,
+   "group": "袖缘与前臂之间的亮缝",
+   "intent": "前臂压住白缝的轮廓",
+   "tags": [
+    "袖缘与前臂之间的亮缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1520.1,
+     1361.05,
+     0.042,
+     0
+    ],
+    [
+     1528.75,
+     1414.4,
+     0.642,
+     280
+    ],
+    [
+     1537.45,
+     1452.4,
+     0.66,
+     485
+    ],
+    [
+     1545.45,
+     1491.55,
+     0.66,
+     695
+    ],
+    [
+     1561.45,
+     1552.55,
+     0.642,
+     1027
+    ],
+    [
+     1578.55,
+     1589.45,
+     0.12,
+     1257
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 4834.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineside_05",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#714370",
+   "opacity": 0.66,
+   "flow": 1.0,
+   "diameter_px": 1.782,
+   "group": "袖缘与前臂之间的亮缝",
+   "intent": "袖口紫色硬线",
+   "tags": [
+    "袖缘与前臂之间的亮缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1468.55,
+     1591.95,
+     0.042,
+     0
+    ],
+    [
+     1501.6,
+     1555.95,
+     0.642,
+     261
+    ],
+    [
+     1534.1,
+     1527.55,
+     0.642,
+     499
+    ],
+    [
+     1545.0,
+     1503.65,
+     0.9,
+     626
+    ],
+    [
+     1545.85,
+     1485.6,
+     0.258,
+     716
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 1441.8,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineside_06",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#737077",
+   "opacity": 0.807,
+   "flow": 1.0,
+   "diameter_px": 1.174,
+   "group": "袖缘与前臂之间的亮缝",
+   "intent": "水痕下的细线",
+   "tags": [
+    "袖缘与前臂之间的亮缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1545.05,
+     1466.0,
+     0.12,
+     0
+    ],
+    [
+     1554.8,
+     1487.2,
+     0.696,
+     127
+    ],
+    [
+     1582.2,
+     1510.3,
+     0.042,
+     328
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 2,
+  "gain": 841.8,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineside_07",
+   "layer": "detail17",
+   "preset": "taper",
+   "color": "#fff7ff",
+   "opacity": 0.64,
+   "flow": 1.0,
+   "diameter_px": 1.62,
+   "group": "袖缘与前臂之间的亮缝",
+   "intent": "小水光",
+   "tags": [
+    "袖缘与前臂之间的亮缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1533.55,
+     1564.0,
+     0.126,
+     0
+    ],
+    [
+     1551.65,
+     1568.85,
+     0.642,
+     90
+    ],
+    [
+     1563.75,
+     1585.15,
+     0.318,
+     209
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]

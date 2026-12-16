@@ -448,11 +448,95 @@
   "summary": "Local, append-only history of painting goals, independent of repository Git. Each branch is a digest of its parent, the target, and a compact edit list. A complete base is stored once. Checkpoints reference prefixes rather than PNGs."
  },
  {
+  "path": "scripts/moon_ink.py",
+  "category": "current_moon",
+  "bytes": 5603,
+  "modified": "2026-12-16 21:10",
+  "summary": "Evaluate hand-authored interface lines through the real stack and prefer early placement."
+ },
+ {
+  "path": "scripts/moon_ink_check.py",
+  "category": "current_moon",
+  "bytes": 2200,
+  "modified": "2026-12-16 21:12",
+  "summary": "Compare every R69 inspection window after a full brush replay."
+ },
+ {
+  "path": "scripts/moon_ink_guard.py",
+  "category": "current_moon",
+  "bytes": 1175,
+  "modified": "2026-12-16 21:08",
+  "summary": "Withdraw entire brush edits touching windows with worse fixed-reference gradients."
+ },
+ {
+  "path": "scripts/moon_ink_marks.py",
+  "category": "current_moon",
+  "bytes": 25097,
+  "modified": "2026-12-16 21:10",
+  "summary": "Unaided brush gestures in reference coordinates. Width and pressure follow the material."
+ },
+ {
+  "path": "scripts/moon_ink_process.py",
+  "category": "current_moon",
+  "bytes": 1097,
+  "modified": "2026-12-16 21:12",
+  "summary": "Show the actual chapter outputs in the changed branches."
+ },
+ {
+  "path": "scripts/moon_ink_refit.py",
+  "category": "current_moon",
+  "bytes": 4872,
+  "modified": "2026-12-16 20:59",
+  "summary": "R70. Revisit existing contours at their original depth, with all overpaint in place."
+ },
+ {
+  "path": "scripts/moon_ink_review.py",
+  "category": "current_moon",
+  "bytes": 4022,
+  "modified": "2026-12-16 21:11",
+  "summary": "Publish R70 strictly from the two archived renders, never the trial canvas."
+ },
+ {
+  "path": "scripts/moon_ink_stack.py",
+  "category": "current_moon",
+  "bytes": 1460,
+  "modified": "2026-12-16 21:00",
+  "summary": "Cache only artwork replayed from the brush score for depth trials."
+ },
+ {
   "path": "scripts/moon_inlay.py",
   "category": "current_moon",
   "bytes": 1849,
   "modified": "2026-12-16 15:23",
   "summary": "Restore continuous design lines in the same editable event timeline."
+ },
+ {
+  "path": "scripts/moon_junction_paint.py",
+  "category": "current_moon",
+  "bytes": 11780,
+  "modified": "2026-12-16 20:51",
+  "summary": "R69: two local repaints. Masks used by the inspection tool never enter the score."
+ },
+ {
+  "path": "scripts/moon_junction_review.py",
+  "category": "current_moon",
+  "bytes": 3340,
+  "modified": "2026-12-16 20:54",
+  "summary": "Junction diagnostics for the R68/R69 pressure-stroke comparison."
+ },
+ {
+  "path": "scripts/moon_junction_scan.py",
+  "category": "current_moon",
+  "bytes": 796,
+  "modified": "2026-12-16 20:54",
+  "summary": "Unlabelled survey before local review. No edits to brush events."
+ },
+ {
+  "path": "scripts/moon_junctions.py",
+  "category": "current_moon",
+  "bytes": 6780,
+  "modified": "2026-12-16 20:54",
+  "summary": "Read-only interface audit on registered RGB images. No paint or score output."
  },
  {
   "path": "scripts/moon_lash_accents.py",
@@ -856,8 +940,8 @@
  {
   "path": "scripts/write_moon_manifest.py",
   "category": "current_moon",
-  "bytes": 8749,
-  "modified": "2026-12-16 21:04",
+  "bytes": 8739,
+  "modified": "2026-12-16 21:06",
   "summary": "Write reports/moon_lesson/manifest.json + README.md for the Moon lesson videos."
  },
  {
@@ -1024,8 +1108,8 @@
  {
   "path": "scripts/audit_actions.py",
   "category": "legacy_phase1_or_lead",
-  "bytes": 136933,
-  "modified": "2026-12-16 13:41",
+  "bytes": 136923,
+  "modified": "2026-12-16 21:06",
   "summary": "H1 action audit (M1.2 \"human-followable\" study) — reproducible, stdlib only. Reads (never writes): runs/H1/{events.jsonl,run.json,final.png} runs/B1/{events.jsonl,run.json} (M1.1 baseline, same script) scripts/{paint_h1.py,paint_b1.py,paint"
  },
  {
@@ -1066,15 +1150,15 @@
  {
   "path": "scripts/evaluate_c.py",
   "category": "legacy_phase1_or_lead",
-  "bytes": 68353,
-  "modified": "2026-12-16 12:42",
+  "bytes": 68343,
+  "modified": "2026-12-16 21:06",
   "summary": "Evaluate the C-class painting-method reconstruction experiment (M1.1). Reads runs/C_*/events.jsonl + final.png + run.json (never modifies existing B0/B1 outputs), verifies cold-replay determinism under PYTHONHASHSEED=0/1, computes structura"
  },
  {
   "path": "scripts/evaluate_h1.py",
   "category": "legacy_phase1_or_lead",
-  "bytes": 100446,
-  "modified": "2026-12-16 13:43",
+  "bytes": 100436,
+  "modified": "2026-12-16 21:06",
   "summary": "M1.2 H1 evaluation: rendered-canvas structure metrics + reference-seeded fingertip probes. Scope (frozen inputs, never modified here) reference/analysis/study_viewport_ref.png 647x1410 reference viewport runs/H1/final.png 647x1410 rendered "
  },
  {
@@ -1309,62 +1393,6 @@
   "summary": "Try small edits to the existing sparse anchors. No new points, paths or brushes."
  },
  {
-  "path": "scripts/moon_ink.py",
-  "category": "moon_experiment",
-  "bytes": 4499,
-  "modified": "2026-12-16 21:04",
-  "summary": "Evaluate hand-authored interface lines through the real stack and prefer early placement."
- },
- {
-  "path": "scripts/moon_ink_marks.py",
-  "category": "moon_experiment",
-  "bytes": 8709,
-  "modified": "2026-12-16 21:03",
-  "summary": "Unaided brush gestures in reference coordinates. Width and pressure follow the material."
- },
- {
-  "path": "scripts/moon_ink_refit.py",
-  "category": "moon_experiment",
-  "bytes": 4872,
-  "modified": "2026-12-16 20:59",
-  "summary": "R70. Revisit existing contours at their original depth, with all overpaint in place."
- },
- {
-  "path": "scripts/moon_ink_stack.py",
-  "category": "moon_experiment",
-  "bytes": 1460,
-  "modified": "2026-12-16 21:00",
-  "summary": "Cache only artwork replayed from the brush score for depth trials."
- },
- {
-  "path": "scripts/moon_junction_paint.py",
-  "category": "moon_experiment",
-  "bytes": 11780,
-  "modified": "2026-12-16 20:51",
-  "summary": "R69: two local repaints. Masks used by the inspection tool never enter the score."
- },
- {
-  "path": "scripts/moon_junction_review.py",
-  "category": "moon_experiment",
-  "bytes": 3340,
-  "modified": "2026-12-16 20:54",
-  "summary": "Junction diagnostics for the R68/R69 pressure-stroke comparison."
- },
- {
-  "path": "scripts/moon_junction_scan.py",
-  "category": "moon_experiment",
-  "bytes": 796,
-  "modified": "2026-12-16 20:54",
-  "summary": "Unlabelled survey before local review. No edits to brush events."
- },
- {
-  "path": "scripts/moon_junctions.py",
-  "category": "moon_experiment",
-  "bytes": 6780,
-  "modified": "2026-12-16 20:54",
-  "summary": "Read-only interface audit on registered RGB images. No paint or score output."
- },
- {
   "path": "scripts/moon_palette.py",
   "category": "moon_experiment",
   "bytes": 2392,
@@ -1577,8 +1605,8 @@
  {
   "path": "scripts/catalog_project.py",
   "category": "tooling",
-  "bytes": 6149,
-  "modified": "2026-12-16 20:45",
+  "bytes": 6425,
+  "modified": "2026-12-16 21:21",
   "summary": "Read-only project catalog: code files + one-line purpose + category -> docs/code_inventory.{json,csv}. No painting, replay or training. Run from anywhere: python3 -B scripts/catalog_project.py"
  }
 ]

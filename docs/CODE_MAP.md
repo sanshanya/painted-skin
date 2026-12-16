@@ -1,18 +1,18 @@
-# Moon 代码地图（R68 快照 · 2026-12-16 20:45 HKT）
+# Moon 代码地图（R70 快照 · 2026-12-16）
 
 > 这份文档回答三个问题：**哪些文件是当前主线？每个脚本负责什么？要改画/复核该从哪进？**
-> 机器可读的完整清单（226 个文件，逐文件分类 + 一行说明 + 大小 + 修改时间）：
+> 机器可读的完整清单（230 个文件，逐文件分类 + 一行说明 + 大小 + 修改时间）：
 > [`docs/code_inventory.json`](code_inventory.json) · [`docs/code_inventory.csv`](code_inventory.csv)
 > 重新生成：`python3 -B scripts/catalog_project.py`（只读扫描，不碰绘画）。
 > 素材与报告见 [`docs/ASSETS_GUIDE.md`](ASSETS_GUIDE.md)；给 AI 的改画指令见 [`PROMPT_GUIDE.md`](../PROMPT_GUIDE.md)。
 
-> **R69 更新（2026-12-16 21:05）**：仓库已收录 `runs/Moon_R69/`（4044 笔；parent R68；70 ops = 67 insert + 2 create_layer + 1 delete；新层 `junction_tips`、`junction_ribbon`）与 `reports/moon_junctions/`（「轮廓与交界 · R69」）。R69 的审计：62 tests OK、`byte_identical: true`、sha256 `b54938d6…`。下文 R68 的 15 区指标仍是最近一次全量分区评估；R69 的指标口径是 10 个交界区 + 11 条轮廓/接缝路径。R70 探索（`reports/moon_ink/`）未收录。
+> **R69 更新（2026-12-16 21:05）**：仓库已收录 `runs/Moon_R69/`（4044 笔；parent R68；70 ops = 67 insert + 2 create_layer + 1 delete；新层 `junction_tips`、`junction_ribbon`）与 `reports/moon_junctions/`（「轮廓与交界 · R69」）。R69 的审计：62 tests OK、`byte_identical: true`、sha256 `b54938d6…`。下文 R68 的 15 区指标仍是最近一次全量分区评估；R69 的指标口径是 10 个交界区 + 11 条轮廓/接缝路径。
 
 
 ## 0. 先记结论
 
 - **核心引擎**在 `src/`（9 个源码/原生文件）+ `presets/`（5 支预设）+ `replay/`（2 个重放入口）+ `tests/`（13 个测试文件，共 62 项）。
-- **当前主线是 R63–R68**；最新 `Moon_R68`。每轮一个 `scripts/moon_*.py` 家族 + `runs/Moon_Rxx/` 归档 + `reports/moon_*/` 审查页。
+- **当前主线是 R63–R70**；最新 `Moon_R70`。每轮一个 `scripts/moon_*.py` 家族 + `runs/Moon_Rxx/` 归档 + `reports/moon_*/` 审查页。
 - **R68 的生成/审查脚本**：`scripts/moon_lustre.py`、`moon_lustre_base.py`、`moon_lustre_finish.py`、`moon_lustre_review.py`；归档在 `runs/Moon_R68/`；审查页 `reports/moon_lustre/index.html`。
 - **独立复核工具**：`scripts/moon_audit.py`（只读，输出 `audit.json` + 五列对照板）；现有独立审计在 `reports/moon_audit/`。
 - **不要动**：`runs/Moon_R*`（只读归档）、`reference/`（参考只读）、别人的 `reports/moon_lustre/`、`scripts/moon_lustre*`、`reports/moon_lesson/`。改画请写新版本 `Moon_Rxx`。
@@ -65,7 +65,7 @@ reference/source.jpg  ──只读──►  观察工具（moon_loupe / moon_an
 | `replay/B0_seed*.png` | M1.2 冷重放种子校验产物 | 历史 |
 | `tests/test_m0.py` 等 12 个 | 引擎/预设/采样/混色/brush_limits + Moon 工具测试 | `python3 -B -m unittest discover -s tests` → 59 项通过 |
 
-## 3. 当前 Moon 主线（R63–R68）
+## 3. 当前 Moon 主线（R63–R70）
 
 | 轮次 | 主题 | 生成/试验脚本 | 审查/报告脚本 | 归档 | 报告 |
 |---|---|---|---|---|---|
@@ -75,6 +75,11 @@ reference/source.jpg  ──只读──►  观察工具（moon_loupe / moon_an
 | R67 | 肤色柔化与带色笔 | `moon_skin_trials.py`、`moon_skin_render.py`、`moon_skin_finish.py` | `moon_skin_review.py`、`moon_skin_report.py`、`moon_skin_probe.py`、`moon_skin_section.py` | `runs/Moon_R67/` | `reports/moon_skin/` |
 | **R68** | **发影、反光与水痕** | **`moon_lustre.py`**、`moon_lustre_base.py`、`moon_lustre_finish.py` | **`moon_lustre_review.py`** | **`runs/Moon_R68/`** | **`reports/moon_lustre/`** |
 | **R69** | **轮廓与交界** | `moon_junction_paint.py`、`moon_junction_scan.py`、`moon_junctions.py` | `moon_junction_review.py` | `runs/Moon_R69/` | `reports/moon_junctions/` |
+| **R70** | **精细线稿与遮挡** | `moon_ink.py`、`moon_ink_marks.py`、`moon_ink_refit.py`、`moon_ink_stack.py`、`moon_ink_guard.py` | `moon_ink_check.py`、`moon_ink_process.py`、`moon_ink_review.py` | `runs/Moon_R70/` | `reports/moon_ink/` |
+
+**R70 具体入口**
+
+见[精细线稿与阶段重放](moon_ink.md)。从公开快照可以重放第 9、13、14、16 阶段、重建 17 个局部对照及全画滑块。历史分支核验需要完整工作目录。
 
 **R68 具体入口**
 
@@ -136,7 +141,7 @@ reference/source.jpg  ──只读──►  观察工具（moon_loupe / moon_an
 
 - `scripts/lead_clarity.py`、`lead_manual.py`、`lead_sweep.py`、`lead_targeted*.py`、`lead_water.py`
 - 归档：`runs/Moon_Lead32` … `runs/Moon_LeadS16` 等；`reports/moon_lead/`（180 MB）
-- 状态：历史探索；当前主线以 `runs/Moon_R68` 为准。
+- 状态：历史探索；当前主线以 `runs/Moon_R70` 为准。
 
 ### 6.3 Phase 1 / M1.2 教学原型（历史）
 
@@ -165,18 +170,18 @@ reference/source.jpg  ──只读──►  观察工具（moon_loupe / moon_an
 | `reports/moon_<topic>/` | 某轮/某主题的审查页、指标、对照图 |
 | `docs/code_inventory.json` | 全量代码清单（`path/category/summary/bytes/modified`） |
 
-**分类（由 `scripts/catalog_project.py` 生成，226 个文件）**
+**分类（由 `scripts/catalog_project.py` 生成，230 个文件）**
 
 | 分类 | 数量 | 说明 |
 |---|---:|---|
-| `current_moon` | 113 | 共享观察工具 + Moon 各轮脚本（含早期 one-off） |
+| `current_moon` | 125 | 共享观察工具 + Moon 各轮脚本（含早期 one-off） |
 | `legacy_phase1_or_lead` | 40 | M1.2 教学原型 + 早期 Lead 分支 |
 | `deprecated_mlp` | 21 | `lead_ai_*.py`（已停用） |
 | `core` | 10 | `src/` 9 个 + `build_adapter.sh` |
 | `test` | 13 | `tests/` 13 个文件（62 项） |
 | `preset` | 7 | `presets/` 5 预设 + index + 上游许可 |
 | `replay` | 5 | `replay/` 2 脚本 + B0 种子/报告 |
-| `moon_experiment` | 16 | 早期一次性 Moon 实验 |
+| `moon_experiment` | 8 | 其他 Moon 实验 |
 | `tooling` | 1 | `scripts/catalog_project.py` |
 
 ## 8. 运行与验收
@@ -188,17 +193,17 @@ cd /path/to/painted-skin
 bash scripts/build_adapter.sh
 python3 -B -m unittest discover -s tests                 # 59 项
 
-# R68 受限控件冷重放 + 逐字节比对
-python3 -B replay/brush_only.py reports/moon_brush/R68/controls.jsonl /tmp/moon-R68-replay.png
-cmp /tmp/moon-R68-replay.png runs/Moon_R68/final.png
-shasum -a 256 runs/Moon_R68/final.png                   # 9d25d55b6b972ea52c8e8fd2dbb18df0b38835eadbb79bec2a3f962fcc79e6f8
+# R70 受限控件冷重放 + 逐字节比对
+python3 -B replay/brush_only.py reports/moon_brush/R70/controls.jsonl /tmp/moon-R70-replay.png
+cmp /tmp/moon-R70-replay.png runs/Moon_R70/final.png
+shasum -a 256 runs/Moon_R70/final.png                   # 2883b1fc51c92395485cb2746e40437f1fc73fc603a0fe15b71b37661ea51cd8
 
 # 事件日志重放
-python3 -B replay/replay.py --events runs/Moon_R68/events.jsonl --width 1727 --height 2428 \
-  --origin 0 0 --out /tmp/moon-R68-events.png --report /tmp/moon-R68-replay.json
+python3 -B replay/replay.py --events runs/Moon_R70/events.jsonl --width 1727 --height 2428 \
+  --origin 0 0 --out /tmp/moon-R70-events.png --report /tmp/moon-R70-replay.json
 
 # 画笔契约/动作审计
-python3 -B scripts/audit_moon_brush.py R68
+python3 -B scripts/audit_moon_brush.py R70
 
 # 独立复核（内置 water / butterfly 两套 ROI；R68 15 区见 moon_lustre/metrics.json）
 python3 -B scripts/moon_audit.py --candidate R65 --base R64 --profile water --out reports/moon_audit/r65
@@ -220,10 +225,10 @@ python3 -B scripts/catalog_project.py
 
 - **只读**：`runs/Moon_R*`、`reference/**`、`archive/**`；不要移动/覆盖。
 - **他人正在写**：`reports/moon_lustre/`、`scripts/moon_lustre*`、`reports/moon_lesson/`、`moon_R66_full_strokes_1080p.mp4`、根目录 `moon_R*_revisions_*.mp4`。改这些前先看 mtime / 进程。
-- **新增**：写新版本 `runs/Moon_R69/`（或你负责的新分支）与新报告目录；不要改旧报告。
+- **新增**：写新版本 `runs/Moon_R71/`（或你负责的新分支）与新报告目录；不要改旧报告。
 - **不要 `git add -A`**：仓库里混有大量历史产物与生成物；只提交你明确改动的文件。
 - **不要训练模型**、不要自动决策绘画；程序只做观察/测量/调色/坐标/压力/重放。
 
 ---
 
-*最后更新：2026-12-16 20:45 HKT · 对应最新 `runs/Moon_R68/` · 226 个文件清单见 `docs/code_inventory.*`。*
+*最后更新：2026-12-16 · 对应最新 `runs/Moon_R68/` · 230 个文件清单见 `docs/code_inventory.*`。*

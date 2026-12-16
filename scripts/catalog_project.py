@@ -11,7 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
 
 CURRENT = {
-    # current mainline / shared observation and replay tools (R60–R68)
+    # current mainline / shared observation and replay tools (R60–R70)
+    'moon_ink.py', 'moon_ink_marks.py', 'moon_ink_refit.py', 'moon_ink_guard.py',
+    'moon_ink_stack.py', 'moon_ink_check.py', 'moon_ink_process.py', 'moon_ink_review.py',
+    'moon_junctions.py', 'moon_junction_paint.py', 'moon_junction_review.py', 'moon_junction_scan.py',
     'moon_analysis.py', 'moon_analyzer.py', 'moon_audit.py', 'moon_loupe.py', 'moon_patch_review.py',
     'moon_progress.py', 'moon_regions.py', 'moon_review.py', 'moon_profiles.py', 'moon_sections.py',
     'moon_relief.py', 'moon_history.py', 'moon_timeline.py', 'moon_rollback.py', 'moon_revise.py',

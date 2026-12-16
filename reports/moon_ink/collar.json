@@ -1,0 +1,860 @@
+[
+ {
+  "depth": 1,
+  "gain": 120.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_00",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#171828",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.337,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "左侧绸带中线",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     630.25,
+     964.85,
+     0.316,
+     0
+    ],
+    [
+     659.65,
+     949.0,
+     0.802,
+     200
+    ],
+    [
+     699.97,
+     940.67,
+     0.644,
+     391
+    ],
+    [
+     715.4,
+     941.65,
+     0.644,
+     501
+    ],
+    [
+     749.75,
+     944.47,
+     0.048,
+     663
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 9596.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_02",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#a492b4",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 5.94,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "垂带外侧冷紫肤色",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     734.1,
+     962.29,
+     0.09,
+     0
+    ],
+    [
+     735.82,
+     979.94,
+     0.97,
+     126
+    ],
+    [
+     733.3,
+     1014.7,
+     0.99,
+     264
+    ],
+    [
+     732.68,
+     1037.77,
+     0.644,
+     408
+    ],
+    [
+     726.58,
+     1056.45,
+     0.048,
+     517
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 5890.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_04",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#9d48a4",
+   "opacity": 0.743,
+   "flow": 1.0,
+   "diameter_px": 1.764,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "垂带左侧窄紫光",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     737.05,
+     954.52,
+     0.21,
+     0
+    ],
+    [
+     738.82,
+     986.19,
+     0.702,
+     132
+    ],
+    [
+     738.35,
+     1015.95,
+     0.744,
+     285
+    ],
+    [
+     732.65,
+     1041.5,
+     0.936,
+     412
+    ],
+    [
+     716.73,
+     1071.73,
+     0.316,
+     593
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 341.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_05",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#407548",
+   "opacity": 0.5,
+   "flow": 1.0,
+   "diameter_px": 1.62,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "垂带边缘绿反射",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     737.68,
+     958.48,
+     0.048,
+     0
+    ],
+    [
+     740.96,
+     994.61,
+     0.652,
+     174
+    ],
+    [
+     739.22,
+     1022.17,
+     0.64,
+     349
+    ],
+    [
+     733.41,
+     1047.46,
+     0.318,
+     479
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 2791.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_06",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#2c1a37",
+   "opacity": 0.67,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "从扣子下面垂下的暗边",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     739.55,
+     976.2,
+     0.262,
+     0
+    ],
+    [
+     748.0,
+     994.42,
+     0.666,
+     109
+    ],
+    [
+     746.45,
+     1020.1,
+     0.644,
+     235
+    ],
+    [
+     742.25,
+     1042.98,
+     0.838,
+     382
+    ],
+    [
+     729.83,
+     1070.91,
+     0.316,
+     525
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 1846.8,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_07",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#1f1a2f",
+   "opacity": 0.65,
+   "flow": 1.0,
+   "diameter_px": 1.823,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "丝带暗面折线",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     767.27,
+     981.05,
+     0.246,
+     0
+    ],
+    [
+     782.45,
+     993.08,
+     0.838,
+     80
+    ],
+    [
+     788.65,
+     1007.78,
+     0.644,
+     200
+    ],
+    [
+     819.33,
+     1024.6,
+     0.048,
+     396
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 9763.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_09",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#7e708a",
+   "opacity": 0.714,
+   "flow": 1.0,
+   "diameter_px": 2.34,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "银扣底部反光",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     745.18,
+     967.58,
+     0.048,
+     0
+    ],
+    [
+     751.05,
+     973.0,
+     0.95,
+     52
+    ],
+    [
+     764.25,
+     977.8,
+     0.644,
+     127
+    ],
+    [
+     776.4,
+     974.38,
+     0.316,
+     200
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 6595.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_10",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#0f200e",
+   "opacity": 0.657,
+   "flow": 1.0,
+   "diameter_px": 6.05,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "宝石左上深绿反光",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     748.95,
+     954.05,
+     0.102,
+     0
+    ],
+    [
+     753.73,
+     945.35,
+     0.666,
+     65
+    ],
+    [
+     761.15,
+     942.37,
+     0.972,
+     117
+    ],
+    [
+     764.99,
+     947.9,
+     0.27,
+     172
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 1280.3,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_11",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#1a1819",
+   "opacity": 0.903,
+   "flow": 1.0,
+   "diameter_px": 3.63,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "宝石背光",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     747.07,
+     960.33,
+     0.234,
+     0
+    ],
+    [
+     751.75,
+     945.73,
+     0.832,
+     59
+    ],
+    [
+     766.8,
+     949.2,
+     0.976,
+     113
+    ],
+    [
+     771.34,
+     957.39,
+     0.126,
+     195
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 384.0,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_13",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#2c1a35",
+   "opacity": 0.65,
+   "flow": 1.0,
+   "diameter_px": 1.417,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "右段腰线",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     775.76,
+     941.38,
+     0.126,
+     0
+    ],
+    [
+     788.65,
+     930.15,
+     0.644,
+     98
+    ],
+    [
+     800.2,
+     923.57,
+     0.644,
+     200
+    ],
+    [
+     828.88,
+     924.78,
+     0.096,
+     331
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 3,
+  "gain": 4658.7,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_14",
+   "layer": "detail21",
+   "preset": "taper",
+   "color": "#1d1e2e",
+   "opacity": 0.823,
+   "flow": 1.0,
+   "diameter_px": 1.904,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "肩侧丝带压住肤色",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     827.8,
+     934.66,
+     0.048,
+     0
+    ],
+    [
+     835.92,
+     958.66,
+     0.644,
+     160
+    ],
+    [
+     846.8,
+     983.85,
+     0.838,
+     306
+    ],
+    [
+     869.43,
+     1014.2,
+     0.248,
+     500
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 2104.4,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_15",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#e0dde1",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 2.106,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "水光被丝带切断的位置",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     650.38,
+     935.83,
+     0.248,
+     0
+    ],
+    [
+     650.92,
+     935.34,
+     0.644,
+     47
+    ],
+    [
+     652.98,
+     942.57,
+     0.048,
+     87
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 2167.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_16",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#7dcd9c",
+   "opacity": 0.88,
+   "flow": 1.0,
+   "diameter_px": 1.71,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "接触阴影上反光",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     659.0,
+     959.2,
+     0.316,
+     0
+    ],
+    [
+     659.0,
+     974.3,
+     0.644,
+     58
+    ],
+    [
+     670.3,
+     984.18,
+     0.048,
+     136
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 4287.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_17",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#fcf8ff",
+   "opacity": 0.779,
+   "flow": 1.0,
+   "diameter_px": 2.43,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "水膜低处的尖角",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     713.08,
+     1025.3,
+     0.048,
+     0
+    ],
+    [
+     722.33,
+     1039.12,
+     0.644,
+     104
+    ],
+    [
+     731.2,
+     1040.65,
+     0.644,
+     164
+    ],
+    [
+     744.08,
+     1045.02,
+     0.048,
+     233
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 5,
+  "gain": 2252.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_18",
+   "layer": "ink_surface",
+   "preset": "taper",
+   "color": "#f2fffc",
+   "opacity": 0.906,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "水流分段的白光",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     780.32,
+     1049.77,
+     0.31,
+     0
+    ],
+    [
+     800.8,
+     1052.7,
+     0.68,
+     90
+    ],
+    [
+     810.8,
+     1051.97,
+     0.704,
+     171
+    ],
+    [
+     827.4,
+     1052.73,
+     0.048,
+     282
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 5389.7,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_19",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#1d162e",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 5.445,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "小白点的深色底",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     747.88,
+     1045.08,
+     0.09,
+     0
+    ],
+    [
+     756.65,
+     1049.18,
+     0.99,
+     38
+    ],
+    [
+     759.49,
+     1047.87,
+     0.07,
+     78
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 43.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_20",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#6fe3a9",
+   "opacity": 0.837,
+   "flow": 1.0,
+   "diameter_px": 2.52,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "水珠的青色反射",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     754.62,
+     1049.03,
+     0.272,
+     0
+    ],
+    [
+     757.03,
+     1049.0,
+     0.77,
+     19
+    ],
+    [
+     754.47,
+     1048.75,
+     0.258,
+     43
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 204.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_collar_21",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#fff6ff",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 1.782,
+   "group": "颈带压住皮肤的投影和水光",
+   "intent": "横向水珠",
+   "tags": [
+    "颈带压住皮肤的投影和水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     757.73,
+     1049.7,
+     0.198,
+     0
+    ],
+    [
+     757.0,
+     1049.12,
+     0.884,
+     22
+    ],
+    [
+     763.32,
+     1049.65,
+     0.154,
+     43
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]

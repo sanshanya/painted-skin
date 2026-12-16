@@ -27,11 +27,28 @@ def trial(g):
         rgba=np.float32(np.load(OUT/f'slice{i}.npy',mmap_mode='r')[t:b,l:r])
         a=rgba[:,:,3:4]/255
         stack.append((rgba[:,:,:3]*a,1-a))
+    if g.key.startswith("fine"):
+        # Insert the earlier groups into the depth model before testing finishing lines.
+        from moon_ink_marks import groups
+        start=np.float32(Image.open(OUT/'first.png').crop(rect))
+        with Canvas(r-l,b-t,(l,t)) as c:
+            for j in range(len(stack)):c.create_layer(str(j))
+            for prev in groups():
+                if prev.key.startswith("fine"):continue
+                for row in json.loads((OUT/(prev.key+'.json')).read_text()):
+                    s=row['event']
+                    c.draw_stroke(dict(s,samples=rebuild(s),layer=str(row['depth'])))
+            for j,(paint,thru) in enumerate(stack):
+                rgba=np.float32(c.export_layer(str(j)))
+                a=rgba[:,:,3:4]/255
+                paint+=a*(rgba[:,:,:3]-paint)
+                thru*=1-a
     marks=Brushes()
     kept=[]
     z=start.copy()
     try:
-        tune(g.strokes,g.limits,rect,start,goal,mask=marks,steps=(2.8,1.7,1,.65,0,.55,.35,.23,0,.18,.12,0))
+        steps=(.95,.55,.4,0,.3,.2,.15,0) if g.key.startswith('fine') else (2.8,1.7,1,.65,0,.55,.35,.23,0,.18,.12,0)
+        tune(g.strokes,g.limits,rect,start,goal,mask=marks,steps=steps)
         for i,e in enumerate(g.strokes):
             alpha=marks(e,rect)
             x,y,w,h=cv.boundingRect(np.uint8(alpha>0))
@@ -70,7 +87,11 @@ def trial(g):
 
 def assemble(keys,archive=False):
     meta,events,ops,f=prepared()
-    insertions=[a for key in keys for a in json.loads((OUT/(key+'.json')).read_text())]
+    rollback=OUT/'rollback.json'
+    if rollback.exists():
+        reject=set(json.loads(rollback.read_text()))
+        ops=[op for op in ops if op['id'] not in reject]
+    insertions=[a for key in keys if key!='fineband' for a in json.loads((OUT/(key+'.json')).read_text())]
     for i,(layer,anchor) in enumerate(DEPTHS):
         if i==5:
             ops.append(dict(op='create_layer',after=anchor,id='make_ink_surface',layer='ink_surface',name='穿过轮廓的水光和前景收锋'))

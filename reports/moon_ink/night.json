@@ -1,0 +1,272 @@
+[
+ {
+  "depth": 0,
+  "gain": 3680.3,
+  "event": {
+   "op": "stroke",
+   "id": "ink_night_02",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#c5e6ff",
+   "opacity": 0.833,
+   "flow": 1.0,
+   "diameter_px": 2.511,
+   "group": "帽内折面与水光",
+   "intent": "水滴头部白点",
+   "tags": [
+    "帽内折面与水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1137.13,
+     534.73,
+     0.076,
+     0
+    ],
+    [
+     1137.45,
+     536.23,
+     0.652,
+     35
+    ],
+    [
+     1140.98,
+     536.44,
+     0.21,
+     62
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 2321.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_night_03",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#f7feff",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 2.835,
+   "group": "帽内折面与水光",
+   "intent": "短水光",
+   "tags": [
+    "帽内折面与水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1140.84,
+     546.25,
+     0.266,
+     0
+    ],
+    [
+     1144.88,
+     548.95,
+     0.644,
+     45
+    ],
+    [
+     1154.6,
+     561.06,
+     0.192,
+     115
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 7173.7,
+  "event": {
+   "op": "stroke",
+   "id": "ink_night_05",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#81b2dc",
+   "opacity": 0.891,
+   "flow": 1.0,
+   "diameter_px": 2.376,
+   "group": "帽内折面与水光",
+   "intent": "反射边缘青色",
+   "tags": [
+    "帽内折面与水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1151.72,
+     559.08,
+     0.048,
+     0
+    ],
+    [
+     1166.73,
+     565.81,
+     0.644,
+     90
+    ],
+    [
+     1184.8,
+     583.2,
+     0.74,
+     224
+    ],
+    [
+     1196.19,
+     591.47,
+     0.04,
+     302
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 4065.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_night_06",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#39c8f5",
+   "opacity": 0.707,
+   "flow": 1.0,
+   "diameter_px": 2.7,
+   "group": "帽内折面与水光",
+   "intent": "上方飞溅的反射",
+   "tags": [
+    "帽内折面与水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1174.62,
+     562.73,
+     0.272,
+     0
+    ],
+    [
+     1175.0,
+     563.92,
+     0.782,
+     26
+    ],
+    [
+     1180.12,
+     567.13,
+     0.226,
+     60
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 15295.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_night_07",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#f5ffff",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 1.782,
+   "group": "帽内折面与水光",
+   "intent": "断续水亮线",
+   "tags": [
+    "帽内折面与水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1206.95,
+     601.15,
+     0.048,
+     0
+    ],
+    [
+     1210.88,
+     603.0,
+     0.666,
+     42
+    ],
+    [
+     1222.7,
+     609.7,
+     0.316,
+     97
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 8040.4,
+  "event": {
+   "op": "stroke",
+   "id": "ink_night_08",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#121e4f",
+   "opacity": 0.61,
+   "flow": 1.0,
+   "diameter_px": 1.944,
+   "group": "帽内折面与水光",
+   "intent": "暗蓝内翻面",
+   "tags": [
+    "帽内折面与水光"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     1121.37,
+     659.99,
+     0.316,
+     0
+    ],
+    [
+     1152.1,
+     681.8,
+     0.796,
+     177
+    ],
+    [
+     1198.43,
+     701.22,
+     0.644,
+     450
+    ],
+    [
+     1253.05,
+     714.5,
+     0.644,
+     761
+    ],
+    [
+     1292.27,
+     725.09,
+     0.048,
+     978
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]

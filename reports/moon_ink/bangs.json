@@ -1,0 +1,242 @@
+[
+ {
+  "depth": 0,
+  "gain": 3603.0,
+  "event": {
+   "op": "stroke",
+   "id": "ink_bangs_02",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#4d4059",
+   "opacity": 0.56,
+   "flow": 1.0,
+   "diameter_px": 1.782,
+   "group": "刘海尖角与额头投影",
+   "intent": "左侧眉梢",
+   "tags": [
+    "刘海尖角与额头投影"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     605.45,
+     435.13,
+     0.104,
+     0
+    ],
+    [
+     631.3,
+     425.1,
+     0.644,
+     147
+    ],
+    [
+     648.99,
+     426.42,
+     0.644,
+     278
+    ],
+    [
+     667.81,
+     431.67,
+     0.248,
+     377
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 12907.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_bangs_11",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#58416a",
+   "opacity": 0.817,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "刘海尖角与额头投影",
+   "intent": "眉上碎发暗折",
+   "tags": [
+    "刘海尖角与额头投影"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     822.58,
+     357.5,
+     0.048,
+     0
+    ],
+    [
+     822.87,
+     418.92,
+     0.644,
+     326
+    ],
+    [
+     813.35,
+     471.09,
+     0.644,
+     606
+    ],
+    [
+     800.0,
+     513.67,
+     0.916,
+     854
+    ],
+    [
+     775.72,
+     548.38,
+     0.316,
+     1094
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 7146.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_bangs_12",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#f2fffa",
+   "opacity": 0.709,
+   "flow": 1.0,
+   "diameter_px": 2.43,
+   "group": "刘海尖角与额头投影",
+   "intent": "折尖内侧浅光",
+   "tags": [
+    "刘海尖角与额头投影"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     828.83,
+     418.78,
+     0.312,
+     0
+    ],
+    [
+     826.04,
+     464.59,
+     0.644,
+     221
+    ],
+    [
+     806.2,
+     501.0,
+     0.716,
+     458
+    ],
+    [
+     798.07,
+     515.28,
+     0.07,
+     538
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 3,
+  "gain": 8793.4,
+  "event": {
+   "op": "stroke",
+   "id": "ink_bangs_13",
+   "layer": "detail21",
+   "preset": "taper",
+   "color": "#52234d",
+   "opacity": 0.65,
+   "flow": 1.0,
+   "diameter_px": 1.539,
+   "group": "刘海尖角与额头投影",
+   "intent": "碎发压住眉尾的影子",
+   "tags": [
+    "刘海尖角与额头投影"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     829.43,
+     431.48,
+     0.084,
+     0
+    ],
+    [
+     828.42,
+     459.73,
+     0.644,
+     142
+    ],
+    [
+     814.2,
+     489.27,
+     0.708,
+     357
+    ],
+    [
+     803.32,
+     520.13,
+     0.316,
+     497
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 8138.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_bangs_14",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#373d59",
+   "opacity": 0.794,
+   "flow": 1.0,
+   "diameter_px": 1.814,
+   "group": "刘海尖角与额头投影",
+   "intent": "右眉与发梢",
+   "tags": [
+    "刘海尖角与额头投影"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     804.73,
+     438.27,
+     0.048,
+     0
+    ],
+    [
+     824.73,
+     437.78,
+     0.652,
+     112
+    ],
+    [
+     854.41,
+     442.08,
+     0.316,
+     302
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]

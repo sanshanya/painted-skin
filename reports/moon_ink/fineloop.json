@@ -1,0 +1,422 @@
+[
+ {
+  "depth": 3,
+  "gain": 5893.8,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineloop_04",
+   "layer": "detail21",
+   "preset": "taper",
+   "color": "#6d6c92",
+   "opacity": 0.854,
+   "flow": 1.0,
+   "diameter_px": 4.5,
+   "group": "左侧银扣和发尾透光缝",
+   "intent": "银灰底色",
+   "tags": [
+    "左侧银扣和发尾透光缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     652.3,
+     1259.6,
+     0.132,
+     0
+    ],
+    [
+     658.0,
+     1265.55,
+     0.984,
+     40
+    ],
+    [
+     664.8,
+     1264.4,
+     0.642,
+     83
+    ],
+    [
+     669.25,
+     1261.65,
+     0.078,
+     106
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 3,
+  "gain": 5355.8,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineloop_07",
+   "layer": "detail21",
+   "preset": "taper",
+   "color": "#252d3d",
+   "opacity": 0.823,
+   "flow": 1.0,
+   "diameter_px": 1.539,
+   "group": "左侧银扣和发尾透光缝",
+   "intent": "发束上缘包住扣眼",
+   "tags": [
+    "左侧银扣和发尾透光缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     620.45,
+     1240.9,
+     0.144,
+     0
+    ],
+    [
+     629.25,
+     1261.65,
+     0.642,
+     137
+    ],
+    [
+     641.85,
+     1273.6,
+     0.66,
+     226
+    ],
+    [
+     662.4,
+     1279.4,
+     0.702,
+     345
+    ],
+    [
+     685.8,
+     1279.05,
+     0.642,
+     472
+    ],
+    [
+     711.45,
+     1274.15,
+     0.042,
+     610
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 1086.0,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineloop_09",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#5b636a",
+   "opacity": 0.61,
+   "flow": 1.0,
+   "diameter_px": 4.05,
+   "group": "左侧银扣和发尾透光缝",
+   "intent": "银环的青色内面",
+   "tags": [
+    "左侧银扣和发尾透光缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     670.25,
+     1294.3,
+     0.318,
+     0
+    ],
+    [
+     667.45,
+     1315.55,
+     0.684,
+     89
+    ],
+    [
+     672.45,
+     1339.7,
+     0.642,
+     234
+    ],
+    [
+     687.0,
+     1359.75,
+     0.042,
+     367
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 2475.7,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineloop_10",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#493b51",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.904,
+   "group": "左侧银扣和发尾透光缝",
+   "intent": "银环内侧接触皮肤",
+   "tags": [
+    "左侧银扣和发尾透光缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     674.15,
+     1292.15,
+     0.246,
+     0
+    ],
+    [
+     671.7,
+     1309.05,
+     0.72,
+     97
+    ],
+    [
+     674.95,
+     1337.25,
+     0.642,
+     240
+    ],
+    [
+     687.35,
+     1357.75,
+     0.642,
+     379
+    ],
+    [
+     708.85,
+     1373.1,
+     0.042,
+     521
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 2,
+  "gain": 5267.3,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineloop_11",
+   "layer": "detail17",
+   "preset": "taper",
+   "color": "#eaeef0",
+   "opacity": 0.67,
+   "flow": 1.0,
+   "diameter_px": 2.835,
+   "group": "左侧银扣和发尾透光缝",
+   "intent": "银带阴影下露出白线",
+   "tags": [
+    "左侧银扣和发尾透光缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     671.65,
+     1311.25,
+     0.15,
+     0
+    ],
+    [
+     680.35,
+     1317.65,
+     0.75,
+     57
+    ],
+    [
+     702.5,
+     1309.0,
+     0.654,
+     178
+    ],
+    [
+     739.7,
+     1297.7,
+     0.12,
+     382
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 4836.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineloop_14",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#608ed0",
+   "opacity": 0.817,
+   "flow": 1.0,
+   "diameter_px": 5.2,
+   "group": "左侧银扣和发尾透光缝",
+   "intent": "银饰上发梢冷蓝",
+   "tags": [
+    "左侧银扣和发尾透光缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     657.95,
+     1386.75,
+     0.09,
+     0
+    ],
+    [
+     673.3,
+     1387.9,
+     0.66,
+     80
+    ],
+    [
+     692.35,
+     1383.95,
+     0.984,
+     191
+    ],
+    [
+     708.45,
+     1374.0,
+     0.684,
+     297
+    ],
+    [
+     729.45,
+     1360.55,
+     0.042,
+     430
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 538.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineloop_15",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#3f3e32",
+   "opacity": 0.951,
+   "flow": 1.0,
+   "diameter_px": 1.53,
+   "group": "左侧银扣和发尾透光缝",
+   "intent": "发梢上侧细线",
+   "tags": [
+    "左侧银扣和发尾透光缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     660.55,
+     1386.75,
+     0.138,
+     0
+    ],
+    [
+     677.75,
+     1386.35,
+     0.678,
+     95
+    ],
+    [
+     696.5,
+     1380.5,
+     0.756,
+     197
+    ],
+    [
+     722.0,
+     1366.0,
+     0.318,
+     347
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 3328.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_fineloop_16",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#2c3349",
+   "opacity": 0.68,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "左侧银扣和发尾透光缝",
+   "intent": "发梢下面托住反光",
+   "tags": [
+    "左侧银扣和发尾透光缝"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     656.4,
+     1386.35,
+     0.282,
+     0
+    ],
+    [
+     673.55,
+     1390.55,
+     0.654,
+     77
+    ],
+    [
+     694.85,
+     1388.8,
+     0.642,
+     193
+    ],
+    [
+     717.85,
+     1381.95,
+     0.642,
+     319
+    ],
+    [
+     745.2,
+     1364.95,
+     0.642,
+     492
+    ],
+    [
+     772.4,
+     1342.4,
+     0.042,
+     674
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]

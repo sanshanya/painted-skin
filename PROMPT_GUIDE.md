@@ -2,10 +2,9 @@
 
 > 给「接手 Moon 的大模型」用的操作手册：角色怎么定、硬约束是什么、先看什么、用什么工具、怎么改、怎么验收、怎么汇报。
 > 项目总入口见 [README.md](README.md)；代码见 [docs/CODE_MAP.md](docs/CODE_MAP.md)；素材见 [docs/ASSETS_GUIDE.md](docs/ASSETS_GUIDE.md)。
-> 当前快照：`Moon_R69`（2026-12-16 20:53 落盘）· 4044 笔 · 10 个交界区 RGB/梯度改善 · 11 条路径梯度 −40.4% · 冷重放逐字节一致。R68 的 15 区全量评估仍是最新分区报告（详见 `reports/moon_lustre/`）；R69 报告为 `reports/moon_junctions/`。
+> 当前快照为 [Moon_R70](runs/Moon_R70/)，共 4,245 笔。先看[全画](reports/moon_ink/full.html)、[局部](reports/moon_ink/index.html)和[精细线稿的绘画顺序](docs/moon_ink.md)。R68 的 15 区评估与 R70 的 337 个轮廓窗口采用不同口径。
 
-
-> **R69 交接补充（21:05）**：R69 在 R68 基础上回退左颊发束 6 笔、先铺两道投影再叠发束轮廓，并重提颈带缝线/接触暗边水光；`runs/Moon_R69/`（4044 笔，70 ops，sha `b54938d6…`）、`reports/moon_junctions/`（10 交界区 + 11 路径）、`reports/moon_brush/R69/audit.json`（62 tests，byte_identical）。R68 的 15 区退步 watchlist 仍然有效；R70 探索中（`reports/moon_ink/`）。
+> **R69 交接补充（21:05）**：R69 在 R68 基础上回退左颊发束 6 笔、先铺两道投影再叠发束轮廓，并重提颈带缝线/接触暗边水光；`runs/Moon_R69/`（4044 笔，70 ops，sha `b54938d6…`）、`reports/moon_junctions/`（10 交界区 + 11 路径）、`reports/moon_brush/R69/audit.json`（62 tests，byte_identical）。R68 的 15 区退步 watchlist 仍然有效。
 
 ---
 
@@ -39,24 +38,24 @@
 
 ## 3. 接手时先读什么（上下文加载顺序）
 
-按顺序读，别一上来翻 213 个脚本：
+按顺序读，从当前快照开始：
 
 1. [README.md](README.md) —— 当前版本、状态、快速入口。
-2. 当前最新审查页：`reports/moon_lustre/index.html`（R68）→ 看全图 + 15 个区域局部 + 原画对照；`full.html` 看原尺寸。
-3. `runs/Moon_R68/run.json` + `runs/Moon_R68/plan.json` —— 上一轮改了什么、父版本、笔数。
-4. `reports/moon_lustre/{summary.log, metrics.json, verify.log, tests.log}` —— R67→R68 每区变化、验收。
-5. `reports/moon_brush/R68/{controls.jsonl, audit.json}` —— 受限动作是否过检、冷重放哈希。
+2. 打开 `reports/moon_ink/full.html` 和 `index.html`，查看原画、R69 与 R70。
+3. 查阅 `runs/Moon_R70/run.json` 和 `plan.json`，核对上轮改动。
+4. 在 `reports/moon_ink/` 查看 `summary.json`、`windows.json`、`metrics.json`，检查偏强点和局部退步。
+5. 查看 `reports/moon_brush/R70/` 中的受限动作和审计证据。
 6. `reports/moon_audit/README.md` —— 独立复核（R64→R66），知道上一轮踩过什么坑。
 7. 需要动手时再读 [docs/CODE_MAP.md](docs/CODE_MAP.md) 找对应脚本；素材位置看 [docs/ASSETS_GUIDE.md](docs/ASSETS_GUIDE.md)。
 
-**当前 R68 接手清单（已核对）**
+**当前 R70 接手清单（已核对）**
 
-- [x] `runs/Moon_R68/final.png` sha256 前 16 位 `9d25d55b6b972ea5`
-- [x] `replay/brush_only.py reports/moon_brush/R68/controls.jsonl ...` 与 `final.png` 逐字节一致（已实测 `BRUSH_OK`）
-- [x] `replay/replay.py --events runs/Moon_R68/events.jsonl --width 1727 --height 2428 --origin 0 0 ...` 与 `final.png` 逐字节一致（`png_sha256` 同上）
-- [x] 62 项单测通过（`reports/moon_lustre/tests.log`）
-- [x] 15/15 区 RGB 与细节改善；15 区 miss 3667→3593、extra 418→353、noisy 750→709
-- [ ] 待处理：`胸前明暗` miss 290→407、`内侧阴影` 46→162、`垂落水珠` 0→23；`上臂水痕` extra 60→69、`前臂光泽` extra 53→59
+- [x] `runs/Moon_R70/final.png` sha256 前 16 位 `2883b1fc51c92395`
+- [x] `replay/brush_only.py reports/moon_brush/R70/controls.jsonl ...` 与 `final.png` 逐字节一致（已实测 `BRUSH_OK`）
+- [x] `replay/replay.py --events runs/Moon_R70/events.jsonl --width 1727 --height 2428 --origin 0 0 ...` 与 `final.png` 逐字节一致（`png_sha256` 同上）
+- [x] 62 项单测通过（`reports/moon_ink/tests.log`）
+- [x] 337 个窗口中，303 个平均梯度差降低，34 个持平。全画偏强点增加 43 个。
+- [ ] R68 历史观察项，待按同一口径复核：`胸前明暗` miss 290→407、`内侧阴影` 46→162、`垂落水珠` 0→23；`上臂水痕` extra 60→69、`前臂光泽` extra 53→59
 
 ---
 
@@ -171,26 +170,26 @@ python3 -B scripts/audit_moon_brush.py Rxx
 ### 6.2 继续推进一轮（R(next)）
 
 ```text
-请接手 Moon 当前最新版本（runs/Moon_R68，先确认是否还是最新），推进下一轮 R69。
+请接手 Moon 当前最新版本（runs/Moon_R70，先确认是否还是最新），推进下一轮 R71。
 
 【目标】在本轮只解决 1–2 个主要矛盾：<例如：胸前明暗的漏边回补 / 暗面纹理与饱和度 / 水膜高光去霓虹感>。
 【已有观察】R67→R68：15 区 RGB 5.729→5.163、细节 2.959→2.574、miss 3667→3593、extra 418→353、noisy 750→709；但 胸前明暗 miss 290→407、内侧阴影 46→162、垂落水珠 0→23。
-【先做】读 README / reports/moon_lustre/index.html / runs/Moon_R68/run.json / reports/moon_audit/README.md；用 moon_audit.py 或 moon_loupe.py 复看指定局部。
-【改法】写 plan（patch/insert/delete/create_layer）并归档到 runs/Moon_R69/；每笔说明意图；不要覆盖 R68。
-【验收】冷重放逐字节一致（brush_only + events）；62 项单测；15 区 RGB/细节/miss/extra/noisy 与全幅 MAE 对比 R68；至少看全图 + 2 个局部 + 改动热图；16px 退步块 >0.3 需解释。
-【交付】runs/Moon_R69/、reports/moon_<topic>/index.html + metrics.json + 对照图、更新 README、sha256、复现命令、退步与局限、下一轮建议。
+【先做】读 README / reports/moon_ink/index.html / runs/Moon_R70/run.json / reports/moon_audit/README.md；用 moon_audit.py 或 moon_loupe.py 复看指定局部。
+【改法】写 plan（patch/insert/delete/create_layer）并归档到 runs/Moon_R71/；每笔说明意图；不要覆盖 R70。
+【验收】冷重放逐字节一致（brush_only + events）；62 项单测；15 区 RGB/细节/miss/extra/noisy 与全幅 MAE 对比 R70；至少看全图 + 2 个局部 + 改动热图；16px 退步块 >0.3 需解释。
+【交付】runs/Moon_R71/、reports/moon_<topic>/index.html + metrics.json + 对照图、更新 README、sha256、复现命令、退步与局限、下一轮建议。
 【禁止】训练模型、自动填充/贴图/蒙版、覆盖旧版、git add -A、只报均值不报退步。
 ```
 
 ### 6.3 局部修补 / 单笔归因
 
 ```text
-在 Moon_R68 上做局部修补，目标区域 <x0,y0,x1,y1>，现象：<例如：右前翅下缘的暗线被铺色盖软；漏边 miss 上升>。
+在 Moon_R70 上做局部修补，目标区域 <x0,y0,x1,y1>，现象：<例如：右前翅下缘的暗线被铺色盖软；漏边 miss 上升>。
 
 请先用只读工具定位：moon_loupe.py 看多尺度上下文；moon_patch_review.py 比较局部；必要时用隐藏单笔确认哪几笔压掉了边。
 然后只改 1–3 笔（或一个小图层），给出 patch/insert 的 plan，保留旧版本；记录每笔目的（颜色/直径/不透明度/硬度/控制点）。
 验收：该区 RGB/细节不上升；miss 回到 ≤ 基线；extra/noisy 不恶化；16px 退步块无 >0.3；全幅重放哈希一致。
-交付：新 runs/Moon_R69/、局部 before/after/差值 三列图、指标表、退步说明、重放命令。
+交付：新 runs/Moon_R71/、局部 before/after/差值 三列图、指标表、退步说明、重放命令。
 ```
 
 ### 6.4 独立复核 / 挑错
@@ -298,4 +297,4 @@ python3 -B scripts/audit_moon_brush.py Rxx
 
 ---
 
-*最后更新：2026-12-16 20:45 HKT · 依据 `Moon_R68` 快照 · 配套 [README.md](README.md)、[docs/CODE_MAP.md](docs/CODE_MAP.md)、[docs/ASSETS_GUIDE.md](docs/ASSETS_GUIDE.md)。*
+*最后更新：2026-12-16 · 依据 `Moon_R70` 快照 · 配套 [README.md](README.md)、[docs/CODE_MAP.md](docs/CODE_MAP.md)、[docs/ASSETS_GUIDE.md](docs/ASSETS_GUIDE.md)。*

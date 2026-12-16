@@ -2,14 +2,15 @@
 
 > 项目总入口：[README.md](../README.md)
 
-## 当前（Moon R68）
+## 当前（Moon R70）
 
 | 文档 | 内容 |
 |---|---|
-| [CODE_MAP.md](CODE_MAP.md) | 代码地图：核心引擎、R63–R68 主线、观察/审计工具、教学视频、历史/弃用、命名约定、运行与验收 |
-| [ASSETS_GUIDE.md](ASSETS_GUIDE.md) | 素材/资产指南：原画、R68 成图、15 区报告、版本地图、视频、assets、体积清理候选、哈希与复现 |
-| [PROMPT_GUIDE.md](../PROMPT_GUIDE.md) | 绘画代理 Prompt 指南：角色、硬约束、工具、流程、模板、验收、R68 交接 |
-| [code_inventory.json](code_inventory.json) / [code_inventory.csv](code_inventory.csv) | 226 个代码/配置/测试文件的自动清单（分类、docstring、大小、mtime） |
+| [moon_ink.md](moon_ink.md) | R70 精细线稿、交叠顺序、回退与重放 |
+| [CODE_MAP.md](CODE_MAP.md) | 代码地图：核心引擎、R63–R70 主线、观察/审计工具、教学视频、历史/弃用、命名约定、运行与验收 |
+| [ASSETS_GUIDE.md](ASSETS_GUIDE.md) | 素材/资产指南：原画、R70 成图、15 区报告、版本地图、视频、assets、体积清理候选、哈希与复现 |
+| [PROMPT_GUIDE.md](../PROMPT_GUIDE.md) | 绘画代理 Prompt 指南：角色、硬约束、工具、流程、模板、验收、R70 交接 |
+| [code_inventory.json](code_inventory.json) / [code_inventory.csv](code_inventory.csv) | 230 个代码/配置/测试文件的自动清单（分类、docstring、大小、mtime） |
 | [moon_skin_tools.md](moon_skin_tools.md) | 混色/柔化笔尖接口与 R67 试验说明（其他 AI 撰写） |
 
 ## 早期阶段（M0–M1.2 教学原型）

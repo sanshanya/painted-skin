@@ -1,0 +1,632 @@
+[
+ {
+  "depth": 0,
+  "gain": 10970.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_00",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#8683a0",
+   "opacity": 0.56,
+   "flow": 1.0,
+   "diameter_px": 10.692,
+   "group": "左臂环与皮肤",
+   "intent": "后段皮肤阴影",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     323.82,
+     1543.22,
+     0.28,
+     0
+    ],
+    [
+     324.27,
+     1597.68,
+     0.838,
+     267
+    ],
+    [
+     337.27,
+     1652.58,
+     0.316,
+     564
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 5998.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_03",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#7e7e88",
+   "opacity": 0.816,
+   "flow": 1.0,
+   "diameter_px": 14.4,
+   "group": "左臂环与皮肤",
+   "intent": "银面冷色反射",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     399.27,
+     1636.78,
+     0.112,
+     0
+    ],
+    [
+     407.5,
+     1615.0,
+     0.792,
+     142
+    ],
+    [
+     422.42,
+     1603.3,
+     0.912,
+     261
+    ],
+    [
+     440.33,
+     1592.73,
+     0.048,
+     385
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 25771.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_04",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#fbf9fe",
+   "opacity": 1.0,
+   "flow": 1.0,
+   "diameter_px": 21.06,
+   "group": "左臂环与皮肤",
+   "intent": "白色反射核心",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     445.83,
+     1620.22,
+     0.258,
+     0
+    ],
+    [
+     458.39,
+     1608.68,
+     0.87,
+     97
+    ],
+    [
+     464.61,
+     1595.8,
+     0.644,
+     194
+    ],
+    [
+     480.65,
+     1590.07,
+     0.048,
+     270
+    ]
+   ],
+   "sample_step_px": 1.6,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 10116.1,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_05",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#a37cb2",
+   "opacity": 0.714,
+   "flow": 1.0,
+   "diameter_px": 3.3,
+   "group": "左臂环与皮肤",
+   "intent": "白光的紫色侧边",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     466.45,
+     1623.95,
+     0.318,
+     0
+    ],
+    [
+     473.0,
+     1605.2,
+     0.806,
+     90
+    ],
+    [
+     482.3,
+     1590.6,
+     0.836,
+     205
+    ],
+    [
+     496.73,
+     1586.98,
+     0.234,
+     253
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 6592.2,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_06",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#1c1e29",
+   "opacity": 0.726,
+   "flow": 1.0,
+   "diameter_px": 1.863,
+   "group": "左臂环与皮肤",
+   "intent": "臂环中央缝",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     331.0,
+     1683.45,
+     0.112,
+     0
+    ],
+    [
+     351.0,
+     1654.0,
+     0.666,
+     196
+    ],
+    [
+     386.2,
+     1626.2,
+     0.694,
+     435
+    ],
+    [
+     427.13,
+     1610.0,
+     0.644,
+     678
+    ],
+    [
+     475.82,
+     1605.0,
+     0.644,
+     895
+    ],
+    [
+     510.8,
+     1608.12,
+     0.644,
+     1091
+    ],
+    [
+     541.15,
+     1617.05,
+     0.316,
+     1271
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 32614.0,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_07",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#a9b9b0",
+   "opacity": 0.637,
+   "flow": 1.0,
+   "diameter_px": 4.212,
+   "group": "左臂环与皮肤",
+   "intent": "臂环投向皮肤的浅影",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     347.05,
+     1685.27,
+     0.082,
+     0
+    ],
+    [
+     372.83,
+     1658.5,
+     0.806,
+     203
+    ],
+    [
+     412.67,
+     1633.9,
+     0.694,
+     451
+    ],
+    [
+     460.82,
+     1624.0,
+     0.754,
+     725
+    ],
+    [
+     505.05,
+     1624.35,
+     0.766,
+     925
+    ],
+    [
+     528.84,
+     1632.55,
+     0.118,
+     1087
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 1890.8,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_08",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#789a8f",
+   "opacity": 0.854,
+   "flow": 1.0,
+   "diameter_px": 2.86,
+   "group": "左臂环与皮肤",
+   "intent": "臂环内沿的青色",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     350.98,
+     1685.86,
+     0.226,
+     0
+    ],
+    [
+     377.74,
+     1652.0,
+     0.788,
+     224
+    ],
+    [
+     419.77,
+     1630.0,
+     0.676,
+     492
+    ],
+    [
+     475.12,
+     1621.55,
+     0.93,
+     778
+    ],
+    [
+     525.9,
+     1627.1,
+     0.128,
+     1022
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 11135.9,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_10",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#1d1b25",
+   "opacity": 0.64,
+   "flow": 1.0,
+   "diameter_px": 2.495,
+   "group": "左臂环与皮肤",
+   "intent": "右缘的竖暗线",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     536.42,
+     1545.42,
+     0.316,
+     0
+    ],
+    [
+     536.2,
+     1584.71,
+     0.644,
+     190
+    ],
+    [
+     537.2,
+     1625.46,
+     0.866,
+     437
+    ],
+    [
+     535.33,
+     1676.73,
+     0.318,
+     674
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 1533.5,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_11",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#dff8e1",
+   "opacity": 0.69,
+   "flow": 1.0,
+   "diameter_px": 1.782,
+   "group": "左臂环与皮肤",
+   "intent": "右缘的水光",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     530.17,
+     1610.48,
+     0.212,
+     0
+    ],
+    [
+     530.9,
+     1624.23,
+     0.644,
+     102
+    ],
+    [
+     533.0,
+     1646.93,
+     0.262,
+     229
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 1147.4,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_12",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#85a1bc",
+   "opacity": 0.56,
+   "flow": 1.0,
+   "diameter_px": 2.178,
+   "group": "左臂环与皮肤",
+   "intent": "水光左侧青色反射",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     340.33,
+     1654.5,
+     0.06,
+     0
+    ],
+    [
+     344.9,
+     1664.03,
+     0.76,
+     66
+    ],
+    [
+     349.46,
+     1685.02,
+     0.168,
+     176
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 497.6,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_13",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#e7e1e9",
+   "opacity": 0.69,
+   "flow": 1.0,
+   "diameter_px": 2.025,
+   "group": "左臂环与皮肤",
+   "intent": "左侧水光",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     342.21,
+     1655.41,
+     0.318,
+     0
+    ],
+    [
+     342.85,
+     1661.47,
+     0.644,
+     45
+    ],
+    [
+     345.2,
+     1667.25,
+     0.644,
+     112
+    ],
+    [
+     348.38,
+     1678.88,
+     0.262,
+     162
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 1,
+  "gain": 1692.3,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_14",
+   "layer": "detail16",
+   "preset": "taper",
+   "color": "#897c9b",
+   "opacity": 0.743,
+   "flow": 1.0,
+   "diameter_px": 1.701,
+   "group": "左臂环与皮肤",
+   "intent": "水流压暗肤色",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     325.57,
+     1543.57,
+     0.304,
+     0
+    ],
+    [
+     328.54,
+     1595.34,
+     0.688,
+     261
+    ],
+    [
+     340.95,
+     1647.0,
+     0.192,
+     540
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ },
+ {
+  "depth": 0,
+  "gain": 98.7,
+  "event": {
+   "op": "stroke",
+   "id": "ink_sleeve_15",
+   "layer": "polish",
+   "preset": "taper",
+   "color": "#ffffff",
+   "opacity": 0.817,
+   "flow": 1.0,
+   "diameter_px": 3.366,
+   "group": "左臂环与皮肤",
+   "intent": "肤色上一小段水流反光",
+   "tags": [
+    "左臂环与皮肤"
+   ],
+   "hardness": 0.96,
+   "control_points": [
+    [
+     328.45,
+     1611.85,
+     0.214,
+     0
+    ],
+    [
+     331.3,
+     1623.83,
+     0.666,
+     77
+    ],
+    [
+     333.32,
+     1631.46,
+     0.104,
+     124
+    ]
+   ],
+   "sample_step_px": 0.75,
+   "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction"
+  }
+ }
+]
