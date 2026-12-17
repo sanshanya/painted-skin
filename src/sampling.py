@@ -5,10 +5,11 @@ A stroke event stores sparse, independently editable control points
 ``[x, y, pressure, t_ms]`` are frozen separately.  Replay uses the frozen
 samples; changing controls requires regenerating samples and hashes.
 """
+
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, Iterable, List, Sequence, Tuple
+from typing import Any, Dict, List, Sequence, Tuple
 
 DEFAULT_SAMPLE_STEP = {
     "pencil": 1.6,
@@ -34,7 +35,12 @@ DEFAULT_SWITCH_MS = 300
 
 def _as_point(p: Any) -> List[float]:
     if isinstance(p, dict):
-        return [float(p["x"]), float(p["y"]), float(p.get("pressure", 1.0)), float(p.get("t_ms", p.get("t", 0.0)))]
+        return [
+            float(p["x"]),
+            float(p["y"]),
+            float(p.get("pressure", 1.0)),
+            float(p.get("t_ms", p.get("t", 0.0))),
+        ]
     if len(p) == 2:
         return [float(p[0]), float(p[1]), 1.0, 0.0]
     if len(p) == 3:
@@ -44,8 +50,9 @@ def _as_point(p: Any) -> List[float]:
     raise ValueError(f"control point must have 2-4 values, got {p!r}")
 
 
-def normalize_control_points(raw: Sequence[Any], preset: str = "taper",
-                             speed_px_s: float | None = None) -> List[List[float]]:
+def normalize_control_points(
+    raw: Sequence[Any], preset: str = "taper", speed_px_s: float | None = None
+) -> List[List[float]]:
     """Return control points as [x, y, pressure, t_ms], filling times by arc length."""
     pts = [_as_point(p) for p in raw]
     if len(pts) < 2:
@@ -57,7 +64,6 @@ def normalize_control_points(raw: Sequence[Any], preset: str = "taper",
         cum = [0.0]
         for a, b in zip(pts, pts[1:]):
             cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-        total = cum[-1] if cum[-1] > 0 else 1.0
         for p, c in zip(pts, cum):
             p[3] = float(c) / speed_px_s * 1000.0
     else:
@@ -98,19 +104,23 @@ def _catmull_rom(p0, p1, p2, p3, u: float) -> float:
     )
 
 
-def _dense_curve(control: Sequence[Sequence[float]], substeps: int = 24) -> List[Tuple[float, float, float, float]]:
+def _dense_curve(
+    control: Sequence[Sequence[float]], substeps: int = 24
+) -> List[Tuple[float, float, float, float]]:
     """Dense polyline (x, y, pressure, arc_fraction) through controls."""
     n = len(control)
     if n == 2:
         out = []
         for k in range(substeps + 1):
             u = k / substeps
-            out.append((
-                control[0][0] + (control[1][0] - control[0][0]) * u,
-                control[0][1] + (control[1][1] - control[0][1]) * u,
-                control[0][2] + (control[1][2] - control[0][2]) * u,
-                u,
-            ))
+            out.append(
+                (
+                    control[0][0] + (control[1][0] - control[0][0]) * u,
+                    control[0][1] + (control[1][1] - control[0][1]) * u,
+                    control[0][2] + (control[1][2] - control[0][2]) * u,
+                    u,
+                )
+            )
         return out
     dense: List[Tuple[float, float, float]] = []
     # Endpoint tangents are clamped by duplicating the end controls.
@@ -155,18 +165,23 @@ def _sample_dense(dense, spacing: float) -> List[Tuple[float, float, float, floa
         c0, c1 = cum[j], cum[j + 1]
         w = 0.0 if c1 == c0 else (t - c0) / (c1 - c0)
         a, b = dense[j], dense[j + 1]
-        out.append((
-            a[0] + (b[0] - a[0]) * w,
-            a[1] + (b[1] - a[1]) * w,
-            a[2] + (b[2] - a[2]) * w,
-            t / total,
-        ))
+        out.append(
+            (
+                a[0] + (b[0] - a[0]) * w,
+                a[1] + (b[1] - a[1]) * w,
+                a[2] + (b[2] - a[2]) * w,
+                t / total,
+            )
+        )
     return out
 
 
-def freeze_samples(control_points: Sequence[Any], preset: str = "taper",
-                   sample_step_px: float | None = None,
-                   speed_px_s: float | None = None) -> Dict[str, Any]:
+def freeze_samples(
+    control_points: Sequence[Any],
+    preset: str = "taper",
+    sample_step_px: float | None = None,
+    speed_px_s: float | None = None,
+) -> Dict[str, Any]:
     """Generate frozen execution samples from sparse control points.
 
     Returns {"control_points": ..., "samples": ..., "sample_step_px": ..., "fit_rule": ...}.
@@ -207,7 +222,6 @@ def freeze_samples(control_points: Sequence[Any], preset: str = "taper",
         samples.append([round(x, 3), round(y, 3), round(max(0.001, min(1.0, pr)), 4), int(ti)])
     # Ensure a minimum duration so short dabs remain visible/executable.
     if samples[-1][3] < MIN_STROKE_MS:
-        delta = MIN_STROKE_MS - samples[-1][3]
         # spread extra time proportionally to arc progress
         total_t = max(samples[-1][3], 1)
         for s in samples:
@@ -217,14 +231,18 @@ def freeze_samples(control_points: Sequence[Any], preset: str = "taper",
                 samples[i][3] = samples[i - 1][3] + 1
         samples[-1][3] = max(samples[-1][3], MIN_STROKE_MS)
     return {
-        "control_points": [[round(p[0], 3), round(p[1], 3), round(p[2], 4), int(round(p[3]))] for p in controls],
+        "control_points": [
+            [round(p[0], 3), round(p[1], 3), round(p[2], 4), int(round(p[3]))] for p in controls
+        ],
         "samples": samples,
         "sample_step_px": float(sample_step_px),
         "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction",
     }
 
 
-def samples_to_controls(samples: Sequence[Sequence[float]], max_points: int = 999) -> List[List[float]]:
+def samples_to_controls(
+    samples: Sequence[Sequence[float]], max_points: int = 999
+) -> List[List[float]]:
     """Fallback: treat existing samples as controls (used only by diagnostics)."""
     return [[float(s[0]), float(s[1]), float(s[2]), float(s[3])] for s in samples[:max_points]]
 

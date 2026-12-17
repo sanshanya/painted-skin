@@ -5,17 +5,25 @@ premultiplied RGBA16 as straight RGBA8, create/free a brush, load a
 MyPaint-compatible JSON preset, submit samples, and mix existing layer paint.  No API accepts a file
 path to an image or reads reference pixels.
 """
+
 from __future__ import annotations
 
 import ctypes
 import json
+import sys
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_LIB = ROOT / "src" / "native" / "build" / "libpaint_adapter.dylib"
+DEFAULT_LIB = (
+    ROOT
+    / "src"
+    / "native"
+    / "build"
+    / ("libpaint_adapter.dylib" if sys.platform == "darwin" else "libpaint_adapter.so")
+)
 
 
 class AdapterError(RuntimeError):
@@ -46,7 +54,10 @@ class PaintAdapter:
         lib.adapter_surface_export_rgba8.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
         lib.adapter_surface_export_rgba8.restype = None
         lib.adapter_surface_sample_raw.argtypes = [
-            ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_uint16)
+            ctypes.c_void_p,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_uint16),
         ]
         lib.adapter_surface_sample_raw.restype = None
 
@@ -59,9 +70,14 @@ class PaintAdapter:
         lib.adapter_brush_begin_stroke.argtypes = [ctypes.c_void_p]
         lib.adapter_brush_begin_stroke.restype = None
         lib.adapter_brush_stroke_to.argtypes = [
-            ctypes.c_void_p, ctypes.c_void_p,
-            ctypes.c_float, ctypes.c_float, ctypes.c_float,
-            ctypes.c_float, ctypes.c_float, ctypes.c_double,
+            ctypes.c_void_p,
+            ctypes.c_void_p,
+            ctypes.c_float,
+            ctypes.c_float,
+            ctypes.c_float,
+            ctypes.c_float,
+            ctypes.c_float,
+            ctypes.c_double,
         ]
         lib.adapter_brush_stroke_to.restype = ctypes.c_int
         lib.adapter_brush_stroke_time.argtypes = [ctypes.c_void_p]
@@ -69,7 +85,11 @@ class PaintAdapter:
         lib.adapter_surface_begin_atomic.argtypes = [ctypes.c_void_p]
         lib.adapter_surface_begin_atomic.restype = None
         lib.adapter_surface_end_atomic.argtypes = [
-            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p
+            ctypes.c_void_p,
+            ctypes.c_void_p,
+            ctypes.c_void_p,
+            ctypes.c_void_p,
+            ctypes.c_void_p,
         ]
         lib.adapter_surface_end_atomic.restype = None
 
@@ -77,7 +97,9 @@ class PaintAdapter:
         lib.adapter_mix_dab.restype = ctypes.c_int
 
     def mix_dab(self, surface, x, y, radius, opacity, hardness, sigma, dx, dy, lock):
-        if not self.lib.adapter_mix_dab(surface, x, y, radius, opacity, hardness, sigma, dx, dy, int(lock)):
+        if not self.lib.adapter_mix_dab(
+            surface, x, y, radius, opacity, hardness, sigma, dx, dy, int(lock)
+        ):
             raise AdapterError("invalid mixing dab or allocation failure")
 
     # -- surfaces ---------------------------------------------------------
@@ -126,13 +148,29 @@ class PaintAdapter:
     def begin_stroke(self, brush_handle: int) -> None:
         self.lib.adapter_brush_begin_stroke(ctypes.c_void_p(brush_handle))
 
-    def stroke_sample(self, brush_handle: int, surface_handle: int,
-                      x: float, y: float, pressure: float,
-                      xtilt: float = 0.0, ytilt: float = 0.0, dtime: float = 0.016) -> int:
-        return int(self.lib.adapter_brush_stroke_to(
-            ctypes.c_void_p(brush_handle), ctypes.c_void_p(surface_handle),
-            float(x), float(y), float(pressure), float(xtilt), float(ytilt), float(dtime),
-        ))
+    def stroke_sample(
+        self,
+        brush_handle: int,
+        surface_handle: int,
+        x: float,
+        y: float,
+        pressure: float,
+        xtilt: float = 0.0,
+        ytilt: float = 0.0,
+        dtime: float = 0.016,
+    ) -> int:
+        return int(
+            self.lib.adapter_brush_stroke_to(
+                ctypes.c_void_p(brush_handle),
+                ctypes.c_void_p(surface_handle),
+                float(x),
+                float(y),
+                float(pressure),
+                float(xtilt),
+                float(ytilt),
+                float(dtime),
+            )
+        )
 
     def stroke_time(self, brush_handle: int) -> float:
         return float(self.lib.adapter_brush_stroke_time(ctypes.c_void_p(brush_handle)))

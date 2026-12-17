@@ -1,4 +1,4 @@
-# Tested on macOS 26.6.2 arm64 / Python 3.9.6 (2026-12-16)
+# Verified with Python 3.9.6, arm64 macOS and libmypaint 1.6.1
 numpy==2.0.2
 Pillow==11.3.0
 opencv-python==5.0.0.93

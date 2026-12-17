@@ -1,0 +1,113 @@
+"""Command line interface. Image-only commands never import the native adapter."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+
+def parser():
+    root = argparse.ArgumentParser(
+        prog="python3 -m painted_skin",
+        description="Editable paintings and local light/shadow inspection",
+    )
+    commands = root.add_subparsers(dest="command", required=True)
+    init = commands.add_parser("init", help="start a blank project")
+    init.add_argument("project", type=Path)
+    size = init.add_mutually_exclusive_group(required=True)
+    size.add_argument("--size", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"))
+    size.add_argument("--reference", type=Path, help="read dimensions only")
+    edit = commands.add_parser("revise", help="apply a JSON edit list to a new project")
+    edit.add_argument("project", type=Path)
+    edit.add_argument("plan", type=Path)
+    edit.add_argument("destination", type=Path)
+    draw = commands.add_parser(
+        "render", help="replay a painting and write an audit and stroke ledger"
+    )
+    draw.add_argument("project", type=Path)
+    draw.add_argument("out", type=Path)
+    draw.add_argument("--until", metavar="EVENT_ID")
+    draw.add_argument("--omit", action="append", default=[], metavar="STROKE_ID")
+    draw.add_argument("--stages", action="store_true", help="export at each stage transition")
+    draw.add_argument("--expect", metavar="SHA256", help="verify the final PNG bytes")
+    scan = commands.add_parser("analyze", help="find local light/shadow errors in aligned images")
+    scan.add_argument("reference", type=Path)
+    scan.add_argument("candidate", type=Path)
+    scan.add_argument("out", type=Path)
+    scan.add_argument("--stage", choices=["form", "light", "refine", "finish"], default="finish")
+    scan.add_argument("--baseline", type=Path)
+    scan.add_argument(
+        "--areas", type=Path, help="JSON object mapping names to [left,top,right,bottom]"
+    )
+    scan.add_argument("--checkpoints", type=Path, nargs=3, metavar=("EARLY", "MIDDLE", "LATE"))
+    scan.add_argument(
+        "--project", type=Path, help="source project of the candidate for omission replays"
+    )
+    scan.add_argument(
+        "--probe", action="append", metavar="STROKE_ID", help="omit one selected stroke per replay"
+    )
+    compare = commands.add_parser("compare", help="rescore unchanged points from an earlier scan")
+    for key in ("queue", "reference", "baseline", "candidate", "output"):
+        compare.add_argument(key, type=Path)
+    return root
+
+
+def run(a):
+    if a.command == "analyze":
+        from .analysis.report import build_report
+
+        if bool(a.project) != bool(a.probe):
+            raise ValueError("use --project and --probe together")
+        areas = json.loads(a.areas.read_text(encoding="utf8")) if a.areas else None
+        if a.areas and not isinstance(areas, dict):
+            raise ValueError("--areas requires a JSON object")
+        build_report(
+            a.reference,
+            a.candidate,
+            a.out,
+            a.baseline,
+            a.stage,
+            areas,
+            a.checkpoints,
+            a.project,
+            a.probe,
+        )
+        print(a.out / "index.html")
+        return
+    if a.command == "compare":
+        from .analysis.compare import rescore
+
+        report = rescore(a.queue, a.reference, a.baseline, a.candidate, a.output)
+        print(json.dumps(report["summary"], indent=2))
+        return
+    from . import project
+
+    if a.command == "init":
+        size = a.size
+        if a.reference:
+            with Image.open(a.reference) as image:
+                size = image.size
+        project.save(a.project, size, [dict(op="layer.create", id="base", layer="paint")])
+        print(a.project / "events.jsonl")
+    elif a.command == "revise":
+        project.revise(a.project, a.plan, a.destination)
+        print(a.destination / "events.jsonl")
+    elif a.command == "render":
+        info = project.render(a.project, a.out, a.until, a.omit, a.stages)
+        print(info["rendered"], "strokes", info["final_sha256"], a.out / "final.png")
+        if a.expect and info["final_sha256"] != a.expect.lower():
+            raise ValueError("PNG digest mismatch")
+
+
+def main():
+    args = parser().parse_args()
+    try:
+        run(args)
+    except (ValueError, OSError, RuntimeError, KeyError, TypeError, IndexError) as exc:
+        sys.exit(f"painted_skin: {exc}")
+
+
+if __name__ == "__main__":
+    main()

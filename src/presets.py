@@ -1,4 +1,5 @@
 """Preset loading and deterministic MyPaint brush-document construction."""
+
 from __future__ import annotations
 
 import colorsys
@@ -7,7 +8,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 from .mixing import validate_tool
 
@@ -25,7 +26,7 @@ def hex_to_hsv(color: str) -> tuple:
         s = "".join(ch * 2 for ch in s)
     if len(s) != 6:
         raise ValueError(f"invalid hex color: {color!r}")
-    r, g, b = (int(s[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+    r, g, b = (int(s[i : i + 2], 16) / 255.0 for i in (0, 2, 4))
     return colorsys.rgb_to_hsv(r, g, b)
 
 
@@ -54,7 +55,9 @@ class PresetStore:
     def doc(self, name: str) -> dict:
         return self._docs[name]
 
-    def build_brush(self, preset_name: str, event: Dict[str, Any], alpha_lock: bool = False) -> dict:
+    def build_brush(
+        self, preset_name: str, event: Dict[str, Any], alpha_lock: bool = False
+    ) -> dict:
         if preset_name not in self._docs:
             raise KeyError(f"unknown preset {preset_name!r}")
         validate_tool(event)
@@ -87,11 +90,17 @@ class PresetStore:
         if "hardness" in event:
             settings["hardness"] = {"base_value": float(event["hardness"]), "inputs": {}}
         if "dab_angle_deg" in event:
-            settings["elliptical_dab_angle"]["base_value"] = _clamp(float(event["dab_angle_deg"]), 0.0, 180.0)
+            settings["elliptical_dab_angle"]["base_value"] = _clamp(
+                float(event["dab_angle_deg"]), 0.0, 180.0
+            )
         else:
-            settings["elliptical_dab_angle"]["base_value"] = float(meta.get("elliptical_dab_angle_default_deg", 0.0))
+            settings["elliptical_dab_angle"]["base_value"] = float(
+                meta.get("elliptical_dab_angle_default_deg", 0.0)
+            )
         if "aspect_ratio" in event:
-            settings["elliptical_dab_ratio"]["base_value"] = _clamp(float(event["aspect_ratio"]), 1.0, 10.0)
+            settings["elliptical_dab_ratio"]["base_value"] = _clamp(
+                float(event["aspect_ratio"]), 1.0, 10.0
+            )
         # An opt-in spacing control for continuous spray. Historical events
         # keep the exact preset value, including its original brush hash.
         if preset_name == "airbrush" and "dabs_per_actual_radius" in event:
@@ -100,11 +109,15 @@ class PresetStore:
                 raise ValueError("airbrush density must be between 1 and 12")
             settings["dabs_per_actual_radius"]["base_value"] = density
 
-        settings["lock_alpha"]["base_value"] = 1.0 if (alpha_lock or event.get("alpha_lock", False)) else 0.0
+        settings["lock_alpha"]["base_value"] = (
+            1.0 if (alpha_lock or event.get("alpha_lock", False)) else 0.0
+        )
         # eraser setting comes from preset; no random or speed mappings exist.
         return doc
 
     @staticmethod
     def brush_hash(brush_doc: dict) -> str:
-        payload = json.dumps(brush_doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+        payload = json.dumps(
+            brush_doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode()
         return hashlib.sha256(payload).hexdigest()

@@ -4,18 +4,19 @@ Only blank surfaces + registered generic presets + event records are used.
 The engine never reads the reference image.  Layer buffers are libmypaint
 premultiplied RGBA16 surfaces; compositing is done in float32 sRGB.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 from PIL import Image
 
-from .adapter import PaintAdapter, AdapterError
-from .presets import PresetStore
+from .adapter import PaintAdapter
 from .mixing import MIX_TOOLS, MixingStroke
+from .presets import PresetStore
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,7 +27,7 @@ def _hex_to_rgb01(color: str) -> np.ndarray:
     s = color.lstrip("#")
     if len(s) == 3:
         s = "".join(ch * 2 for ch in s)
-    return np.array([int(s[i:i + 2], 16) / 255.0 for i in (0, 2, 4)], dtype=np.float32)
+    return np.array([int(s[i : i + 2], 16) / 255.0 for i in (0, 2, 4)], dtype=np.float32)
 
 
 def _blend_rgb(mode: str, cb: np.ndarray, cs: np.ndarray) -> np.ndarray:
@@ -40,7 +41,9 @@ def _blend_rgb(mode: str, cb: np.ndarray, cs: np.ndarray) -> np.ndarray:
     if mode == "soft_light":
         # W3C soft-light
         d = np.where(cb <= 0.25, ((16.0 * cb - 12.0) * cb + 4.0) * cb, np.sqrt(np.maximum(cb, 0.0)))
-        return np.where(cs <= 0.5, cb - (1.0 - 2.0 * cs) * cb * (1.0 - cb), cb + (2.0 * cs - 1.0) * (d - cb))
+        return np.where(
+            cs <= 0.5, cb - (1.0 - 2.0 * cs) * cb * (1.0 - cb), cb + (2.0 * cs - 1.0) * (d - cb)
+        )
     if mode == "add":
         return np.clip(cb + cs, 0.0, 1.0)
     return cs
@@ -67,8 +70,14 @@ class Layer:
 
 
 class Canvas:
-    def __init__(self, width: int, height: int, origin: Tuple[float, float] = (0.0, 0.0),
-                 preset_dir: Optional[Path] = None, adapter: Optional[PaintAdapter] = None):
+    def __init__(
+        self,
+        width: int,
+        height: int,
+        origin: Tuple[float, float] = (0.0, 0.0),
+        preset_dir: Optional[Path] = None,
+        adapter: Optional[PaintAdapter] = None,
+    ):
         self.width = int(width)
         self.height = int(height)
         self.origin_x, self.origin_y = float(origin[0]), float(origin[1])
@@ -88,19 +97,37 @@ class Canvas:
         if layer_id in self._by_id:
             raise ValueError(f"layer already exists: {layer_id}")
 
-    def create_layer(self, layer_id: str, name: Optional[str] = None, opacity: float = 1.0,
-                     blend_mode: str = "normal", visible: bool = True,
-                     clip_to_below: bool = False, alpha_lock: bool = False,
-                     role: str = "paint", mask_layer: Optional[str] = None,
-                     index: Optional[int] = None) -> Layer:
+    def create_layer(
+        self,
+        layer_id: str,
+        name: Optional[str] = None,
+        opacity: float = 1.0,
+        blend_mode: str = "normal",
+        visible: bool = True,
+        clip_to_below: bool = False,
+        alpha_lock: bool = False,
+        role: str = "paint",
+        mask_layer: Optional[str] = None,
+        index: Optional[int] = None,
+    ) -> Layer:
         self._check_layer_id(layer_id)
         if blend_mode not in BLEND_MODES:
             raise ValueError(f"unsupported blend mode: {blend_mode}")
         surf = self.adapter.surface_new(self.width, self.height)
-        layer = Layer(id=layer_id, name=name or layer_id, surface=surf, width=self.width,
-                      height=self.height, opacity=float(opacity), blend_mode=blend_mode,
-                      visible=bool(visible), clip_to_below=bool(clip_to_below),
-                      alpha_lock=bool(alpha_lock), role=role, mask_layer=mask_layer)
+        layer = Layer(
+            id=layer_id,
+            name=name or layer_id,
+            surface=surf,
+            width=self.width,
+            height=self.height,
+            opacity=float(opacity),
+            blend_mode=blend_mode,
+            visible=bool(visible),
+            clip_to_below=bool(clip_to_below),
+            alpha_lock=bool(alpha_lock),
+            role=role,
+            mask_layer=mask_layer,
+        )
         if index is None:
             self.layers.append(layer)
         else:
@@ -113,7 +140,16 @@ class Canvas:
         layer = self._get_layer(layer_id)
         changed = False
         for k, v in props.items():
-            if k in ("name", "opacity", "blend_mode", "visible", "clip_to_below", "alpha_lock", "role", "mask_layer"):
+            if k in (
+                "name",
+                "opacity",
+                "blend_mode",
+                "visible",
+                "clip_to_below",
+                "alpha_lock",
+                "role",
+                "mask_layer",
+            ):
                 if k == "blend_mode" and v not in BLEND_MODES:
                     raise ValueError(f"unsupported blend mode: {v}")
                 setattr(layer, k, v)
@@ -217,11 +253,42 @@ class Canvas:
     def apply_event(self, event: dict) -> None:
         op = event.get("op", "stroke")
         if op == "layer.create":
-            self.create_layer(event["layer"], **{k: v for k, v in event.items()
-                                                if k in ("name", "opacity", "blend_mode", "visible", "clip_to_below", "alpha_lock", "role", "mask_layer", "index")})
+            self.create_layer(
+                event["layer"],
+                **{
+                    k: v
+                    for k, v in event.items()
+                    if k
+                    in (
+                        "name",
+                        "opacity",
+                        "blend_mode",
+                        "visible",
+                        "clip_to_below",
+                        "alpha_lock",
+                        "role",
+                        "mask_layer",
+                        "index",
+                    )
+                },
+            )
         elif op == "layer.update":
-            props = {k: v for k, v in event.items()
-                     if k in ("name", "opacity", "blend_mode", "visible", "clip_to_below", "alpha_lock", "role", "mask_layer", "index")}
+            props = {
+                k: v
+                for k, v in event.items()
+                if k
+                in (
+                    "name",
+                    "opacity",
+                    "blend_mode",
+                    "visible",
+                    "clip_to_below",
+                    "alpha_lock",
+                    "role",
+                    "mask_layer",
+                    "index",
+                )
+            }
             self.update_layer(event["layer"], **props)
         elif op == "layer.delete":
             self.delete_layer(event["layer"])
@@ -245,7 +312,9 @@ class Canvas:
     def export_layer(self, layer_id: str) -> np.ndarray:
         layer = self._get_layer(layer_id)
         if layer._export_cache is None:
-            layer._export_cache = self.adapter.surface_export(layer.surface, self.width, self.height)
+            layer._export_cache = self.adapter.surface_export(
+                layer.surface, self.width, self.height
+            )
         return layer._export_cache
 
     def composite(self, background: Optional[str] = None) -> np.ndarray:
@@ -283,12 +352,16 @@ class Canvas:
                 out_a = ea + out_a * (1.0 - ea)
             else:
                 # W3C compositing with non-separable-free blend modes.
-                cb = np.where(out_a[..., None] > 1e-8, out_premult / np.maximum(out_a[..., None], 1e-8), 0.0)
+                cb = np.where(
+                    out_a[..., None] > 1e-8, out_premult / np.maximum(out_a[..., None], 1e-8), 0.0
+                )
                 cs = srgb
                 b = _blend_rgb(mode, cb, cs)
-                co = (srgb * (1.0 - out_a)[..., None] * ea[..., None]
-                      + out_premult * (1.0 - ea)[..., None]
-                      + b * (ea * out_a)[..., None])
+                co = (
+                    srgb * (1.0 - out_a)[..., None] * ea[..., None]
+                    + out_premult * (1.0 - ea)[..., None]
+                    + b * (ea * out_a)[..., None]
+                )
                 out_premult = co
                 out_a = ea + out_a * (1.0 - ea)
             out_premult = np.clip(out_premult, 0.0, 1.0)
@@ -296,9 +369,13 @@ class Canvas:
         if background is not None:
             bg = _hex_to_rgb01(background)
             rgb = out_premult + bg[None, None, :] * (1.0 - out_a[..., None])
-            rgba = np.concatenate([np.clip(rgb, 0, 1), np.ones((h, w, 1), dtype=np.float32)], axis=2)
+            rgba = np.concatenate(
+                [np.clip(rgb, 0, 1), np.ones((h, w, 1), dtype=np.float32)], axis=2
+            )
         else:
-            rgb = np.where(out_a[..., None] > 1e-8, out_premult / np.maximum(out_a[..., None], 1e-8), 0.0)
+            rgb = np.where(
+                out_a[..., None] > 1e-8, out_premult / np.maximum(out_a[..., None], 1e-8), 0.0
+            )
             rgba = np.concatenate([np.clip(rgb, 0, 1), out_a[..., None]], axis=2)
         return np.clip(np.rint(rgba * 255.0), 0, 255).astype(np.uint8)
 
@@ -335,6 +412,7 @@ class Canvas:
 
 def read_events_jsonl(path: Path) -> List[dict]:
     import json
+
     events = []
     with open(path, "r", encoding="utf-8") as f:
         for lineno, line in enumerate(f, 1):
@@ -351,15 +429,22 @@ def read_events_jsonl(path: Path) -> List[dict]:
 
 def write_events_jsonl(path: Path, events: Sequence[dict]) -> None:
     import json
+
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         for ev in events:
             f.write(json.dumps(ev, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
-def replay_events(width: int, height: int, origin: Tuple[float, float], events: Sequence[dict],
-                  background: Optional[str] = None, preset_dir: Optional[Path] = None,
-                  return_canvas: bool = False):
+def replay_events(
+    width: int,
+    height: int,
+    origin: Tuple[float, float],
+    events: Sequence[dict],
+    background: Optional[str] = None,
+    preset_dir: Optional[Path] = None,
+    return_canvas: bool = False,
+):
     """Cold replay: start from blank surfaces and apply every event in order."""
     canvas = Canvas(width, height, origin=origin, preset_dir=preset_dir)
     try:

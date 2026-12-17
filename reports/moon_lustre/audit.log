@@ -1,3 +1,0 @@
-original {'strokes': 3983, 'presets': {'taper': 3523, 'airbrush': 445, 'blur': 6, 'eraser': 9}, 'controls': 21852, 'max_controls': 16, 'shortest_px': 4.204, 'under_10px': 20, 'under_100ms': 82, 'rapid_pressure': 111, 'sharp_turns': 41, 'rounded_ms': 71, 'max_lift_speed_px_s': 25040.25, 'translated_groups': 4, 'timeline_ms': 3955061.0}
-paced {'strokes': 3983, 'presets': {'taper': 3523, 'airbrush': 445, 'blur': 6, 'eraser': 9}, 'controls': 21852, 'max_controls': 16, 'shortest_px': 4.204, 'under_10px': 20, 'under_100ms': 0, 'rapid_pressure': 0, 'sharp_turns': 41, 'rounded_ms': 0, 'max_lift_speed_px_s': 1826.72, 'translated_groups': 4, 'timeline_ms': 7281671}
-identical 9d25d55b6b972ea52c8e8fd2dbb18df0b38835eadbb79bec2a3f962fcc79e6f8

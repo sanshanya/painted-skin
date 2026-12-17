@@ -12,3 +12,13 @@ venv/
 /tmp/
 *.log.tmp
 *.part
+
+# Native build and user-owned workspaces
+/src/native/build/
+/work/
+/build/
+/reports/
+/runs/
+*.egg-info/
+
+.ruff_cache/
