@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>画皮</title>
+  <link rel="icon" href="data:," />
+  <style>
+    @font-face {
+      font-family: Saira;
+      src: url(data:font/ttf;base64,__FONT__);
+      font-weight: 100 900;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #131414;
+      color: #171819;
+      display: grid;
+      place-items: center;
+      font-family: Saira, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      width: min(100vw, calc((100dvh - 46px) * 1920 / 1232));
+      container-type: inline-size;
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      cursor: pointer;
+      background: #171819;
+    }
+    footer {
+      height: 7.916667cqw;
+      display: grid;
+      grid-template-columns: 12.5% 9.375% 10.625% 8.75% 11.25% 47.5%;
+      align-items: center;
+      background: #f7f7f4;
+      line-height: 1.1;
+      overflow: hidden;
+    }
+    .tool,
+    .field,
+    .note {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      height: 4.8cqw;
+      gap: 0.72cqw;
+      min-width: 0;
+      padding-left: 1.55cqw;
+    }
+    .tool {
+      padding-left: 2.1cqw;
+      gap: 0.57cqw;
+    }
+    .tool b {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.48cqw;
+      background: #fffa00;
+      font-size: 1.48cqw;
+      width: 8.35cqw;
+      height: 2.4cqw;
+      clip-path: polygon(0 0, 100% 0, 100% 76%, 93% 100%, 0 100%);
+    }
+    .tool svg {
+      width: 1.34cqw;
+    }
+    .color {
+      font-size: 1.43cqw;
+      font-weight: 660;
+      display: flex;
+      align-items: center;
+      gap: 0.56cqw;
+      letter-spacing: 0.025em;
+    }
+    .color i {
+      width: 1.36cqw;
+      height: 1.36cqw;
+      border: 1px solid #969691;
+    }
+    .field,
+    .note {
+      border-left: 1px solid #cbccc7;
+    }
+    .field span,
+    .note span {
+      font-size: 1.28cqw;
+      color: #60625f;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .field strong {
+      font-size: 2.04cqw;
+      font-weight: 660;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .field small {
+      font-size: 1.28cqw;
+      font-weight: 600;
+      margin-left: 0.15em;
+    }
+    .pressure span {
+      display: flex;
+      align-items: center;
+      gap: 0.65cqw;
+    }
+    .track {
+      width: 4.6cqw;
+      height: 0.36cqw;
+      background: #dadbd7;
+      display: block;
+    }
+    .track i {
+      display: block;
+      height: 100%;
+      background: #171819;
+    }
+    .note {
+      padding: 0 1.5cqw 0 2cqw;
+      gap: 0.84cqw;
+    }
+    .note span {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.54cqw;
+    }
+    .note span:before {
+      content: "";
+      width: 0.85cqw;
+      height: 0.83cqw;
+      transform: skewX(-22deg);
+      border-left: 0.28cqw solid #171819;
+      border-right: 0.28cqw solid #171819;
+      box-sizing: border-box;
+    }
+    .note span:after {
+      content: "";
+      height: 0.38cqw;
+      width: 3.75cqw;
+      margin-left: 0.24cqw;
+      background: repeating-linear-gradient(-54deg, transparent 0 0.18cqw, #c4c5c0 0.18cqw 0.3cqw);
+    }
+    .note b {
+      font-size: 1.78cqw;
+      line-height: 1.22;
+      letter-spacing: 0.012em;
+      font-weight: 650;
+    }
+    nav {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 16px;
+      color: #f8f8f4;
+      font-size: 14px;
+      background: #171819;
+    }
+    button,
+    input {
+      cursor: pointer;
+    }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+      background: none;
+      border: none;
+      font: inherit;
+      min-width: 28px;
+      height: 40px;
+    }
+    button:hover {
+      color: #fffa00;
+    }
+    button svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    input {
+      flex: 1;
+      min-width: 25px;
+      accent-color: #fffa00;
+    }
+    time {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 760px) and (orientation: portrait) {
+      main {
+        width: 100vw;
+      }
+      footer {
+        height: auto;
+        grid-template-columns: 23% 18% 21% 17% 21%;
+        padding: 3.9cqw 0;
+      }
+      .tool,
+      .field {
+        height: 10cqw;
+        padding-left: 2.7cqw;
+        gap: 1.6cqw;
+      }
+      .tool b {
+        width: 18cqw;
+        height: 5cqw;
+        font-size: 3cqw;
+        gap: 1cqw;
+      }
+      .tool svg {
+        width: 3cqw;
+      }
+      .color {
+        font-size: 2.94cqw;
+        gap: 1cqw;
+      }
+      .color i {
+        height: 3cqw;
+        width: 3cqw;
+      }
+      .field span,
+      .note span {
+        font-size: 3.1cqw;
+      }
+      .field strong {
+        font-size: 4.3cqw;
+      }
+      .field small {
+        font-size: 2.9cqw;
+      }
+      .track {
+        width: 8cqw;
+        height: 1cqw;
+      }
+      .note {
+        grid-column: 1/-1;
+        border: 0;
+        border-top: 1px solid #cbccc7;
+        padding: 3cqw 3cqw 0;
+        height: 20cqw;
+        justify-content: start;
+        margin-top: 3cqw;
+        gap: 2cqw;
+      }
+      .note b {
+        font-size: 4.1cqw !important;
+      }
+      .note span:before {
+        width: 2cqw;
+        height: 2.5cqw;
+        border-width: 0.6cqw;
+      }
+      .note span {
+        gap: 1.5cqw;
+      }
+      nav {
+        gap: 7px;
+        padding: 0 8px;
+        font-size: 12px;
+      }
+    }
+    #position {white-space:nowrap; font-variant-numeric:tabular-nums}
+    #steps {display:flex;align-items:center;gap:5px}
+    #chapter {font:inherit; max-width:16vw; color:white; background:#292929; border:0; padding:4px}
+    @media(max-width:780px){#chapter,#position{display:none}}
+    body.print {
+      display: block;
+      background: white;
+    }
+    body.print main {
+      width: calc(1920px * __SCALE__);
+    }
+    body.print video,
+    body.print nav {
+      display: none;
+    }
+    #atlas {
+      line-height: 1.1;
+      display: grid;
+      grid-template-columns: repeat(8, calc(216px * __SCALE__));
+      background: #f7f7f4;
+    }
+    #atlas section {
+      height: calc(152px * __SCALE__);
+      display: grid;
+      align-items: center;
+    }
+  </style>
+  <body>
+    <main>
+      <video id="video" playsinline muted preload="auto" aria-label="画皮绘画过程"></video>
+      <footer>
+        <div class="tool">
+          <b
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M19 2c2-2 5 0 3 3L12 16l-4-4zM7 13l4 4c-1 5-6 5-10 4 4-2 1-6 6-8"
+              /></svg
+            ><span></span
+          ></b>
+          <div class="color"><i></i><strong></strong></div>
+        </div>
+        <div class="field"><span>直径</span><strong></strong></div>
+        <div class="field"><span></span><strong></strong></div>
+        <div class="field"><span>硬度</span><strong></strong></div>
+        <div class="field pressure">
+          <span
+            >笔压<i class="track"><i></i></i></span
+          ><strong></strong>
+        </div>
+        <div class="note"><span>绘画思路</span><b></b></div>
+      </footer>
+      <nav>
+        <button id="play" aria-label="播放或暂停">
+          <svg viewBox="0 0 20 20"><path d="M3 2L18 10 3 18Z" /></svg>
+        </button>
+        <time></time><input type="range" min="0" value="0" step="1" aria-label="笔画进度" />
+        <div id="steps"><button id="previous" title="上一笔（←）" aria-label="上一笔">◀</button>
+        <span id="position"></span><button id="next" title="下一笔（→）" aria-label="下一笔">▶</button></div>
+        <select id="chapter" aria-label="绘画阶段" hidden></select>
+        <button id="rate" title="播放速度">1×</button>
+        <button id="full" aria-label="全屏">
+          <svg viewBox="0 0 20 20">
+            <path d="M1 7V1h6v2H3v4zm12-6h6v6h-2V3h-4zM1 13h2v4h4v2H1zm16 0h2v6h-6v-2h4z" />
+          </svg>
+        </button>
+      </nav>
+    </main>
+    <script>
+      const data = __DATA__;
+      const $ = (s) => document.querySelector(s),
+        base = $("footer");
+      document.title = "画皮 · " + data.title;
+      function value(box, text) {
+        const [number, unit] = text.split(" ");
+        const out = box.querySelector("strong");
+        out.textContent = number;
+        if (unit) {
+          const small = document.createElement("small");
+          small.textContent = unit;
+          out.append(small);
+        }
+      }
+      function pressure(box, p) {
+        value(box, p + "%");
+        box.querySelector(".track i").style.width = p + "%";
+      }
+      function draw(root, row) {
+        const cells = root.querySelectorAll(".field");
+        root.querySelector(".tool span").textContent = row.tool;
+        const [diam, setting, hard] = row.settings.filter(([k]) => k && k !== "半径" && k !== "拖动");
+        const extra = row.settings.find(([k]) => !k || k === "半径" || k === "拖动");
+        const chip = root.querySelector(".color i");
+        chip.hidden = !extra || !!extra[0];
+        if (!chip.hidden) chip.style.background = extra[1];
+        root.querySelector(".color strong").textContent = extra ? extra.join("") : "擦除";
+        cells[1].querySelector("span").textContent = setting[0];
+        [diam, setting, hard].forEach((entry, i) => value(cells[i], entry[1]));
+        const note = root.querySelector(".note b");
+        if(row.stage) root.querySelector(".note span").textContent="画皮 · "+data.title+"   /   "+row.stage;
+        note.textContent = row.why;
+        note.style.fontSize = Math.min(1.78, 81 / row.why.length) + "cqw";
+      }
+      function printSheet() {
+        document.body.classList.add("print");
+        base.remove();
+        const main = $("main");
+        for (const row of data.rows) {
+          const el = base.cloneNode(true);
+          draw(el, row);
+          pressure(el.querySelector(".pressure"), 0);
+          main.append(el);
+        }
+        const atlas = document.createElement("div");
+        atlas.id = "atlas";
+        main.append(atlas);
+        for (let p = 0; p <= 100; p++) {
+          const section = document.createElement("section");
+          const el = base.querySelector(".pressure").cloneNode(true);
+          pressure(el, p);
+          section.append(el);
+          atlas.append(section);
+        }
+      }
+      function player() {
+        const video = $("#video"),
+          slider = $("input"),
+          play = $("#play"),
+          rate = $("#rate");
+        const clock = (t) =>
+          [Math.floor(t / 60), Math.floor(t % 60)].map((n) => String(n).padStart(2, "0")).join(":");
+        let index = -1;
+        const end = data.rows.at(-1),
+          frames = end.start + end.pressure.length;
+        slider.max = frames - 1;
+        const chapters=$("#chapter");
+        for(const row of data.rows){
+          if(row.stage && chapters.options[chapters.length-1]?.text!==row.stage){
+            chapters.add(new Option(row.stage,row.start));
+          }
+        }
+        chapters.hidden=!chapters.length;
+        function jump(frame){
+          video.pause();
+          video.currentTime=(frame+.1)/data.fps;
+          update(video.currentTime);
+        }
+        chapters.onchange=()=>jump(Number(chapters.value));
+        function step(direction){
+          const target=Math.max(0,Math.min(data.rows.length-1,index+direction));
+          jump(data.rows[target].start);
+        }
+        $("#next").onclick=()=>step(1);
+        $("#previous").onclick=()=>step(-1);
+        function update(t) {
+          const n = Math.min(frames - 1, Math.max(0, Math.round(t * data.fps)));
+          let i = Math.max(0, index);
+          while (i > 0 && n < data.rows[i].start) i--;
+          while (i + 1 < data.rows.length && n >= data.rows[i + 1].start) i++;
+          const row = data.rows[i];
+          if (i !== index) {
+            index = i;
+            draw(base, row);
+            $("#position").textContent=(index+1)+" / "+data.rows.length;
+            if(row.stage)chapters.selectedIndex=Array.from(chapters.options).findIndex(opt=>opt.text===row.stage);
+          }
+          pressure($(".pressure"), row.pressure[n - row.start]);
+          slider.value = n;
+          $("time").textContent = clock(t) + " / " + clock(frames / data.fps);
+        }
+        function tick(_, meta) {
+          update(meta.mediaTime);
+          video.requestVideoFrameCallback(tick);
+        }
+        video.src = "data:video/mp4;base64,__MOVIE__";
+        if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(tick);
+        else video.ontimeupdate = () => update(video.currentTime);
+        video.onseeked = () => update(video.currentTime);
+        video.onended = () => update(video.duration);
+        slider.oninput = () => {
+          video.currentTime = +slider.value / data.fps;
+          update(video.currentTime);
+        };
+        const toggle = () => (video.paused ? video.play() : video.pause());
+        play.onclick = video.onclick = toggle;
+        video.onplay = () => play.querySelector("path").setAttribute("d", "M3 2h5v16H3zm9 0h5v16h-5z");
+        video.onpause = () => play.querySelector("path").setAttribute("d", "M3 2L18 10 3 18Z");
+        rate.onclick = () => {
+          const rates = [0.25, 0.5, 1, 1.5, 2];
+          video.playbackRate = rates[(rates.indexOf(video.playbackRate) + 1) % rates.length];
+          rate.textContent = video.playbackRate + "×";
+        };
+        $("#full").onclick = () =>
+          document.fullscreenElement
+            ? document.exitFullscreen()
+            : document.documentElement.requestFullscreen();
+        document.onkeydown = (e) => {
+          if(e.target.tagName!=="SELECT" && ["ArrowLeft","ArrowRight"].includes(e.code)){
+            e.preventDefault();step(e.code==="ArrowRight"?1:-1);
+          }
+          if (e.code === "Space" && e.target.tagName !== "BUTTON") {
+            e.preventDefault();
+            toggle();
+          }
+        };
+        update(0);
+      }
+      if (data.print) printSheet();
+      else player();
+    </script>
+  </body>
+</html>

@@ -14,6 +14,28 @@ def parser():
         description="Editable paintings and local light/shadow inspection",
     )
     commands = root.add_subparsers(dest="command", required=True)
+    regions = commands.add_parser(
+        "regions", help="measure named areas and locate local regressions"
+    )
+    for key in ("reference", "baseline", "candidate", "areas", "output"):
+        regions.add_argument(key, type=Path)
+    regions.add_argument("--window", type=int, default=16)
+    strokes = commands.add_parser("strokes", help="inspect stroke geometry and same-layer travel")
+    strokes.add_argument("project", type=Path)
+    strokes.add_argument("out", type=Path)
+    film = commands.add_parser("film", help="render a captioned painting replay")
+    film.add_argument("project", type=Path)
+    film.add_argument("output", type=Path)
+    film.add_argument("--script", type=Path)
+    film.add_argument(
+        "--uhd", action="store_true", help="export 4K and 1080p portrait MP4s to a new directory"
+    )
+    film.add_argument("--music", type=Path)
+    film.add_argument("--tempo", type=Path, help="optional source and film time pairs for --music")
+    studio = commands.add_parser("studio", help="open the local painting studio")
+    studio.add_argument("project", type=Path, nargs="?")
+    studio.add_argument("--port", type=int, default=8765)
+    studio.add_argument("--no-open", action="store_true")
     init = commands.add_parser("init", help="start a blank project")
     init.add_argument("project", type=Path)
     size = init.add_mutually_exclusive_group(required=True)
@@ -55,6 +77,31 @@ def parser():
 
 
 def run(a):
+    if a.command == "regions":
+        from .analysis.regions import run as compare_regions
+
+        return compare_regions(a)
+    if a.command == "strokes":
+        from .analysis.strokes import analyze
+
+        analyze(a.project, a.out)
+        return
+    if a.command == "film":
+        if a.uhd:
+            from .delivery import export
+
+            return export(a.project, a.output, a.script, a.music, a.tempo)
+        if a.music or a.tempo:
+            raise ValueError("--music and --tempo require --uhd")
+        from .film import render
+
+        render(a.project, a.output, a.script)
+        return
+    if a.command == "studio":
+        from .studio import serve
+
+        serve(a.project, a.port, not a.no_open)
+        return
     if a.command == "analyze":
         from .analysis.report import build_report
 

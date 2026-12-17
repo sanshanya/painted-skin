@@ -21,3 +21,5 @@ esac
 out="src/native/build/libpaint_adapter.$extension"
 "${CC:-cc}" -O2 -fPIC "$mode" src/native/paint_adapter.c "${flags[@]}" -lm -o "$out"
 echo "built $out"
+# The portrait renderer composites only pixels touched by the current stroke.
+"${CC:-cc}" -O3 -fPIC "$mode" src/native/film_region.c "${flags[@]}" -lm -o "src/native/build/film_region.$extension"

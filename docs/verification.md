@@ -13,7 +13,7 @@
 ```sh
 ./scripts/build_adapter.sh
 python3 -m unittest discover -s tests
-python3 -m painted_skin render examples/moon work/portrait --expect ffca7ec7530ed595fa698e5dfcd9de0537b376c0edd627416e02f64f516fef18
+python3 -m painted_skin render examples/moon work/portrait --expect ae74e2414c22848a3c230b0527ffe4c61d00fe3923e5f9bc0d8c91720e61d06e
 ```
 
 测试覆盖跨进程重放、真实曲线与压力、笔刷约束、混色、同一位置的亮暗变化、JPEG 干扰、计划修改、阶段快照和指定笔画的撤除。最后一条是独立的复杂画稿回归检查，读取其画布和稀疏控制点，不读取预览或原画。PNG 摘要比较整个文件，换平台或编码器可能有差异。请同时核对像素和依赖。

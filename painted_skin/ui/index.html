@@ -1,0 +1,204 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-ef-accent="yellow"
+  data-ef-paper="neutral"
+  data-ef-cut="tight"
+  data-ef-ground="grid"
+  data-ef-density="compact"
+  data-ef-motion="calm"
+>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>画皮 / Painted Skin</title>
+  <link rel="icon" href="data:," /><link rel="stylesheet" href="studio.css" />
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 44 40" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M0 35 15 5h9L9 35zm13 0L28 5h16l-9 18H24l-6 12zm16-18h2l3-6h-2z"
+            fill-rule="evenodd"
+          /></svg
+        ><b>画皮</b><span>PAINTED<br />SKIN</span>
+      </div>
+      <nav id="modes">
+        <button data-mode="draw" data-icon="nib">画布</button
+        ><button data-mode="history" data-icon="history">笔序</button
+        ><button data-mode="review" data-icon="split">对照</button>
+      </nav>
+      <div class="actions">
+        <button id="theme" title="深浅切换" data-icon="moon"></button
+        ><button id="save" class="save" data-icon="save" title="下载可编辑画稿 ZIP">
+          <span>保存画稿</span>
+        </button>
+      </div>
+    </header>
+    <div class="bar">
+      <button id="file" title="新建或打开画稿" data-icon="folder">
+        <b id="name">画稿</b><i data-icon="down"></i>
+      </button>
+      <span class="dimensions" id="dimensions"></span>
+      <div class="tools">
+        <button id="undo" title="撤销 (⌘ Z)" data-icon="undo"></button
+        ><button id="redo" title="重做 (⌘ ⇧ Z)" data-icon="redo"></button><em></em>
+        <button data-tool="pen" title="绘制 (B)" data-icon="pen"></button
+        ><button data-tool="hand" title="平移 (H / 空格)" data-icon="hand"></button>
+        <button data-tool="pick" title="吸色 (I)" data-icon="pick"></button><em></em>
+        <button id="less" title="缩小" data-icon="minus"></button
+        ><button id="scale" title="切换原尺寸与适应画布">100%</button
+        ><button id="more" title="放大" data-icon="plus"></button>
+        <button id="fit" title="适应画布 (0)" data-icon="fit"></button>
+      </div>
+      <div class="end">
+        <button id="focus" title="专注模式 (F)" data-icon="focus"></button><em></em
+        ><button id="png" title="导出当前画面 PNG" data-icon="download"><span>导出 PNG</span></button>
+      </div>
+    </div>
+    <main>
+      <aside id="left">
+        <section class="pens">
+          <div class="heading">
+            <div>
+              <small>// BRUSHES</small>
+              <h2>画笔工具</h2>
+            </div>
+            <b class="count" id="nbrush"></b>
+          </div>
+          <div id="brushes"></div>
+        </section>
+        <section class="settings">
+          <div class="heading">
+            <div>
+              <small>// SETTINGS</small>
+              <h2>笔刷参数</h2>
+            </div>
+            <button id="reset" data-icon="restart" title="重置当前画笔参数"></button>
+          </div>
+          <div id="params"></div>
+        </section>
+      </aside>
+      <section id="middle">
+        <div id="view">
+          <div id="paper">
+            <img id="painting" draggable="false" alt="画稿" /><img
+              id="reference"
+              draggable="false"
+              hidden
+              alt="参考图"
+            /><canvas id="cursor"></canvas>
+            <div id="divider" hidden></div>
+            <span id="mark" hidden></span>
+          </div>
+          <div id="badges" hidden><span>参考图</span><span>画稿</span></div>
+          <div class="viewlabel" id="viewlabel"></div>
+          <div class="point" id="point"></div>
+          <div id="busy" role="status">正在重放画稿</div>
+        </div>
+        <div id="timeline">
+          <div class="line">
+            <small>// STAGES</small><b>绘画阶段</b>
+            <div class="hatch"></div>
+            <button id="newStage" title="从下一笔开始新阶段" data-icon="plus"></button
+            ><button id="play" title="逐阶段回放" data-icon="play"></button
+            ><button id="last" title="回到最新画面" data-icon="last"></button>
+          </div>
+          <div id="stages"></div>
+        </div>
+      </section>
+      <aside id="right">
+        <div id="draw">
+          <section id="colors">
+            <div class="heading">
+              <div>
+                <small>// COLOR</small>
+                <h2>颜料</h2>
+              </div>
+              <button id="picker" data-icon="pick" title="从画布吸色"></button>
+            </div>
+            <div class="colorline">
+              <label title="选择颜色"
+                ><input type="color" id="color" value="#244762" aria-label="选色" /></label
+              ><input id="hex" aria-label="十六进制颜色" maxlength="7" spellcheck="false" /><button
+                id="addcolor"
+                title="保存到色板"
+                data-icon="plus"
+              ></button>
+            </div>
+            <div id="palette"></div>
+          </section>
+          <section id="layers">
+            <div class="heading">
+              <div>
+                <small>// LAYERS</small>
+                <h2>图层</h2>
+              </div>
+              <button id="addlayer" class="square" data-icon="plus" title="新建图层"></button>
+            </div>
+            <div id="layerOpacity"></div>
+            <div id="stack"></div>
+          </section>
+        </div>
+        <section id="history" hidden>
+          <div class="heading">
+            <div>
+              <small>// STROKES</small>
+              <h2>笔画记录</h2>
+            </div>
+            <b id="nHistory"></b>
+          </div>
+          <input type="search" id="search" placeholder="搜索笔序、图层或 ID" aria-label="搜索笔画" />
+          <div id="records"></div>
+          <div id="edit">
+            <div id="details"></div>
+            <button class="primary" id="editPen">修改这笔</button><button id="remove">删除</button>
+          </div>
+        </section>
+        <section id="review" hidden>
+          <div class="heading">
+            <div>
+              <small>// COMPARE</small>
+              <h2>光影对照</h2>
+            </div>
+          </div>
+          <p id="refname">选择和画稿尺寸一致的参考图，拖动分界线查看差异。</p>
+          <button id="choose" class="primary" data-icon="image">选择参考图</button>
+          <input type="file" id="refFile" hidden accept="image/png,image/jpeg,image/webp" />
+          <div id="analysis" hidden>
+            <label
+              >检查范围<select id="level">
+                <option value="form">大形</option>
+                <option value="light">光影</option>
+                <option value="refine">边缘</option>
+                <option value="finish" selected>精修</option>
+              </select></label
+            >
+            <button class="primary" id="analyze">扫描明暗</button>
+            <div id="findings"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <button id="mobileLeft" data-icon="nib">画笔</button>
+      <div id="footBrush"></div>
+      <span id="footLayer"></span>
+      <div class="spacer"></div>
+      <span id="footCount"></span><b id="footZoom"></b
+      ><button id="mobileRight" data-icon="layers">图层</button>
+    </footer>
+    <div id="toast" hidden role="status"></div>
+    <dialog id="dialog">
+      <div class="line">
+        <small id="dialogTag"></small>
+        <div class="hatch"></div>
+        <button id="close" data-icon="close" title="关闭"></button>
+      </div>
+      <h2 id="dialogTitle"></h2>
+      <form id="form"></form>
+    </dialog>
+    <input id="openFile" type="file" accept=".zip" hidden />
+    <script src="studio.js"></script>
+  </body>
+</html>
