@@ -4,7 +4,7 @@
 
 ## 最新作品：《洄 · 月下双游》
 
-[打开动态画室与复现说明](examples/pond/README.md) · [查看笔画的 SVG 骨架](examples/guides/README.md)
+[打开动态画室与复现说明](examples/pond/README.md) · [查看笔画的 SVG 骨架](examples/guides/README.md) · [技术架构](docs/architecture.md)
 
 ![《洄 · 月下双游》第 0 帧，画笔从空白重画](examples/pond/pond.png)
 
@@ -28,7 +28,7 @@
 
 上图是同一份 [归帆示例](examples/harbor) 在三个阶段的真实重放。换一张画，只需要换画布与笔画文件。图层名、阶段名、物体和画布比例都由画师决定。
 
-[本地绘画工作台](#本地绘画工作台) · [SVG 曲线画室](examples/guides/README.md) · [导出绘画讲解视频](#导出绘画讲解视频) · [分析已有图片](#分析已有图片) · [创建自己的画稿](#创建自己的画稿) · [回到某一笔](#回到某一笔) · [画稿格式](docs/format.md) · [大模型协作指南](PROMPT_GUIDE.md)
+[本地绘画工作台](#本地绘画工作台) · [SVG 曲线画室](examples/guides/README.md) · [导出绘画讲解视频](#导出绘画讲解视频) · [分析已有图片](#分析已有图片) · [创建自己的画稿](#创建自己的画稿) · [回到某一笔](#回到某一笔) · [技术架构](docs/architecture.md) · [画稿格式](docs/format.md) · [大模型协作指南](PROMPT_GUIDE.md)
 
 ## 工作方式
 
