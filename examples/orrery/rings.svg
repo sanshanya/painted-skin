@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none" stroke-width="3">
+  <ellipse id="dial" cx="643" cy="321" rx="259" ry="249.935" transform="rotate(11.459155902616466 643 321)" stroke="#d89648"/>
+  <ellipse id="orbit" cx="643" cy="321" rx="301" ry="102.34" transform="rotate(-30.080284244368222 643 321)" stroke="#ed6024"/>
+  <ellipse id="meridian" cx="643" cy="321" rx="223" ry="113.73" transform="rotate(65.31718864491384 643 321)" stroke="#367f95"/>
+</svg>

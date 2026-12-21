@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>洄 · 月下双游 / 画皮动态画室</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="app" data-mode="art">
+  <header>
+    <h1><svg class="seal" viewBox="0 0 42 42" aria-hidden="true"><path fill="currentColor" d="M1 1h40v40H1z"/><path fill="#11161a" fill-rule="evenodd" d="M10 10h22v22H10zM14 14v14h14V14zm3 3h8v8h-8z"/><path fill="currentColor" d="m24 9 2-4h4l-9 14h-3zM11 39l10-16h3l-9 16z"/></svg><span>画皮</span><i></i><b>洄</b><small>月下双游</small></h1>
+    <nav aria-label="查看方式">
+      <button data-tab="art" aria-pressed="true">成画</button>
+      <button data-tab="rig">骨架</button>
+      <button data-tab="water">水纹</button>
+      <button id="spatial" aria-haspopup="dialog" title="查看成片此刻的空间关系">白模</button>
+      <button data-tab="edit">改一处</button>
+      <button data-tab="tests">局部对照</button>
+    </nav>
+    <div class="actions"><button id="audit" aria-haspopup="dialog">验证记录 <span>↗</span></button></div>
+  </header>
+  <section id="stage">
+    <div id="screen">
+      <video id="movie" playsinline muted loop preload="auto" aria-label="双鲤绕月游动的画面"></video>
+      <video id="pair" playsinline muted preload="metadata" hidden></video>
+      <canvas id="compare" width="1280" height="720" hidden aria-label="同一时刻的两次独立重画"></canvas>
+      <canvas id="overlay" width="1920" height="1080" aria-hidden="true" hidden></canvas>
+      <div id="slider" hidden>
+        <div class="tag" id="leftTag">原路线</div><div class="tag" id="rightTag">改一处</div>
+        <div id="line"><b>‹　›</b></div>
+        <input id="split" type="range" min="0" max="100" step=".1" value="50" aria-label="前后对照分界线">
+      </div>
+      <div id="loading">正在展开画卷</div>
+    </div>
+    <aside id="detail">
+      <div><span id="insetLabel">局部追踪</span><button id="insetToggle">换到银鲤 ⇆</button></div>
+      <canvas id="inset" width="960" height="540" aria-label="画面局部放大"></canvas>
+    </aside>
+  </section>
+  <footer>
+    <div class="transport" id="transport">
+      <button id="play" class="solid" aria-label="播放或暂停" title="空格 播放或暂停">
+        <svg viewBox="0 0 20 20"><path id="symbol" d="M5 3 17 10 5 17Z"/></svg>
+      </button>
+      <button id="prev" aria-label="上一帧" title="左方向键"><svg viewBox="0 0 20 20"><path d="M3 4h2v12H3zm3 6 10-6v12z"/></svg></button>
+      <button id="next" aria-label="下一帧" title="右方向键"><svg viewBox="0 0 20 20"><path d="M15 4h2v12h-2zM4 4l10 6-10 6z"/></svg></button>
+      <output id="frame">0000</output>
+      <input id="time" type="range" min="0" max="959" step="1" value="0" aria-label="画面帧号">
+      <output id="length">16.0 s</output>
+      <select id="speed" title="播放速度" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+      <button id="expand" aria-label="全屏" title="全屏"><svg viewBox="0 0 20 20"><path d="M2 2h6v2H4v4H2zm10 0h6v6h-2V4h-4zM2 12h2v4h4v2H2zm14 0h2v6h-6v-2h4z"/></svg></button>
+    </div>
+    <div class="strip" id="strip">
+      <div id="artNote" class="mode">
+        <strong>月下双游</strong>
+        <span class="note">两条锦鲤绕月一周。切到「改一处」，看一次转向如何传到水面。</span>
+        <span class="spec">519 笔　/　60 FPS　/　1080P</span>
+      </div>
+      <div id="rigNote" class="mode" hidden>
+        <div class="choices" id="fishChoice"><button data-fish="gold" aria-pressed="true">丹鲤</button><button data-fish="pearl">银鲤</button></div>
+        <span id="rigText" class="note">实线沿脊柱，圆点标出鳍根。</span>
+        <div class="readout"><code id="brush"></code><svg id="pressure" viewBox="0 0 86 24" aria-label="压感曲线"></svg></div>
+      </div>
+      <div id="waterNote" class="mode" hidden>
+        <strong>延迟的水纹</strong>
+        <span class="note">虚线圆是鱼吻和鱼尾经过处的波前。成画只画出其中吃光的几段。</span>
+        <span class="spec" id="depth"></span>
+      </div>
+      <div id="editNote" class="mode" hidden>
+        <div class="choices" id="jumps">
+          <button data-jump="260">转向 260</button><button data-jump="350">跟随 350</button><button data-jump="470">余波 470</button><button data-jump="595">归位 595</button>
+        </div>
+        <span class="note" id="editCount"></span>
+        <button class="link" id="recipe">下载指令 ↓</button>
+      </div>
+      <div id="testsNote" class="mode" hidden>
+        <div class="choices" id="pairs"><button data-test="tail">尾鳍</button><button data-test="light">光向</button><button data-test="wake">游痕</button><button data-test="bend">折射</button></div>
+        <span id="testText" class="note"></span>
+        <button id="zoom" class="link">看全图</button>
+      </div>
+    </div>
+  </footer>
+  <dialog id="model"></dialog>
+  <dialog id="recordPanel">
+    <div class="heading"><h2>重画验证</h2><button id="close" aria-label="关闭">×</button></div>
+    <div id="report"></div>
+    <div class="downloads"><button id="json">保存记录</button><button id="save" class="solid">保存 1080p 成片</button></div>
+  </dialog>
+</main>
+<!--RESOURCES-->
+<script>/*SCRIPT*/</script>
+</body></html>

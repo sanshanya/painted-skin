@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>画皮 · 笔画溯源</title>
+<style><!--STYLE--></style>
+<header>
+  <div class="branding"><b>画<span>皮</span></b><h1>笔画溯源</h1><i></i><span id="title"></span></div>
+  <div class="status"><small id="counts"></small><span id="status" role="status">正在载入画稿</span></div>
+</header>
+<main>
+  <section class="panel" id="art">
+    <div class="bar">
+      <div class="group modes">
+        <button data-mode="final" aria-pressed="true">成画</button>
+        <button data-mode="before">落笔前</button>
+        <button data-mode="after">落笔后</button>
+        <button data-mode="omit">撤掉此笔</button>
+        <button data-mode="diff">看差异</button>
+        <button data-mode="try" hidden>试色</button>
+      </div>
+      <div class="group zoom"><button id="less" aria-label="缩小">−</button>
+        <button id="magnification" title="回到初始缩放">1×</button>
+        <button id="more" aria-label="放大">＋</button>
+        <button id="locate" title="定位已选笔画">定位</button></div>
+    </div>
+    <div id="viewport" tabindex="0" aria-label="画布局部，点击查笔，拖动平移，方向键移动采样点">
+      <img id="placeholder" alt="原生 GPU 绘制的全图缩览">
+      <canvas id="view" hidden></canvas>
+      <svg id="guides" aria-hidden="true"></svg>
+      <div id="warning" hidden></div>
+    </div>
+    <div class="info"><span id="picture">点击画面查笔 · 滚轮缩放 · 拖动平移</span><span id="position"></span></div>
+  </section>
+  <aside class="panel">
+    <div class="minimap">
+      <div id="map"><img id="overview" src="data:image/png;base64,<!--NAV-->" alt="成画导航，点击跳转"><i id="window"></i><i id="pin"></i></div>
+    </div>
+    <div class="inspector">
+      <div class="inspectorHead">
+        <div class="group">
+          <button id="point" aria-pressed="true">中心颜色</button>
+          <button id="edge">局部反差</button>
+        </div>
+        <span id="nHits"></span>
+      </div>
+      <div id="sample"></div><div id="measurement" hidden></div>
+    </div>
+    <div id="hits" aria-label="候选笔画"></div>
+  </aside>
+  <section class="panel" id="control">
+    <div class="selection">
+      <div class="ident">
+        <form id="go"><label for="number">第</label><input id="number" inputmode="numeric" autocomplete="off" aria-label="输入笔号或笔画 ID"><label for="number">笔</label></form>
+        <span id="code"></span>
+        <span id="stage"></span>
+      </div>
+      <div class="actions">
+        <label id="colorLabel">试色<input type="color" id="color"></label>
+        <button id="reset">还原</button>
+        <button id="export" class="primary" disabled>导出改笔计划</button>
+      </div>
+    </div>
+    <div id="description"><span id="params"></span><span id="intent"></span></div>
+    <div class="route">
+      <button id="prev" aria-label="上一笔">‹</button>
+      <div class="scrub"><input type="range" min="1" max="1" value="1" id="timeline" aria-label="选取落笔序号"><div id="tick"></div></div>
+      <button id="next" aria-label="下一笔">›</button>
+      <select id="jump" aria-label="切换阶段"></select>
+      <select id="sites" aria-label="跳到检查点"></select>
+    </div>
+  </section>
+</main>
+<footer>
+  <div id="details" role="status"></div>
+  <div class="inline"><button id="save" disabled>导出测量</button><button id="about">操作与口径</button></div>
+</footer>
+<dialog id="help">
+  <h2>这笔对画面做了什么？</h2>
+  <p>点右上全图跳转，在大画布点选原尺寸像素。拖动平移，滚轮缩放。聚焦画布后可以用方向键逐像素移动，按住空格暂看撤笔效果。</p>
+  <p>引擎在成画的可见图层中逐笔试撤。中心颜色按 RGBA 最大绝对变化排序，数值取成画减撤笔。反差同时测量两侧，按亮点高于两侧较亮值或暗点低于两侧较暗值的幅度变化排序。正数表示增强，负数表示削弱。测量结果不能相加。</p>
+  <p>点选反差时，历史检查点沿用原测量方向和尺度，在每个采样位置先撤笔，再计算平滑后的反差。普通点自动选择两像素左右反差较强的方向。零变化只代表所测位置。隐藏、覆盖或量化均可使笔画不出现在列表。</p>
+  <p>输入笔号或完整 ID 并回车可直接定位。落笔前后包含该时刻的图层开关和不透明度。黄色差异仅统计当前视口。改笔计划一次改一笔，可导出撤笔或改色，交给 painted_skin revise 复核后另存。试色和撤笔会补充当前选点的试算结果。正数代表对照目标的绝对误差变小。笔画排名和原稿保持不变。</p>
+  <p id="technical"></p>
+  <form method="dialog"><button class="primary">回到画布</button></form>
+</dialog>
+<script type="text/plain" id="wgsl"><!--SHADER--></script>
+<script type="text/plain" id="meta"><!--META--></script>
+<script type="text/plain" id="brushes"><!--BRUSHES--></script>
+<script><!--ENGINE--></script>
+<script><!--UI--></script>
+</html>

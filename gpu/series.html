@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>画皮 · 光照研究</title>
+<style><!--STYLE--></style>
+<header>
+  <div class="brand">
+    <svg role="presentation" width="29" height="32" viewBox="0 0 29 32" fill="currentColor">
+      <path d="M1 27 11 3H17L7 27ZM11 27 21 3H27L17 27Z"/>
+    </svg>
+    <b>画皮</b><i></i><h1 id="title"></h1>
+    <span class="caption" id="counts"></span>
+  </div>
+  <div class="buttons">
+    <span id="health" role="status">载入画稿</span>
+    <button id="helpButton" aria-label="使用说明">?</button>
+    <button id="png" disabled>保存画面</button>
+    <button class="bright" id="plan" disabled>导出改笔计划</button>
+  </div>
+</header>
+<main>
+  <section id="stage">
+    <div id="surface">
+      <img src="data:image/png;base64,<!--NAV-->" id="poster" alt="CPU 笔画重放的底稿">
+      <canvas id="picture" tabindex="0" hidden aria-label="画面。点选位置查看该处笔画，方向键微调位置。"></canvas>
+      <canvas id="trail" hidden></canvas>
+      <div id="sights" hidden>
+        <div class="sight" id="aimA"><b>A</b></div>
+        <div class="sight" id="aimB" hidden><b>B</b></div>
+      </div>
+      <div id="pin" hidden></div>
+    </div>
+    <span id="notice" hidden></span>
+    <div id="error" role="alert" hidden></div>
+  </section>
+  <aside id="drawer" hidden>
+    <div class="line"><strong id="heading">笔画溯源</strong><button id="close" aria-label="关闭侧栏">×</button></div>
+    <section id="trace" hidden>
+      <div class="line"><small>取样坐标</small><code id="position"></code></div>
+      <div id="landmarks"></div>
+      <div class="compare"><div><small>底稿颜色</small><span id="was"></span></div>
+        <div><small>当前颜色</small><span id="now"></span></div></div>
+      <div class="line"><small>逐笔试撤 · 最大通道差</small><small>底稿 → 当前</small></div>
+      <div id="hits"></div>
+      <div id="detail" hidden>
+        <div class="line"><b id="brush"></b><code id="id"></code></div>
+        <p id="edits"></p>
+        <p id="intent"></p>
+        <button id="omit">试撤这一笔</button>
+        <button id="locate">看落笔时</button>
+        <button id="follow">追踪这笔</button>
+        <p id="motion" hidden></p>
+      </div>
+    </section>
+    <section id="links" hidden>
+      <p id="linkHint">选择跟随光位变化的部分。关掉某一项，就沿用底稿中对应的笔画。</p>
+      <div id="groups"></div>
+      <div class="line"><button id="solo"></button><button id="every">全部联动</button></div>
+      <p id="linked"></p>
+      <section id="measure" hidden>
+        <div class="line"><b>倒影实测</b><small>横坐标 / px</small></div>
+        <canvas id="profile" width="560" height="120" role="img" aria-label="水面反光的亮度增量沿画幅横向分布，白线为日轮中心"></canvas>
+        <div class="line">日轮中心<code id="lightX"></code></div>
+        <div class="line">画近景前的反光重心<code id="bareX"></code></div>
+        <div class="line">成画中的反光重心<code id="finalX"></code></div>
+        <div class="line">可见增亮量 / 底稿<code id="relative"></code></div>
+        <small>白线标记日轮。隐藏反光层前后，按每列增加的亮度计算重心。全食时仅看增亮量。</small>
+      </section>
+    </section>
+    <section id="aim" hidden>
+      <p>点画面放置 A，寻找让这里变化最大的版本。需要留白时，再用 B 限制另一处。</p>
+      <div class="line">
+        <select id="sourceLayer" aria-label="测量图层"></select>
+        <select id="direction" aria-label="作用方向"><option value="light">增亮</option><option value="shadow">压暗</option></select>
+      </div>
+      <div class="disk"><button id="placeA">A　目标</button><button id="placeB">B　限制</button><button id="clearB">清除 B</button></div>
+      <div class="line findPair"><code id="pair"></code><span id="radius"></span></div>
+      <label class="line" id="guardLine" hidden>B 区平均上限<input aria-label="B 区平均上限" type="number" min="0" max="255" step="any" id="limit" value="5"></label>
+      <button id="find" class="bright"></button>
+      <p id="decision" role="status"></p>
+      <div id="options" hidden>
+        <div class="line"><small>成画 A 区平均效果</small><small id="stripeKey">斜纹为超限</small></div>
+        <div id="bars"></div>
+        <div class="line"><small id="firstName"></small><small id="lastName"></small></div>
+        <div id="winner"></div>
+        <div class="line"><button id="adopt">预览建议</button><button id="saveFinding">导出测量</button></div>
+      </div>
+      <button id="reveal">按住暂时隐藏上方图层</button>
+      <small id="whyAim">成画与隐藏该层后对照，取圆内同向亮度变化的平均值。点柱子可查看相应的全联动版本。</small>
+    </section>
+    <section id="timeline" hidden>
+      <p>从空白画布按顺序落笔。拖动下方进度条，或点图层跳到这一层的末笔。</p>
+      <div id="layers"></div>
+      <div class="line"><code id="stroke"></code><button id="finish">看成画</button></div>
+      <input id="progress" type="range" min="0" aria-label="落笔进度">
+      <p id="action"></p>
+    </section>
+  </aside>
+</main>
+<footer>
+  <div class="toolbar">
+    <div class="current">
+      <b id="label"></b><span id="visibility"></span>
+      <small id="description"></small>
+    </div>
+    <div class="tabs">
+      <button id="compare" title="按住与底稿比较，也可以按住空格键" disabled>按住看底稿</button>
+      <button id="linkButton" data-tab="links" disabled>光照联动</button>
+      <button id="seekButton" data-tab="aim" disabled>按位置选光</button>
+      <button data-tab="timeline" disabled>落笔顺序</button>
+      <button data-tab="trace" disabled>笔画溯源</button>
+    </div>
+  </div>
+  <div class="track">
+    <button id="back" aria-label="上一个光位" disabled>‹</button>
+    <div class="range">
+      <div id="ticks"></div>
+      <input id="step" type="range" min="0" value="0" step="1" aria-label="切换光位" disabled>
+      <div id="names"></div>
+    </div>
+    <button id="forward" aria-label="下一个光位" disabled>›</button>
+  </div>
+</footer>
+<dialog id="help">
+  <div class="line"><h2 id="helpHeading">画一束会移动的光</h2><form method="dialog"><button>关闭</button></form></div>
+  <p>拖动滑杆或按左右键。每个刻度是一组可独立重画的笔画修改。按住空格对照底稿，按 Esc 关闭侧栏。</p>
+  <p id="lightHelp">打开「光照联动」，试试单独移动光源，再把水面与金属的光加回来。日面可见比例只计算月体遮挡。倒影按水面上每个像素正向增加的亮度加权，使用编码 RGB 的 0.299、0.587、0.114 权重。作品用几何关系指导配色和落笔，亮度留有艺术调整。</p>
+  <p>按位置比较时，A 区追求选定图层的增亮或压暗，B 区限制同一效果。透明处按白底计算。两区都取圆内平均，其他层的变化仍然保留。结果只覆盖已创作的完整版本，导出测量可交给 painted_skin seek 独立复核。</p>
+  <p>点画面或「笔画溯源」。引擎会在两份成画中分别试撤一笔，显示该像素变化最大的 RGBA 通道值。每笔单独测量，数值不能相加。叠色和遮挡也会改变没有修改的笔画的影响。用画布方向键逐像素移动。</p>
+  <p>「追踪这笔」在底稿和当前版本各撤一次笔，比较整幅画中真正受影响的像素。两色圆心是按最大通道差加权的重心，遮挡也能让它移动。轨迹高亮仅供查看。按「看落笔时」能回到原来的绘画顺序。</p>
+  <p>「保存画面」保存当前画布。「导出改笔计划」保存相对底稿的笔画改动，供 painted_skin revise 使用。试撤与落笔进度只供观看。</p>
+  <small id="tech"></small>
+</dialog>
+<script type="text/plain" id="wgsl"><!--SHADER--></script>
+<script type="text/plain" id="meta"><!--META--></script>
+<script type="text/plain" id="brushes"><!--BRUSHES--></script>
+<script><!--ENGINE--></script>
+<script><!--SEEK--></script>
+<script><!--UI--></script>
+</html>

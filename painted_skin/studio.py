@@ -243,6 +243,11 @@ def review(data):
 
 
 class Handler(BaseHTTPRequestHandler):
+    content_security_policy = (
+        "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
+        "frame-ancestors 'none'; base-uri 'none'"
+    )
+
     def respond(self, content, kind="application/json", status=200):
         if kind == "application/json":
             content = json.dumps(content, ensure_ascii=False, allow_nan=False).encode()
@@ -251,10 +256,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(content)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header(
-            "Content-Security-Policy",
-            "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
-        )
+        self.send_header("Content-Security-Policy", self.content_security_policy)
         self.end_headers()
         self.wfile.write(content)
 

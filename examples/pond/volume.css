@@ -1,0 +1,241 @@
+#model {
+  --m-gold: #ffe441;
+  --m-bg: #12181d;
+  box-sizing: border-box;
+  font:
+    14px/1.5 "PingFang SC",
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #050e17;
+  color: #e8eff3;
+  padding: 0;
+  margin: auto;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  overflow: hidden;
+}
+dialog#model:not([open]) {
+  display: none;
+}
+#model * {
+  box-sizing: border-box;
+}
+#model .bar,
+#model .controls,
+#model .options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#model .bar,
+#model .controls {
+  background: var(--m-bg);
+  padding: 12px 22px;
+}
+#model .bar {
+  border-bottom: 1px solid #29323a;
+}
+#model .controls {
+  border-top: 1px solid #29323a;
+}
+#model .title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 670;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+#model .title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 14px;
+  margin-right: 9px;
+  background: var(--m-gold);
+}
+#model .options {
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 5px;
+}
+#model button {
+  color: #d5e3e7;
+  background: #212c33;
+  padding: 0 13px;
+  border: none;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  height: 32px;
+}
+#model button:hover {
+  color: white;
+  background: #2d3942;
+}
+#model button[data-id="play"],
+#model button[aria-pressed="true"] {
+  background: var(--m-gold);
+  color: #10202a;
+}
+#model button:focus-visible,
+#model input:focus-visible {
+  outline: 2px solid white;
+}
+#model .volumeStage {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#model canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#model canvas:active {
+  cursor: grabbing;
+}
+#model input {
+  accent-color: var(--m-gold);
+  flex: 1;
+  min-width: 30px;
+  cursor: pointer;
+}
+#model input[data-id="light"] {
+  max-width: 138px;
+}
+#model output {
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--m-gold);
+  min-width: 4ch;
+}
+#model .hint {
+  color: #abbcc9;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#model .legend {
+  pointer-events: none;
+  position: absolute;
+  left: 24px;
+  bottom: 16px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #98b1c2;
+}
+#model .sep {
+  height: 15px;
+  background: #475560;
+  width: 1px;
+  margin: 0 5px;
+}
+#model button[data-id="apply"]:enabled {
+  color: var(--m-gold);
+}
+#model button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#model .legend div {
+  pointer-events: auto;
+  display: flex;
+  gap: 4px;
+  margin-top: 3px;
+}
+#model .legend button {
+  background: #12222e;
+  height: 24px;
+  color: #cce4ef;
+  font:
+    500 11px/1.2 "PingFang SC",
+    sans-serif;
+  padding: 0 8px;
+}
+#model .legend button:hover {
+  color: var(--m-gold);
+}
+#model .legend button.warning {
+  color: #ffad76;
+}
+@media (max-width: 850px) {
+  #model .bar,
+  #model .controls {
+    padding: 9px 12px;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  #model .hint {
+    font-size: 11px;
+  }
+  #model .title {
+    font-size: 14px;
+  }
+  #model .options {
+    flex-wrap: nowrap;
+  }
+  #model button {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  #model .sep,
+  #model .help {
+    display: none;
+  }
+  #model .legend {
+    bottom: 9px;
+    left: 12px;
+  }
+  #model input[data-id="light"] {
+    max-width: 12vw;
+  }
+}
+@media (max-width: 480px) {
+  #model .title {
+    min-width: 100%;
+  }
+  #model .options {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #model button {
+    padding: 0 7px;
+  }
+  #model .controls {
+    font-size: 11px;
+  }
+}
+@media (max-width: 605px) {
+  #model .options {
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  #model .options button {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+  #model .legend button {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+}
+@media (max-height: 450px) {
+  #model .legend {
+    display: none;
+  }
+}

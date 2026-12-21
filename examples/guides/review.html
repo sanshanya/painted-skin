@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: file: blob:; font-src 'self' data: file:; base-uri 'none'">
+<title>画皮 · SVG 曲线实验</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>画皮<span>SVG 曲线实验</span></div>
+  <nav id="tabs" aria-label="选择实验">
+    <button data-art="koi"><b>01</b> 洄</button>
+    <button data-art="orbit"><b>02</b> 潮汐仪</button>
+    <button data-art="eyes"><b>03</b> 守岸人</button>
+  </nav>
+  <button id="more" aria-label="查看实验说明">说明</button>
+</header>
+<main>
+  <section class="workspace">
+    <div id="viewport">
+      <div id="picture">
+        <div id="views">
+          <img id="before" alt="对照版重放">
+          <img id="after" alt="实验版重放">
+          <svg id="overlay" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div id="split">
+          <div class="tag" id="left"></div><div class="tag" id="right"></div>
+          <div id="divider"><span>‹ ›</span></div>
+          <input id="wipe" type="range" min="0" max="1000" value="500" aria-label="拖动比较两次画笔重放">
+        </div>
+        <div id="loading" role="status">打开画稿…</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div id="zooms" role="group" aria-label="观察区域"></div>
+      <div class="spacer"></div>
+      <button id="line">引导线</button>
+      <button id="compare">滑动对照</button>
+      <button id="hold" title="按住空格或按钮看改动前的画面">按住看原稿</button>
+    </div>
+  </section>
+  <aside>
+    <div>
+      <div id="eyebrow"></div>
+      <h1 id="heading"></h1>
+      <p id="intro"></p>
+      <div id="picks" role="group" aria-label="选择对照实验"></div>
+      <div id="tuning">
+        <div class="bar"><label for="bend">第一根控制柄 · X</label><output id="coordinate"></output></div>
+        <input type="range" id="bend" min="144" max="360" step="27" value="252">
+        <div class="bar" id="ticks"><span>144</span><button id="origin">原位 252</button><span>360</span></div>
+      </div>
+      <div id="result" aria-live="polite">
+        <div id="label"></div>
+        <div id="numbers"></div>
+        <p id="note"></p>
+      </div>
+    </div>
+    <div class="under">
+      <div class="bar" id="files">
+        <a id="svg" download>取 SVG</a><a id="lines" download>纯线稿</a><a id="plan" download>改笔计划</a><a id="png" download>完整 PNG</a>
+      </div>
+      <a id="open" target="_blank" rel="noopener"></a>
+    </div>
+  </aside>
+</main>
+<footer><span id="signature"></span><span id="hint"></span></footer>
+<dialog id="about">
+  <div class="bar"><h2>怎样看这三组实验</h2><button id="close">关闭</button></div>
+  <p>图像都是从空白画布重放出的 PNG。白线左右是两次独立重放。按住空格暂看对照版，松开恢复，方向键可以细调分界线。</p>
+  <h3>01　洄</h3>
+  <p>拖动横坐标，切换 9 个已重画的位置。「纯线稿」提供五条引导线，只有 618 字节。「画稿 SVG」还带着 471 笔，普通 SVG 查看器只显示引导线。要自由拖控制柄，在本机打开「曲线画室」。</p>
+  <h3>02　潮汐仪</h3>
+  <p>先看「翻面」，再看「锁色」。两组对照使用相同的投影椭圆，远近关系和金属受光由绘画脚本决定。下面的改笔计划都相对「初升」画稿。</p>
+  <h3>03　守岸人</h3>
+  <p>「修正遮挡」两版的坐标相同。撤掉七笔后，测量实测差值是否超过两层前景允许透过的上限，计入 8 位舍入余量。其他表情版本以修正归层的画稿为基准。引导线只作标记，下载的 PNG 不带线。</p>
+  <p>所有画稿、基准文件和复现命令见同目录的 README.md。眼部保留了原画稿中的模糊笔，由 CPU 重放。</p>
+</dialog>
+<script id="meta" type="application/json"><!--DATA--></script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

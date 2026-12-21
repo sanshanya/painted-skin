@@ -1,0 +1,5 @@
+{
+  "rear": ["relit_edgeL_09","R49_0060","R49_0066","R49_0077","R49_0078","lustre_arcL_06","lustre_arcR_05"],
+  "front_layers": ["fringe_line5", "fringe_line6"],
+  "box": [510, 536, 933, 625]
+}

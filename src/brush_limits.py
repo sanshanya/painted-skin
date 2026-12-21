@@ -123,7 +123,7 @@ def rebuild(e, size=None):
     return s
 
 
-def audit(events, compact=False, size=None):
+def audit(events, compact=False, size=None, *, keep_samples=False):
     """Return a whitelisted minimal score and a diagnostic summary.
 
     In compact mode dense samples and annotations are forbidden. In archive
@@ -227,6 +227,9 @@ def audit(events, compact=False, size=None):
                     cell = rows[a, offset, (p[0][b] + offset) // 32]
                     cell.add(round(p[0][b], 1))
                     require(len(cell) < 16, uid, "dense parallel scans")
+        if keep_samples:
+            # Only the reconstruction is returned, never the caller's samples.
+            e["samples"] = s
         # Count translated paths only once at a given origin (e.g. guide + ink).
         key = tuple((round(a - x, 3), round(b - y, 3)) for a, b, *_ in p)
         translated[key].append((uid, x, y, e["preset"]))

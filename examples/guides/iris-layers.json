@@ -1,0 +1,9 @@
+[
+  {"op":"patch","id":"relit_edgeL_09","values":{"layer":"fringe_line4"}},
+  {"op":"patch","id":"R49_0060","values":{"layer":"fringe_line4"}},
+  {"op":"patch","id":"R49_0066","values":{"layer":"fringe_line4"}},
+  {"op":"patch","id":"R49_0077","values":{"layer":"fringe_line4"}},
+  {"op":"patch","id":"R49_0078","values":{"layer":"fringe_line4"}},
+  {"op":"patch","id":"lustre_arcL_06","values":{"layer":"fringe_line4"}},
+  {"op":"patch","id":"lustre_arcR_05","values":{"layer":"fringe_line4"}}
+]

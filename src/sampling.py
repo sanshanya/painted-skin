@@ -9,6 +9,10 @@ samples; changing controls requires regenerating samples and hashes.
 from __future__ import annotations
 
 import math
+from collections import OrderedDict
+from contextlib import contextmanager
+from contextvars import ContextVar
+from functools import lru_cache
 from typing import Any, Dict, List, Sequence, Tuple
 
 DEFAULT_SAMPLE_STEP = {
@@ -106,8 +110,8 @@ def _catmull_rom(p0, p1, p2, p3, u: float) -> float:
 
 def _dense_curve(
     control: Sequence[Sequence[float]], substeps: int = 24
-) -> List[Tuple[float, float, float, float]]:
-    """Dense polyline (x, y, pressure, arc_fraction) through controls."""
+) -> List[Tuple[float, float, float]]:
+    """Dense polyline (x, y, pressure) through controls."""
     n = len(control)
     if n == 2:
         out = []
@@ -118,7 +122,6 @@ def _dense_curve(
                     control[0][0] + (control[1][0] - control[0][0]) * u,
                     control[0][1] + (control[1][1] - control[0][1]) * u,
                     control[0][2] + (control[1][2] - control[0][2]) * u,
-                    u,
                 )
             )
         return out
@@ -138,12 +141,7 @@ def _dense_curve(
             pr = _catmull_rom(p0[2], p1[2], p2[2], p3[2], u)
             dense.append((x, y, max(0.001, min(1.0, pr))))
     dense.append((control[-1][0], control[-1][1], control[-1][2]))
-    # arc length and fraction
-    cum = [0.0]
-    for a, b in zip(dense, dense[1:]):
-        cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-    total = cum[-1] if cum[-1] > 0 else 1.0
-    return [(x, y, p, c / total) for (x, y, p), c in zip(dense, cum)]
+    return dense
 
 
 def _sample_dense(dense, spacing: float) -> List[Tuple[float, float, float, float]]:
@@ -153,7 +151,7 @@ def _sample_dense(dense, spacing: float) -> List[Tuple[float, float, float, floa
         cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
     total = cum[-1]
     if total <= 1e-9:
-        return [dense[0]]
+        return [(*dense[0], 0.0)]
     n_steps = max(1, int(math.ceil(total / spacing)))
     # Use equal arc positions; keep both exact endpoints for predictable anchors.
     targets = [total * i / n_steps for i in range(n_steps + 1)]
@@ -176,6 +174,61 @@ def _sample_dense(dense, spacing: float) -> List[Tuple[float, float, float, floa
     return out
 
 
+def quantize_controls(controls):
+    """Serialize normalized controls without interpolating the entire stroke."""
+    return [[round(x, 3), round(y, 3), round(p, 4), int(round(t))] for x, y, p, t in controls]
+
+
+@lru_cache(maxsize=1)
+def _spatial_samples(xyp, spacing):
+    """Pacing can change time repeatedly without altering the geometry.
+    Cache only immutable coordinates. Validate controls and retime every call.
+    """
+    return tuple(
+        (round(x, 3), round(y, 3), round(max(0.001, min(1.0, p)), 4), fraction)
+        for x, y, p, fraction in _sample_dense(_dense_curve(xyp), spacing)
+    )
+
+
+_session_cache = ContextVar("spatial_samples", default=None)
+
+
+class SpatialCache:
+    """Bounded, opt-in memoization of the immutable geometry of a stroke.
+
+    Each editor owns its cache. No input files or archived dense samples are
+    accepted here. A timing change still runs interpolation and all audits.
+    """
+
+    def __init__(self, limit=250000):
+        self._entries = OrderedDict()
+        self._limit = limit
+        self._cost = 0
+
+    @contextmanager
+    def active(self):
+        token = _session_cache.set(self)
+        try:
+            yield
+        finally:
+            _session_cache.reset(token)
+
+    def sample(self, xyp, spacing):
+        key = xyp, spacing
+        if key in self._entries:
+            self._entries.move_to_end(key)
+            return self._entries[key]
+        result = _spatial_samples(xyp, spacing)
+        cost = len(xyp) + len(result)
+        if cost <= self._limit:
+            while self._cost + cost > self._limit:
+                (old, _), points = self._entries.popitem(last=False)
+                self._cost -= len(old) + len(points)
+            self._entries[key] = result
+            self._cost += cost
+        return result
+
+
 def freeze_samples(
     control_points: Sequence[Any],
     preset: str = "taper",
@@ -190,7 +243,6 @@ def freeze_samples(
     if sample_step_px is None:
         sample_step_px = DEFAULT_SAMPLE_STEP.get(preset, 2.5)
     controls = normalize_control_points(control_points, preset=preset, speed_px_s=speed_px_s)
-    dense = _dense_curve(controls)
     # Cumulative arc fraction -> time via piecewise linear map through controls.
     c_cum = [0.0]
     for a, b in zip(controls, controls[1:]):
@@ -200,9 +252,12 @@ def freeze_samples(
     c_t = [p[3] for p in controls]
 
     # Build arc-fraction -> time lookup from dense samples.
-    samples_dense = _sample_dense(dense, float(sample_step_px))
+    cache = _session_cache.get()
+    sample = _spatial_samples if cache is None else cache.sample
+    samples_dense = sample(tuple((x, y, p) for x, y, p, _ in controls), float(sample_step_px))
     samples: List[List[float]] = []
     last_t = -1
+    j = 0
     for x, y, pr, frac in samples_dense:
         # interpolate control time at this arc fraction
         if frac <= c_frac[0]:
@@ -210,7 +265,6 @@ def freeze_samples(
         elif frac >= c_frac[-1]:
             tt = c_t[-1]
         else:
-            j = 0
             while j < len(c_frac) - 2 and c_frac[j + 1] < frac:
                 j += 1
             w = (frac - c_frac[j]) / max(c_frac[j + 1] - c_frac[j], 1e-9)
@@ -219,7 +273,7 @@ def freeze_samples(
         if ti <= last_t:
             ti = last_t + 1
         last_t = ti
-        samples.append([round(x, 3), round(y, 3), round(max(0.001, min(1.0, pr)), 4), int(ti)])
+        samples.append([x, y, pr, ti])
     # Ensure a minimum duration so short dabs remain visible/executable.
     if samples[-1][3] < MIN_STROKE_MS:
         # spread extra time proportionally to arc progress
@@ -231,9 +285,7 @@ def freeze_samples(
                 samples[i][3] = samples[i - 1][3] + 1
         samples[-1][3] = max(samples[-1][3], MIN_STROKE_MS)
     return {
-        "control_points": [
-            [round(p[0], 3), round(p[1], 3), round(p[2], 4), int(round(p[3]))] for p in controls
-        ],
+        "control_points": quantize_controls(controls),
         "samples": samples,
         "sample_step_px": float(sample_step_px),
         "fit_rule": "centripetal-ish uniform Catmull-Rom (endpoint-clamped), arc-length resampling, pressure Catmull-Rom clamped [0.001,1], piecewise-linear time vs arc fraction",

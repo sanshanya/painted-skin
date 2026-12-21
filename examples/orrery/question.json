@@ -1,0 +1,8 @@
+{
+  "layer": "shine",
+  "polarity": "light",
+  "radius": 24,
+  "target": [801, 586],
+  "guard": [880, 586],
+  "ceiling": 5
+}

@@ -7,10 +7,10 @@ import math
 
 from PIL import Image
 
-from src.brush_limits import audit, rebuild
+from src.brush_limits import audit
 from src.engine import Canvas
 from src.mixing import MIX_TOOLS
-from src.sampling import freeze_samples
+from src.sampling import normalize_control_points, quantize_controls
 
 from .pacing import pace
 
@@ -84,16 +84,12 @@ def compile_score(events, size):
                         and 0.001 <= pressure <= 1
                     ):
                         raise ValueError(f"{uid}: control bounds")
-                e["control_points"] = freeze_samples(pts, tool, 2)["control_points"]
+                e["control_points"] = quantize_controls(normalize_control_points(pts, tool))
             e.setdefault("sample_step_px", 2)
-            rebuild(e, size)
         controls.append(e)
     if not any(e["op"] == "stroke" for e in controls):
         raise ValueError("no strokes yet: add a stroke to events.jsonl")
-    score, stats = audit(pace(controls), compact=True, size=size)
-    for e in score:
-        if e["op"] == "stroke":
-            e["samples"] = rebuild(e, size)
+    score, stats = audit(pace(controls, size), compact=True, size=size, keep_samples=True)
     return score, notes, stats
 
 

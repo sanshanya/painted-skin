@@ -1,0 +1,31 @@
+{
+  "title": "洄 · 月下双游",
+  "source": "../guides/koi.svg",
+  "canvas": [1280, 720],
+  "seconds": 16,
+  "fps": 60,
+  "track": {"rx": 384, "ry": 172, "round_x": 0.048, "round_y": 0.033, "start": 0.435},
+  "cues": [],
+  "fish": {
+    "gold": {"length": 811, "width": 0.96, "beats": 11, "phase": 0.82, "offset": 0.0, "depth": 39, "tint": "#ffcd73"},
+    "pearl": {"length": 844, "width": 0.945, "beats": 10, "phase": 3.38, "offset": 0.499, "depth": 51, "tint": "#aefffc"}
+  },
+  "motion": {"amplitude": 0.3, "wave_length": 0.72, "fin_rate": 1.06, "damping": 0.54, "fin_sweep": 0.22, "head_yaw": 0.04, "wing_span": 0.81, "tail_span": 0.88, "tail_radius": 145, "tuck": 0.31, "fold_start": 0.16, "follow_seconds": 2.3},
+  "light": {"azimuth": -64, "elevation": 55, "power": 0.92, "moon_mix": 0.46},
+  "water": {
+    "index": 1.333,
+    "refraction": 1.0,
+    "wake": 1.0,
+    "wind": 1.0,
+    "waves": [[18, 206, 1.34, 3, 0.45], [108, 138, 0.95, 4, 1.8], [-55, 81, 0.35, 6, 3.04]]
+  },
+  "owners": {
+    "pool": [[1,7,"depth"],[8,33,"current"]],
+    "disk": [[1,4,"lunar_disk"],[5,17,"lunar_halo"],[18,31,"reflection"]],
+    "goldleaf": [[1,88,"mote"],[89,112,"star"],[113,125,"surface_line"]],
+    "gold_veil": [[1,2,"shadow"],[3,12,"tail_left"],[13,22,"tail_right"],[23,30,"pectoral_left"],[31,32,"pelvic_left"],[33,40,"pectoral_right"],[41,42,"pelvic_right"]],
+    "pearl_veil": [[1,2,"shadow"],[3,12,"tail_left"],[13,22,"tail_right"],[23,30,"pectoral_left"],[31,32,"pelvic_left"],[33,40,"pectoral_right"],[41,42,"pelvic_right"]],
+    "gold": [[1,5,"volume"],[6,13,"pigment"],[14,15,"brow"],[16,16,"rim"],[17,18,"gill"],[19,23,"eye_left"],[24,24,"barbel"],[25,25,"rim"],[26,27,"gill"],[28,32,"eye_right"],[33,33,"barbel"],[34,91,"scale"],[92,94,"dorsal"],[95,97,"gloss"],[98,98,"mouth"]],
+    "pearl": [[1,5,"volume"],[6,15,"pigment"],[16,17,"brow"],[18,18,"rim"],[19,20,"gill"],[21,25,"eye_left"],[26,26,"barbel"],[27,27,"rim"],[28,29,"gill"],[30,34,"eye_right"],[35,35,"barbel"],[36,93,"scale"],[94,96,"dorsal"],[97,99,"gloss"],[100,100,"mouth"]]
+  }
+}

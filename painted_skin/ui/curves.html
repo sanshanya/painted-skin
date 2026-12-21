@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画皮 · 曲线画室</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/curves.css">
+<script defer src="/curves.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i><b>画皮</b><span>曲线画室</span></div>
+  <span id="name"></span><div class="spacer"></div>
+  <div class="tools">
+    <button id="plan" disabled>改笔计划</button>
+    <button id="archive" disabled>画稿 ZIP</button>
+    <button id="save" class="accent" disabled>保存 SVG</button>
+  </div>
+</header>
+<main>
+  <section class="stage">
+    <div class="bar">
+      <button id="toggle" aria-pressed="true">引导线</button>
+      <button id="zoom" aria-pressed="false">聚焦</button>
+      <button id="compare" aria-pressed="false">看原稿</button>
+      <div class="spacer"></div>
+      <button id="undo" disabled>撤销</button><button id="redo" disabled>重做</button>
+      <button id="reset" disabled>还原</button>
+    </div>
+    <div id="frame">
+      <svg id="art" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="可编辑的曲线画布" tabindex="0">
+        <image id="paint" x="0" y="0"/>
+        <g id="drawing"></g>
+      </svg>
+    </div>
+    <div class="caption"><span id="status" role="status">读取本机画稿…</span><span id="elapsed"></span></div>
+  </section>
+  <aside>
+    <section>
+      <div class="line"><h2>引导线</h2><span id="total"></span></div>
+      <div id="rails"></div>
+      <div class="line"><strong id="part">选择控制点</strong><code id="index"></code>
+        <div class="nav"><button id="prev" aria-label="上一个控制点">‹</button><button id="next" aria-label="下一个控制点">›</button></div>
+      </div>
+      <div id="inputs"></div>
+      <p>拖动圆点，松手后重画。选中控制点后用方向键微调，按住 Shift 每次移动十个像素。</p>
+    </section>
+    <section>
+      <div class="line"><h2>关联笔触</h2><span id="count"></span></div>
+      <select id="id" aria-label="关联笔触"></select>
+      <div class="row"><div id="swatch"></div><span id="brush"></span><div class="spacer"></div><code id="width"></code></div>
+      <div class="line dim"><span>落笔压力</span><span id="pressure"></span></div>
+      <svg id="graph" viewBox="0 0 252 50" aria-label="笔触控制点的压力变化"></svg>
+      <p id="reason"></p>
+      <button id="trace" aria-pressed="false">查看这笔的控制点</button>
+    </section>
+    <section>
+      <div class="exchange"><button id="export-lines" disabled>导出线稿</button><button id="import-lines" disabled>读入线稿</button></div>
+      <input type="file" id="lines-file" accept=".svg,image/svg+xml" hidden>
+      <p id="mode"></p>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

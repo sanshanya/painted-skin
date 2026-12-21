@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "bindings": [
+    {"guide":"left", "strokes":["eye_Lbody", "eye_Lblue", "eye_Lblue2", "eye_Lcrest", "eye_Lroot", "eye_Lwing", "eye_Lcorner", "eye_Lfold", "iris_band", "lid_leftBlue"]},
+    {"guide":"left", "strokes":["R48_0021", "R49_0057", "R49_0058", "joint_eyel_02", "relit_leftiris_10", "relit_leftcorner_01", "relit_edgeL_05", "moth_wet_lash_l"]},
+    {"guide":"left", "strokes":["eye_Lash1", "eye_Lash3"], "anchor":0},
+    {"guide":"left", "strokes":["eye_Lash2"], "anchor":-1},
+    {"guide":"left", "strokes":["s0116", "relit_leftcorner_08"], "weight":0.42},
+    {"guide":"left", "strokes":["eye_Liris"], "weights":[0,0.85,0.96,0.92,0.42,0]},
+    {"guide":"left", "strokes":["eye_Lbase"], "weights":[0,0.4,0.61,0.9,0.68,0]},
+    {"guide":"left", "strokes":["eye_Lshade"], "weights":[0,0.37,0.85,0.86]},
+    {"guide":"left", "strokes":["eye_Lwhite"], "weights":[0.2,0.8,0.97,0.8,0.31,0]},
+    {"guide":"left", "strokes":["eye_Lrim"], "weights":[1,0.8,0.2,0]},
+    {"guide":"left", "strokes":["joint_eyel_06", "R49_0077"], "weights":[0,0.45,0.86,1]},
+    {"guide":"right", "strokes":["eye_Rbody", "eye_Rblue", "eye_Rblue2", "eye_Rcrest", "eye_Rroot", "eye_Rwing", "eye_Rcorner", "eye_Rfold", "iris_band2"]},
+    {"guide":"right", "strokes":["relit_rightiris_08", "R49_0063", "R49_0080", "moth_wet_lash_r"]},
+    {"guide":"right", "strokes":["eye_Rlash1", "eye_Rlash2", "eye_Rlash3"], "anchor":-1},
+    {"guide":"right", "strokes":["s0139"], "weight":0.42},
+    {"guide":"right", "strokes":["eye_Rwhite"], "weights":[0,0.9,0.8,0.14,0]},
+    {"guide":"right", "strokes":["eye_Rshade"], "weights":[0.1,0.3,0.6,0.8,0.9]},
+    {"guide":"right", "strokes":["eye_Riris"], "weights":[0,0.55,0.97,0.92,0.46,0]},
+    {"guide":"right", "strokes":["eye_Rbase"], "weights":[0,0.58,0.91,0.69,0]},
+    {"guide":"right", "strokes":["eye_Rrim", "joint_eyer_04"], "weights":[1,0.86,0.31,0]},
+    {"guide":"right", "strokes":["R49_0078"], "weights":[1,1,0.9,0]},
+    {"guide":"right", "strokes":["lustre_arcR_00"], "weights":[1,1,0.9,0.69,0]},
+    {"guide":"lock", "strokes":["s0194", "bang_edge_a", "bang_edge_b", "relit_leftcorner_05"]}
+  ]
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洄 · 动态画室 / 画皮</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ffe441'/%3E%3Cpath fill='none' stroke='%230f171b' stroke-width='4' d='M9 9H31V31H9ZM17 17H23V23H17Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="volume.css">
+<script src="volume.js" defer></script>
+<script src="editor.js" defer></script>
+</head>
+<body>
+<main id="desk">
+  <header>
+    <h1><svg class="seal" viewBox="0 0 42 42"><path fill="currentColor" d="M1 1h40v40H1z"/><path fill="#11161a" fill-rule="evenodd" d="M10 10h22v22H10zM14 14v14h14V14zm3 3h8v8h-8z"/><path fill="currentColor" d="m24 9 2-4h4l-9 14h-3zM11 39l10-16h3l-9 16z"/></svg>画皮<i></i><b>洄</b><small>动态画室</small></h1>
+    <div class="actions">
+      <button id="rehearse" disabled>空间预演</button><button id="undo" disabled>撤销</button><button id="reset">复原</button>
+      <button id="export" class="solid" disabled>导出本帧 ↓</button>
+    </div>
+  </header>
+  <section id="workspace">
+    <div class="workarea">
+      <div class="sheet">
+        <div id="picture">
+          <img id="paint" draggable="false" alt="空白画布重画结果">
+          <canvas id="handles" width="1920" height="1080" aria-label="拖动鱼头中心的圆点，给它安排一次转向"></canvas>
+        </div>
+      </div>
+      <section class="dock">
+        <div class="transport">
+          <button id="tryClip" class="solid" disabled>试播 6 秒</button>
+          <button id="prev" aria-label="上一帧">◀</button>
+          <output id="frame">0260</output>
+          <button id="next" aria-label="下一帧">▶</button>
+          <div class="track"><div id="marks"></div><input type="range" id="time" min="0" max="959" value="260" aria-label="当前帧"></div>
+          <output id="sec">4.33 s</output>
+          <button class="link" id="before" disabled>看原稿</button>
+        </div>
+        <div class="status"><span id="state" role="status">正在准备原生笔刷</span><span id="stats"></span></div>
+      </section>
+    </div>
+    <aside id="controls">
+      <section>
+        <div class="heading"><h2>局部转向</h2><button id="example">载入示例</button></div>
+        <p>拖动任一鱼头的圆点。前后帧会跟着变化，尾鳍和水纹稍晚到达。</p>
+        <div id="cues"></div>
+        <label class="check"><input type="checkbox" id="bones" checked>显示脊线与牵引点</label>
+      </section>
+      <div id="fields"></div>
+      <div id="files">
+        <input type="file" id="choose" accept=".json,application/json" hidden>
+        <button id="load">读入指令</button><button id="saveChanges">保存指令 ↓</button>
+      </div>
+      <p>修改只保存在本页。导出包含可重放画稿、原稿和本帧逐笔改动。</p>
+    </aside>
+  </section>
+</main>
+<dialog id="model"></dialog>
+<dialog id="clip" aria-labelledby="clipTitle">
+  <div class="clipBar">
+    <h2 id="clipTitle">成画试播</h2>
+    <span id="clipLabel"></span>
+    <button id="endClip">取消</button>
+  </div>
+  <div id="preparing" role="status">
+    <p id="takeNote">正在准备画笔</p><progress id="takeProgress" value="0" max="1"></progress>
+    <p>从当前帧前 1.5 秒开始，看到它后面的 4.5 秒。</p>
+  </div>
+  <video hidden id="takeVideo" controls loop playsinline muted></video>
+  <div hidden class="clipBar" id="takeControls">
+    <button id="atEdge" title="跳到试播里折射后控制点离画边最近的源帧"></button>
+    <button id="atTurn" title="跳到试播里折射后尾鳍转折最大的源帧"></button>
+    <button id="getClip">保存 MP4 ↓</button>
+    <button class="solid" id="backToPaint">回到画稿</button>
+  </div>
+</dialog>
+</body>
+</html>
