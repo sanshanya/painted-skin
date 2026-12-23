@@ -8,6 +8,10 @@
 - Linux 分支使用 pkg-config 和系统 C 编译器构建 .so，需安装 libmypaint 开发头文件。尚未在 Linux 实测。报告缩略图的中文标签需要系统中文字体，默认查找 Noto Sans CJK 或 macOS 中文字体。
 - 原生桥接访问 MyPaintFixedTiledSurface 的内部布局。构建通过不能保证其他库版本兼容。更新库后重新编译并运行测试，尽量保持相同平台和依赖版本。
 
+### 从旧工作区升级
+
+更新源码后重新执行 `./scripts/build_adapter.sh`。沿笔虚实需要原生适配器提供 `adapter_brush_edge`。旧画稿不需要添加任何字段。若要运行 GPU 笔触捕获测试，先按 [GPU 模块说明](../gpu/README.md)构建可选的捕获库。缺少该库时相应测试会跳过。
+
 ## 复验
 
 ```sh
@@ -22,7 +26,7 @@ python3 -m painted_skin render examples/moon work/portrait --expect ae74e2414c22
 
 ## 旧版本
 
-[v0.70](https://github.com/sanshanya/painted-skin/tree/v0.70) 指向重构前的完整提交。旧的逐轮脚本、参考图、各版大文件和一次性验证报告由该快照保存。当前主分支只保留通用工具、画笔预设和两个示例。旧提交与标签未重写，因此完整克隆仍包含历史对象。
+[v0.70](https://github.com/sanshanya/painted-skin/tree/v0.70) 指向重构前的完整提交。旧的逐轮脚本、参考图、各版大文件和一次性验证报告由该快照保存。当前仓库将通用工具、画笔预设和[可重放示例](../examples/README.md)分开维护。旧提交与标签未重写，因此完整克隆仍包含历史对象。
 
 | 过去的工作 | 当前入口 |
 |---|---|

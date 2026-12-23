@@ -2,13 +2,26 @@
 
 **用画笔事件画画，用可复现的实验改画。** 画皮是一套给人和多模态大模型使用的绘画工具。你可以从空白画布起稿，也可以带着任意一组已对齐的参考图和画稿，寻找漏掉的高光、投影和边缘。
 
-## 最新作品：《洄 · 月下双游》
+[安装](#安装) · [画室](#本地绘画工作台) · [示例目录](examples/README.md) · [大模型协作指南](PROMPT_GUIDE.md) · [画稿格式](docs/format.md) · [架构](docs/architecture.md)
 
-[打开动态画室与复现说明](examples/pond/README.md) · [查看笔画的 SVG 骨架](examples/guides/README.md) · [技术架构](docs/architecture.md)
+## 先试三笔
 
-![《洄 · 月下双游》第 0 帧，画笔从空白重画](examples/pond/pond.png)
+[构建原生适配器](#安装)后，在仓库根目录运行下面的命令。升级已有工作区时也要重新运行 `./scripts/build_adapter.sh`，以便画笔在行进中改变硬度和不透明度。
 
-这是一幅 16 秒的循环画。每一帧都从空白重放 519 笔，输出 4K 或 1080p、60 fps。拖一次丹鲤的头，尾鳍迟一点才转，水纹在鱼身回到原路后仍继续扩散。改变光位，鳞片和投影也会重新落笔。这里编辑的不是成图像素，而是**哪些笔跟着形体、光和时间改变，哪些笔应该留在原地**。
+```sh
+python3 -m painted_skin curves examples/guides/facet.svg --port 0
+```
+
+这块小样由底色、过渡和亮芯三笔画成。选中「亮面上沿」，查看 `window-sun` 沿途的虚实曲线。拖动对边，亮面的位置和宽度会一起变化。试撤这一组，底色仍留在画布上。
+
+| 想做什么 | 从哪里开始 |
+|---|---|
+| 从空白起稿，管理图层和笔序 | [创建画稿](#创建自己的画稿) · [修改旧笔](#回到某一笔) |
+| 拆分物件，检查露底和穿透 | [物件归属与团扇小样](docs/objects.md) |
+| 调整轮廓、亮面和反光 | [明暗与材质线稿](docs/linework.md) · [局部白模](docs/linework.md#局部白模和材质) |
+| 查找漏画的小高光和投影 | [图片分析](#分析已有图片) · [固定区域复测](docs/analysis.md) |
+| 让已有笔画跟随形体运动 | [SVG 曲线](examples/guides/README.md) · [转头对照](examples/turn/README.md) · [动态画室](examples/pond/README.md) |
+| 制作过程视频 | [分镜、笔刷参数与双分辨率导出](#导出绘画讲解视频) |
 
 ## 画皮想走到哪里
 
@@ -18,17 +31,15 @@
 2. **超越原画。** 不再把像素误差当成最终裁判。试一次不同的光位、构图或动作，保留作者真正想要的东西，再并排看哪一版表达得更好。
 3. **形成新的艺术形式。** 让形体、光、时间和笔触之间的关系也成为作品。它可以像画一样被观看，像画稿一样被拆开，又能随一个动作重新落笔。
 
-《洄》是这个方向的早期样片，不是已经超越原画的证明，也不是新艺术形式已经完成。重点不是再训练一个追赶 GPT 的画图模型，而是让**绘画过程本身**可以被编辑、检验和创作。
-
 ## 从一张静态画稿开始
+
+准备让物件移动或单独返修时，先做一次[起稿拆分与遮挡检查](docs/objects.md)。在工作台的「落笔归属」里填入物件名，就能跨阶段和图层找回同一物件的笔画。用 `check-object` 复查单独画出、撤掉物件、移开遮挡后的局部变化。
 
 | 起稿与天光 | 远岸与水面 | 加入帆船与飞鸟 |
 |:---:|:---:|:---:|
 | ![天光](examples/harbor/sky.png) | ![水面](examples/harbor/water.png) | ![归帆](examples/harbor/finished.png) |
 
 上图是同一份 [归帆示例](examples/harbor) 在三个阶段的真实重放。换一张画，只需要换画布与笔画文件。图层名、阶段名、物体和画布比例都由画师决定。
-
-[本地绘画工作台](#本地绘画工作台) · [SVG 曲线画室](examples/guides/README.md) · [导出绘画讲解视频](#导出绘画讲解视频) · [分析已有图片](#分析已有图片) · [创建自己的画稿](#创建自己的画稿) · [回到某一笔](#回到某一笔) · [技术架构](docs/architecture.md) · [画稿格式](docs/format.md) · [大模型协作指南](PROMPT_GUIDE.md)
 
 ## 工作方式
 
@@ -52,11 +63,17 @@
 
 ![洄的 471 笔重放](examples/guides/koi.png)
 
-按下节构建画笔适配器后，运行 `python3 -m painted_skin curves examples/guides/koi.svg`。也可以给旧画稿绑定引导线。参见[上睑与发束的遮挡实验、金属环的前后关系和格式约定](examples/guides/README.md)。原有画稿可直接使用。
+[构建画笔适配器](#安装)后，运行 `python3 -m painted_skin curves examples/guides/koi.svg`。也可以给旧画稿绑定引导线。[发束拨开以后](examples/guides/README.md#发束拨开以后)用一幅 3,696 笔的画稿演示怎样只移动前景，让眼神光露出来，再合上眼睑。可逐笔检查修改范围。另见[金属环的前后关系和格式约定](examples/guides/README.md)。
 
 ## 让一笔跟着形体、光和时间变化
 
-[《洄 · 月下双游》](examples/pond/README.md) 沿用上面的 471 笔，增加 48 笔游痕。拖一次丹鲤的头，尾巴晚一点跟上，水波继续向外走。可以转动白模检查结构，再回到同一帧看画笔如何落下。
+[守岸人转头对照](examples/turn/README.md)用同一套笔画向两侧各转 12°，比较二维引导线和局部白模。拨开眼前的发束可以检查被挡住的四笔反光。只留下起始稿和两张端点稿，也能用二维控制点复画中间角度。
+
+### 示例作品《洄 · 月下双游》
+
+![《洄 · 月下双游》第 0 帧](examples/pond/pond.png)
+
+这幅 16 秒循环画给上面的 471 笔增加了 48 笔游痕，每帧从空白重放 519 笔。拖动丹鲤的头，尾鳍迟一点才转。改变光位，鳞片和投影也会重新落笔。
 
 按下节安装后运行 `python3 -m examples.pond.studio`。选择「载入示例」，再试「试播 6 秒」或「导出本帧」。单帧使用原生 CPU 画笔，试播另需 FFmpeg。完整的 4K 渲染、局部实验、倒序重画与 CPU、GPU 对照见[动态画室说明](examples/pond/README.md)。
 
@@ -234,7 +251,7 @@ python3 -m painted_skin compare work/check/batch.jsonl examples/harbor/finished.
 | [painted_skin/analysis/](painted_skin/analysis) | 多尺度扫描、位置匹配、压缩敏感度、复测和离线页面 |
 | [src/](src) · [presets/](presets) | 画布、真实画笔、原生适配器、控制点采样和笔刷约束 |
 | [gpu/](gpu) | Rust / WebGPU 局部重绘、成画溯源、按位置比较版本与原生复核 |
-| [examples/](examples) | 横幅小画、多层画稿和几何光影实验，均可独立重放 |
+| [examples/](examples) | 小型画稿、多层案例和几何光影实验，附各自的运行说明 |
 | [tests/](tests) | 引擎、绘画约束、改笔、跨进程重放和合成图像测试 |
 
 旧工具、实验报告和历史素材保存在 [v0.70 快照](https://github.com/sanshanya/painted-skin/tree/v0.70)。旧命令与新版画稿的区别见[迁移说明](docs/verification.md#旧版本)。上游预设资料与许可证见 [presets](presets/README.md)。

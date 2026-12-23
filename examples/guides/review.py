@@ -81,7 +81,7 @@ def build(folder, portable=None):
     for view in meta["koi"]["views"]:
         source = folder / "koi/guides" / view["guide"]
         (lines / source.name).write_bytes(sketch.geometry_only(source.read_bytes()))
-    (folder / "README.md").write_bytes((HERE / "delivery.md").read_bytes())
+    (folder / "README.md").write_bytes((HERE / "delivery.md.in").read_bytes())
     (folder / "index.html").write_text(embed(folder, meta, doc), encoding="utf8")
     if portable:
         if portable.resolve() == (folder / "index.html").resolve() or portable.suffix != ".html":
