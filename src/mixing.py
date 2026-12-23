@@ -16,6 +16,19 @@ def validate_tool(event):
 
     if "hardness" in event:
         check("hardness", 0, 1)
+    if "edge_profile" in event:
+        profile = event["edge_profile"]
+        if preset not in ("pencil", "flat", "taper", "airbrush") or not isinstance(profile, list) or not 2 <= len(profile) <= 12:
+            raise ValueError("edge_profile needs 2 to 12 knots on a pigment brush")
+        previous = -1
+        for row in profile:
+            if (not isinstance(row, list) or len(row) != 3
+                    or not all(type(n) in (int, float) and 0 <= n <= 1 for n in row)
+                    or row[0] <= previous):
+                raise ValueError("expected increasing [fraction, hardness, opacity multiplier]")
+            previous = row[0]
+        if profile[0][0] != 0 or profile[-1][0] != 1:
+            raise ValueError("edge_profile must span the whole stroke")
     if preset not in MIX_TOOLS:
         if MIX_FIELDS.intersection(event):
             raise ValueError("mixing parameters on pigment brush")

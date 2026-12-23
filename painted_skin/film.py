@@ -150,7 +150,13 @@ def brush_settings(event, store):
         hardness = event.get("hardness")
         if hardness is None:
             hardness = store.doc(tool)["settings"]["hardness"]["base_value"]
-    settings.append(("硬度", f"{hardness:.0%}"))
+    if "edge_profile" in event:
+        _, h, a = zip(*event["edge_profile"])
+        strength = event.get("opacity", 1)
+        settings[-1] = ("不透明度", f"{min(a)*strength:.0%}–{max(a)*strength:.0%}")
+        settings.append(("硬度", f"{min(h):.0%}–{max(h):.0%}"))
+    else:
+        settings.append(("硬度", f"{hardness:.0%}"))
     return settings
 
 

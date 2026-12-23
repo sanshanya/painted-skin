@@ -75,6 +75,7 @@ class Editor:
         with file.open("rb") as f:
             self.source = f.read(svg.MAX_BYTES + 1)
         self.rig = None
+        self.lines = {}
         self.title = file.stem
         root = svg.tree(self.source)
         if base is not None:
@@ -83,7 +84,7 @@ class Editor:
             self.rig = guides.Rig(self.events, shapes, json.loads(links.read_text(encoding="utf8")))
             self.origins = {uid: item[0] for uid, item in self.rig.links.items()}
         else:
-            self.size, self.events, self.origins = sketch.decode(self.source)
+            self.size, self.events, self.origins, _, _, self.lines = sketch.unpack(self.source)
             root.remove(root.find(svg.NS + "metadata"))
             shapes = svg.geometry(root, self.size)
         self.geometry = shapes
@@ -125,6 +126,16 @@ class Editor:
             plan = series.patch_between(self.events, events)
         return data, events, plan
 
+    def without(self, points, guide):
+        if guide not in self.geometry:
+            raise ValueError("unknown guide")
+        _, events, _ = self.edited(points)
+        with self.sampling.active():
+            _, score, _ = studio.materialize(dict(size=self.size, events=events))
+        primary = self.lines.get(guide, {}).get("primary", guide)
+        kept = [e for e in score if self.origins.get(e["id"]) != primary]
+        return dict(picture=studio.encode(Image.fromarray(self.preview.render(kept))))
+
     def frame(self, points):
         start = perf_counter()
         data, events, plan = self.edited(points)
@@ -140,6 +151,8 @@ class Editor:
                 layer=e["layer"],
                 color=e.get("color"),
                 width=e["diameter_px"],
+                edge=e.get("edge_profile"),
+                opacity=e.get("opacity", 1),
                 index=i,
                 intent=e.get("intent", ""),
                 points=e["control_points"],
@@ -163,6 +176,7 @@ class Editor:
             title=self.title,
             size=self.size,
             standalone=self.rig is None,
+            lines=self.lines,
             shapes=self.shapes,
             frame=self.frame(self.points),
         )
@@ -197,12 +211,18 @@ class Handler(studio.Handler):
             if self.path == "/guides":
                 return self.respond(editor.read_guides(body))
             pts = json.loads(body)
+            if self.path == "/without":
+                return self.respond(editor.without(pts["points"], pts["guide"]))
             if self.path == "/render":
                 return self.respond(editor.frame(pts))
             if self.path == "/archive":
-                _, events, _ = editor.edited(pts)
+                source, events, _ = editor.edited(pts)
                 return self.respond(
-                    studio.archive(dict(size=editor.size, events=events)), "application/zip"
+                    studio.archive(
+                        dict(size=editor.size, events=events),
+                        drawing=source if editor.lines else None,
+                    ),
+                    "application/zip",
                 )
             return self.send_error(404)
         except (

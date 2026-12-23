@@ -186,11 +186,13 @@ def samples():
     return swatches
 
 
-def archive(data):
+def archive(data, *, drawing=None):
     materialize(data)
     buf = io.BytesIO()
     w, h = data["size"]
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as z:
+        if drawing is not None:
+            z.writestr("drawing.svg", drawing)
         z.writestr("canvas.json", json.dumps(dict(format=1, width=w, height=h)))
         z.writestr(
             "events.jsonl",

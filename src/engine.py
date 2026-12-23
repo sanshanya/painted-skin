@@ -69,6 +69,16 @@ class Layer:
         self._export_cache = None
 
 
+def edge_samples(event, opacity):
+    """Evaluate sparse edge controls by travelled distance, independent of replay time."""
+    t, h, a = np.asarray(event["edge_profile"], dtype=float).T
+    xy = np.asarray(event["samples"], dtype=float)[:, :2]
+    lengths = np.r_[0., np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1))]
+    if lengths[-1] > 0:
+        lengths /= lengths[-1]
+    return zip(np.interp(lengths, t, h), np.interp(lengths, t, a) * opacity)
+
+
 class Canvas:
     def __init__(
         self,
@@ -91,6 +101,7 @@ class Canvas:
         # open stroke state used by the streaming replay
         self._mixing: Dict[str, MixingStroke] = {}
         self._active_brush: Dict[str, int] = {}
+        self._edges = {}
 
     # -- layer management -------------------------------------------------
     def _check_layer_id(self, layer_id: str):
@@ -202,6 +213,8 @@ class Canvas:
             raise ValueError(f"stroke {event.get('id')} has no frozen samples")
         lock = bool(layer.alpha_lock) and preset != "eraser"
         brush_doc = self.store.build_brush(preset, event, alpha_lock=lock)
+        if "edge_profile" in event:
+            self._edges[event["id"]] = edge_samples(event, brush_doc["settings"]["opaque"]["base_value"])
         brush = self.adapter.brush_new()
         try:
             self.adapter.brush_load(brush, brush_doc)
@@ -222,6 +235,8 @@ class Canvas:
             self._mixing[event["id"]].sample(self.adapter, layer, x, y, pressure)
             return
         brush = self._active_brush[event["id"]]
+        if event["id"] in self._edges:
+            self.adapter.brush_edge(brush, *next(self._edges[event["id"]]))
         t = float(sample[3])
         dtime = 0.016 if prev_t is None else max((t - prev_t) / 1000.0, 0.001)
         self.adapter.stroke_sample(brush, layer.surface, x, y, pressure, 0.0, 0.0, dtime)
@@ -232,6 +247,7 @@ class Canvas:
             self.stroke_ops += 1
             return
         brush = self._active_brush.pop(event["id"], None)
+        self._edges.pop(event["id"], None)
         if brush is None:
             return
         try:
@@ -394,6 +410,7 @@ class Canvas:
             except Exception:
                 pass
         self._active_brush.clear()
+        self._edges.clear()
         self._mixing.clear()
         for layer in list(self.layers):
             if layer.surface:

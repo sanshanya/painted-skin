@@ -80,6 +80,9 @@ class PaintAdapter:
             ctypes.c_double,
         ]
         lib.adapter_brush_stroke_to.restype = ctypes.c_int
+        if hasattr(lib, "adapter_brush_edge"):
+            lib.adapter_brush_edge.argtypes = [ctypes.c_void_p, ctypes.c_float, ctypes.c_float]
+            lib.adapter_brush_edge.restype = None
         lib.adapter_brush_stroke_time.argtypes = [ctypes.c_void_p]
         lib.adapter_brush_stroke_time.restype = ctypes.c_double
         lib.adapter_surface_begin_atomic.argtypes = [ctypes.c_void_p]
@@ -147,6 +150,11 @@ class PaintAdapter:
 
     def begin_stroke(self, brush_handle: int) -> None:
         self.lib.adapter_brush_begin_stroke(ctypes.c_void_p(brush_handle))
+
+    def brush_edge(self, brush_handle, hardness, opacity):
+        if not hasattr(self.lib, "adapter_brush_edge"):
+            raise AdapterError("Variable edges require rebuilding with scripts/build_adapter.sh")
+        self.lib.adapter_brush_edge(brush_handle, hardness, opacity)
 
     def stroke_sample(
         self,

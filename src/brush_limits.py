@@ -15,6 +15,7 @@ TOOLS = {"pencil", "taper", "flat", "airbrush", "eraser"}
 COMMON = {"id", "layer", "op", "t0_ms"}
 INFO = {"seq", "stage", "group", "parent_version", "intent", "tags", "fit_rule", "guide_id"}
 PAINT = MIX_FIELDS | {
+    "edge_profile",
     "hardness",
     "preset",
     "color",

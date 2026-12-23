@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ps="urn:painted-skin:1" viewBox="0 0 360 160" fill="none" stroke-width="2">
+  <path id="body" d="M32 104 Q172 40 328 84" stroke="#866657"/>
+  <path id="turn" d="M62 107 Q175 64 301 93" stroke="#736191"/>
+  <path id="crest" d="M72 69 Q170 37 274 57" stroke="#D89226"/>
+  <path id="grain" d="M96 85 Q183 59 264 77" stroke="#2D9389"/>
+  <metadata><ps:score>
+{"size":[360,160],
+ "styles":{
+   "warm":[
+     {"suffix":"veil","color":"#FBC18E","opacity":0.58,"diameter_px":24,"hardness":0.32},
+     {"suffix":"facet","color":"#FFF0C2","diameter_px":9,"offset_px":-2,"span":[0.18,0.85]}
+   ]
+ },
+ "events":[
+   {"op":"layer.create","id":"paper","layer":"ink","name":"木片"},
+   {"op":"line","kind":"structure","id":"block","guide":"body","layer":"ink","label":"木片体积",
+    "profile":[[0,0,0.1],[0.22,0,0.89],[0.51,0,1],[0.8,0,0.83],[1,0,0.1]],
+    "passes":[{"suffix":"base","color":"#B67855","diameter_px":76}]},
+   {"op":"layer.update","id":"keep","layer":"ink","alpha_lock":true},
+   {"op":"line","kind":"shadow","id":"shade","guide":"turn","layer":"ink","label":"背光转折",
+    "profile":[[0,0,0.1],[0.48,0,0.92],[1,0,0.1]],
+    "passes":[{"suffix":"soft","color":"#713D38","opacity":0.68,"diameter_px":29,"hardness":0.46}]},
+   {"op":"line","kind":"light","id":"sun","guide":"crest","layer":"ink","label":"上沿受光",
+    "profile":[[0,0,0.09],[0.41,0,0.92],[0.72,0,0.56],[1,0,0.09]],"style":"warm"},
+   {"op":"line","kind":"material","material":"木","id":"fiber","guide":"grain","layer":"ink","label":"木纹",
+    "profile":[[0,0,0.07],[0.54,0,0.77],[1,0,0.07]],
+    "passes":[{"suffix":"dark","color":"#98513A","diameter_px":3},
+              {"suffix":"bright","color":"#E2AB75","diameter_px":2,"offset_px":2,"span":[0.13,1]}]}
+ ]}
+  </ps:score></metadata>
+</svg>

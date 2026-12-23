@@ -1,7 +1,7 @@
 """Transfer selected brush gestures from a rest SVG to edited geometry.
 
 The original score is immutable. Look up gestures by stable ID, compute only
-new XY, and preserve the local project's pressure, time, order and paint.
+new XY and, for paired edges, pressure. Time, order and paint stay local.
 """
 
 import json
@@ -123,12 +123,16 @@ class Rig:
         return merge_positions(current, expected, desired)
 
 
-def stroke_positions(events):
-    return {e["id"]: _xy(e) for e in events if e["op"] == "stroke"}
+def stroke_positions(events, *, pressure_ids=()):
+    return {
+        e["id"]: ([p[:3] for p in e["control_points"]] if e["id"] in pressure_ids else _xy(e))
+        for e in events
+        if e["op"] == "stroke"
+    }
 
 
 def merge_positions(current, expected, desired):
-    """Apply only new XY pairs. Pressure, time, color and stroke order stay local."""
+    """Merge XY, plus pressure only when requested by a paired boundary."""
     if expected.keys() != desired.keys():
         raise ValueError("binding conflict, different stroke IDs")
     lookup = _index(current)
@@ -144,19 +148,23 @@ def merge_positions(current, expected, desired):
         e = lookup.get(uid)
         if not e or e["op"] != "stroke":
             raise ValueError(f"{uid}: binding conflict, stroke removed or replaced")
-        before = _xy(e)
+        n = len(pts[0])
+        before = [p[:n] for p in e["control_points"]]
         if before == pts:
             continue
         if len(before) != len(pts):
             raise ValueError(f"{uid}: binding conflict, different control count")
         controls = []
         for i, (was, want, local) in enumerate(zip(prior, pts, e["control_points"])):
-            if was == want or local[:2] == want:
-                controls.append(local)
-            elif local[:2] == was:
-                controls.append([*want, *local[2:]])
-            else:
-                raise ValueError(f"{uid}[{i}]: binding conflict, control edited independently")
+            control = local.copy()
+            for start, end in [(0, 2), (2, 3)] if n == 3 else [(0, 2)]:
+                a, b, c = was[start:end], want[start:end], local[start:end]
+                if a == b or c == b:
+                    continue
+                if c != a:
+                    raise ValueError(f"{uid}[{i}]: binding conflict, control edited independently")
+                control[start:end] = b
+            controls.append(control)
         updates[uid] = dict(e, control_points=controls)
     result = [updates.get(e["id"], e) for e in current]
     return result, series.patch_between(current, result)

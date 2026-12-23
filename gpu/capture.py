@@ -59,6 +59,8 @@ class RecordingCanvas(Canvas):
     """Submit validated strokes in batches, with the stock stroke lifecycle."""
 
     def draw_stroke(self, event):
+        if "edge_profile" in event:
+            return super().draw_stroke(event)
         samples = np.ascontiguousarray(event["samples"], dtype=np.float64)
         if samples.ndim != 2 or samples.shape[1] != 4:
             raise ValueError("expected four coordinates per sample")

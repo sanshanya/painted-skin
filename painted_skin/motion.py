@@ -43,8 +43,10 @@ class Ribbon:
             if anchor == "center":
                 raise ValueError(f"{guide}: a centre-based ellipse needs a rigid transform")
             start = len(local)
-            for s, n, *_ in stroke["profile"]:
-                local.append((s, 0.0, n) if anchor is None else (anchor, s, n))
+            offsets = stroke.get("along_px")
+            for i, (s, n, *_) in enumerate(stroke["profile"]):
+                along = offsets[i] if offsets is not None else 0.0
+                local.append((s, along, n) if anchor is None else (anchor, s, n))
             self.spans[uid] = slice(start, len(local))
         if not local:
             raise ValueError(f"{guide}: empty binding")

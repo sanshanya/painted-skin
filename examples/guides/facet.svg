@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ps="urn:painted-skin:1" viewBox="0 0 240 120" fill="none" stroke-width="2">
+  <path id="body" d="M22 62 Q120 43 220 59" stroke="#ae6850"/>
+  <path id="crest" d="M40 48 Q120 22 198 40" stroke="#c38719"/>
+  <path id="turn" d="M40 51 Q120 53 198 47" stroke="#b05a46"/>
+  <metadata><ps:score>
+{"size":[240,120],"events":[
+  {"op":"layer.create","id":"start","layer":"paint","name":"受光面"},
+  {"op":"line","id":"form","kind":"structure","guide":"body","layer":"paint","profile":[[0,0,0.24],[0.35,0,0.85],[0.72,0,0.75],[1,0,0.17]],"passes":[{"suffix":"skin","diameter_px":58,"color":"#CD896E"}]},
+  {"op":"line","id":"window","kind":"light","guide":"crest","opposite":"turn","label":"亮面上沿","layer":"paint","material":"皮肤",
+   "profile":[[0,0,1],[0.18,0,1],[0.44,0,1],[0.72,0,1],[1,0,1]],
+   "passes":[
+     {"suffix":"veil","diameter_px":24,"color":"#F4C3A3","hardness":0.3,"opacity":0.52,"profile":[[0,0,1.2],[0.33,0,1.35],[0.66,0,1.35],[1,0,1.2]]},
+     {"suffix":"sun","diameter_px":16,"color":"#FFE1BD","hardness":0.94,
+      "edge_profile":[[0,0.28,0.34],[0.25,0.78,0.92],[0.54,0.97,1],[0.76,0.72,0.86],[1,0.2,0.22]]}]}
+]}
+  </ps:score></metadata>
+</svg>

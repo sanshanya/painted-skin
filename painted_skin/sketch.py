@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 
-from . import project, svg
+from . import linework, project, svg
 from .arc import Arc, check_correspondence
 from .guides import merge_positions, stroke_positions
 
@@ -29,7 +29,19 @@ def _literal(s):
     raise ValueError(f"invalid JSON literal {s}")
 
 
-def _control(arc, values, anchor):
+def attach_stroke(stroke, guide, arc):
+    """Bind an existing stroke without shaving corners or clamping overhanging tips."""
+    if stroke.get("op") != "stroke":
+        raise ValueError("expected a stroke to attach")
+    e = dict(stroke, guide=guide)
+    rows = e.pop("control_points")
+    local = [arc.attach(row[:2]) for row in rows]
+    e["profile"] = [[t, normal, *row[2:]] for (t, _, normal), row in zip(local, rows)]
+    e["along_px"] = [along for _, along, _ in local]
+    return e
+
+
+def _control(arc, values, anchor, along=0):
     if (
         not isinstance(values, list)
         or len(values) not in (3, 4)
@@ -45,19 +57,23 @@ def _control(arc, values, anchor):
         x = shape.cx + c * position - s * offset
         y = shape.cy + s * position + c * offset
     elif anchor is None:
-        x, y = arc.point(position, offset=offset)
+        x, y = arc.point(position, along=along, offset=offset)
     else:
         x, y = arc.point(anchor, along=position, offset=offset)
     return [round(float(x), 3), round(float(y), 3), pressure, *time]
 
 
 def decode(data):
-    size,events,origins,_,_=structure(data)
-    return size,events,origins
+    return unpack(data)[:3]
 
 
 def structure(data):
     """Return the same checked drawing, plus its rest arcs and local profiles."""
+    return unpack(data)[:5]
+
+
+def unpack(data):
+    """Include authoring labels without passing them to the brush adapter."""
     root = svg.tree(data)
     metadata = root.findall(svg.NS + "metadata")
     if len(metadata) != 1:
@@ -77,19 +93,37 @@ def structure(data):
     except RecursionError as exc:
         raise ValueError("brush score nested too deeply") from exc
     root.remove(meta)
-    if not isinstance(score, dict) or set(score) != {"size", "events"}:
+    if not isinstance(score, dict) or set(score) - {"styles"} != {"size", "events"}:
         raise ValueError("expected size and events in ps:score")
     size = project.dimensions(score["size"])
     shapes = svg.geometry(root, size)
     raw = score["events"]
     if not isinstance(raw, list) or not 1 <= len(raw) <= 2048:
         raise ValueError("expected 1 to 2048 events")
+    raw, lines = linework.expand(raw, score.get("styles", {}))
     events, arcs, origins = [], {}, {}
-    for entry in raw:
-        if not isinstance(entry, dict):
-            raise ValueError("expected brush event object")
+    ids = set()
+    for index, entry in enumerate(raw):
         e = dict(entry)
-        if e["op"] == "stroke":
+        if e["id"] in ids:
+            raise ValueError(f"duplicate event ID {e['id']}")
+        ids.add(e["id"])
+        if e["op"] == "freehand":
+            if "control_points" not in e or {"guide", "anchor", "profile", "along_px"} & e.keys():
+                raise ValueError("freehand requires independent brush controls")
+            controls = e["control_points"]
+            if not isinstance(controls, list) or not 2 <= len(controls) <= 24:
+                raise ValueError("freehand requires 2 to 24 controls")
+            for point in controls:
+                if (
+                    not isinstance(point, list)
+                    or len(point) not in (3, 4)
+                    or not all(type(n) in (int, float) and -1e7 <= n <= 1e7 for n in point)
+                    or not 0.001 <= point[2] <= 1
+                ):
+                    raise ValueError("invalid freehand control")
+            e["op"] = "stroke"
+        elif e["op"] == "stroke":
             if "control_points" in e or "guide" not in e or "profile" not in e:
                 raise ValueError("strokes need guide and profile only for geometry")
             uid, name, profile = e["id"], e.pop("guide"), e.pop("profile")
@@ -99,24 +133,49 @@ def structure(data):
                 raise ValueError(f"{uid}: expected 2 to 24 pressure controls")
             if name not in arcs:
                 arcs[name] = Arc(shapes[name])
+            pair = lines.get(name, {}).get("peer")
+            if pair:
+                if (
+                    pair not in shapes
+                    or lines[name]["primary"] != name
+                    or "anchor" in e
+                    or "along_px" in e
+                ):
+                    raise ValueError("invalid paired boundary or conflicting stroke")
+                if pair not in arcs:
+                    arcs[pair] = Arc(shapes[pair])
+                resolved = linework.band_profile(arcs[name], arcs[pair], entry)
+                raw[index] = resolved
+                profile = resolved["profile"]
+                e["along_px"] = resolved["along_px"]
             anchor = e.pop("anchor", None)
             if anchor == "center":
                 if not isinstance(shapes[name], svg.Ellipse):
                     raise ValueError("a center anchor needs an ellipse")
             elif anchor is not None and (type(anchor) not in (float, int) or not 0 <= anchor <= 1):
                 raise ValueError("invalid anchor fraction")
-            controls = [_control(arcs[name], row, anchor) for row in profile]
+            if anchor is not None and "along_px" in e:
+                raise ValueError("along_px is only valid for unanchored controls")
+            along = e.pop("along_px", [0] * len(profile))
+            if (
+                not isinstance(along, list)
+                or len(along) != len(profile)
+                or any(type(n) not in (int, float) or not -1024 <= n <= 1024 for n in along)
+            ):
+                raise ValueError(f"{uid}: expected one bounded tangent offset per control")
+            controls = [_control(arcs[name], row, anchor, dx) for row, dx in zip(profile, along)]
+            e["control_points"] = controls
+            origins[uid] = name
+        if e["op"] == "stroke":
             if any(len(row) != len(controls[0]) for row in controls):
                 raise ValueError("mixed implicit and explicit times")
             if sum(math.dist(a[:2], b[:2]) for a, b in zip(controls, controls[1:])) > 180000:
                 raise ValueError("gesture too long")
-            e["control_points"] = controls
-            origins[uid] = name
         events.append(e)
     if arcs.keys() != shapes.keys():
         raise ValueError("unpainted guide in sketch")
-    profiles={entry["id"]:entry for entry in raw if entry["op"]=="stroke"}
-    return size, events, origins, arcs, profiles
+    profiles = {entry["id"]: entry for entry in raw if entry["op"] == "stroke"}
+    return size, events, origins, arcs, profiles, lines
 
 
 def _read(file):
@@ -158,7 +217,7 @@ def compile_file(file, destination, *, guides=None, onto=None, previous=None):
         raise ValueError("--previous requires --onto")
     source = _read(file)
     data = source if guides is None else with_guides(source, _read(guides))
-    size, events, origins = decode(data)
+    size, events, origins, _, _, lines = unpack(data)
     plan = []
     if onto is not None:
         # Compare both placements against the same pressure profiles. Reprojecting
@@ -168,15 +227,21 @@ def compile_file(file, destination, *, guides=None, onto=None, previous=None):
         current_size, current = project.load(onto)
         if current_size != size:
             raise ValueError("different canvas sizes")
+        coupled = {uid for uid, name in origins.items() if "peer" in lines.get(name, {})}
         events, plan = merge_positions(
-            current, stroke_positions(expected), stroke_positions(events)
+            current,
+            stroke_positions(expected, pressure_ids=coupled),
+            stroke_positions(events, pressure_ids=coupled),
         )
         origins = {
             e["id"]: origins[e["id"]] for e in events if e["op"] == "stroke" and e["id"] in origins
         }
     _, _, stats = project.compile_score(events, size)
     summary = dict(
-        guides=len(set(origins.values())),
+        guides=len(
+            set(origins.values())
+            | {lines[n]["peer"] for n in origins.values() if "peer" in lines.get(n, {})}
+        ),
         strokes=stats["strokes"],
         controls=stats["controls"],
         source_sha256=hashlib.sha256(data).hexdigest(),
@@ -187,7 +252,7 @@ def compile_file(file, destination, *, guides=None, onto=None, previous=None):
     with TemporaryDirectory(dir=destination.parent) as tmp:
         directory = Path(tmp) / "result"
         project.save(directory, size, events)
-        project.write_json(directory / "sketch.json", dict(**summary, origins=origins))
+        project.write_json(directory / "sketch.json", dict(**summary, origins=origins, lines=lines))
         (directory / "guides.svg").write_bytes(geometry_only(data))
         if onto is not None:
             project.write_json(
@@ -196,7 +261,7 @@ def compile_file(file, destination, *, guides=None, onto=None, previous=None):
             )
             if plan:
                 project.write_json(directory / "plan.json", plan)
-        elif guides is not None:
+        elif guides is not None or lines:
             (directory / "drawing.svg").write_bytes(data)
         directory.rename(destination)
     return summary

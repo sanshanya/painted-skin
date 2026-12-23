@@ -39,7 +39,10 @@
   <aside>
     <section>
       <div class="line"><h2>引导线</h2><span id="total"></span></div>
+      <select id="kind" hidden aria-label="按线稿用途筛选"></select>
       <div id="rails"></div>
+      <p id="legend" hidden></p>
+      <button id="without" aria-pressed="false" disabled>暂时撤掉这条线的笔画</button>
       <div class="line"><strong id="part">选择控制点</strong><code id="index"></code>
         <div class="nav"><button id="prev" aria-label="上一个控制点">‹</button><button id="next" aria-label="下一个控制点">›</button></div>
       </div>
@@ -52,6 +55,10 @@
       <div class="row"><div id="swatch"></div><span id="brush"></span><div class="spacer"></div><code id="width"></code></div>
       <div class="line dim"><span>落笔压力</span><span id="pressure"></span></div>
       <svg id="graph" viewBox="0 0 252 50" aria-label="笔触控制点的压力变化"></svg>
+      <div id="edge-panel" hidden>
+        <div class="line dim"><span style="color:#84d8ff" id="edge-hard"></span><span style="color:#ffc197" id="edge-alpha"></span></div>
+        <svg id="edge-graph" viewBox="0 0 252 50" aria-label="按行笔距离显示硬度和不透明度"></svg>
+      </div>
       <p id="reason"></p>
       <button id="trace" aria-pressed="false">查看这笔的控制点</button>
     </section>

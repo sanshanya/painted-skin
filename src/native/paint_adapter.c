@@ -187,6 +187,14 @@ void adapter_brush_begin_stroke(void *brush) {
     mypaint_brush_new_stroke(b);
 }
 
+/* Vary two ordinary settings on the active brush, preserving dab spacing,
+ * accumulated travel, pressure dynamics and the current atomic stroke. */
+void adapter_brush_edge(void *brush, float hardness, float opacity) {
+    if (!brush || !(hardness >= 0 && hardness <= 1 && opacity >= 0 && opacity <= 1)) return;
+    mypaint_brush_set_base_value(brush, MYPAINT_BRUSH_SETTING_HARDNESS, hardness);
+    mypaint_brush_set_base_value(brush, MYPAINT_BRUSH_SETTING_OPAQUE, opacity);
+}
+
 int adapter_brush_stroke_to(void *brush, void *surface,
                             float x, float y, float pressure,
                             float xtilt, float ytilt, double dtime) {

@@ -13,6 +13,8 @@ const state={base:null,frame:null,initial:null,points:null,active:"",selected:0,
              trace:false,compare:false,busy:true,undo:[],redo:[],drag:null};
 const active=()=>state.base.shapes[state.active];
 const values=()=>state.points[state.active];
+const categories={structure:["结构","#9fe3bd"],light:["亮面","#ffe152"],shadow:["阴影","#a1c2ff"],material:["材质","#ff9f88"]};
+const info=name=>Object.hasOwn(state.base.lines,name)?state.base.lines[name]:{kind:"structure",label:name};
 const round=x=>Math.round(x*1000)/1000;
 
 async function post(route,points){
@@ -28,6 +30,9 @@ function message(s,bad=false){
 }
 function lock(flag){
   state.busy=flag;
+  $("kind").disabled=flag||state.compare;
+  $("without").disabled=flag||(state.compare&&!state.without);
+  $("compare").disabled=flag||!!state.without;
   for(const name of ["save","archive","reset","undo","redo","plan"])$(name).disabled=flag;
   if(!flag){
     $("undo").disabled=!state.undo.length;
@@ -62,9 +67,23 @@ function plotInfo(){
   const points=ps.map((v,i)=>[7+238*i/(ps.length-1),44-38*v]);
   vector("polyline",{points:points.join(" "),fill:"none",stroke:"#ffe152","stroke-width":1.8},plot);
   for(const [cx,cy] of points)vector("circle",{cx,cy,r:2.5,fill:"#ffe152"},plot);
+  $("edge-panel").hidden=!e.edge;
+  if(e.edge){
+    const chart=$("edge-graph");
+    chart.replaceChildren();
+    for(const y of [6,25,44])vector("path",{d:"M0 "+y+"H252",stroke:"#34404b"},chart);
+    for(const [i,id,name,scale,color] of [[1,"edge-hard","硬度",1,"#84d8ff"],[2,"edge-alpha","不透明度",e.opacity,"#ffc197"]]){
+      const values=e.edge.map(row=>row[i]*scale);
+      const pct=v=>Math.round(v*100)+"%";
+      text(id,name+" "+pct(Math.min(...values))+"–"+pct(Math.max(...values)));
+      const pts=e.edge.map(([t],j)=>[7+238*t,44-38*values[j]]);
+      vector("polyline",{points:pts.join(" "),fill:"none",stroke:color,"stroke-width":1.9},chart);
+      for(const [cx,cy] of pts)vector("circle",{cx,cy,r:2,fill:color},chart);
+    }
+  }
 }
 function strokes(){
-  const items=state.frame.detail.filter(s=>s.guide===state.active);
+  const items=state.frame.detail.filter(s=>s.guide===(info(state.active).primary||state.active));
   const keep=$("id").value;
   $("id").replaceChildren(...items.map(e=>new Option("#"+e.index+"   "+e.id,e.id)));
   if(items.some(s=>s.id===keep))$("id").value=keep;
@@ -135,7 +154,7 @@ function view(){
   let [w,h]=state.base.size;
   let box=[0,0,w,h];
   if(state.zoom){
-    const pts=state.frame.detail.filter(e=>e.guide===state.active).flatMap(e=>e.points);
+    const pts=state.frame.detail.filter(e=>e.guide===(info(state.active).primary||state.active)).flatMap(e=>e.points);
     const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
     const pad=Math.max((Math.max(...xs)-Math.min(...xs))*.15,35);
     const a=Math.max(0,Math.min(...xs)-pad),b=Math.max(0,Math.min(...ys)-pad);
@@ -158,7 +177,13 @@ function draw(){
   }
   if(!state.show)return;
   const shape=active(),pts=values();
-  const st={"stroke-width":2*r,fill:"none",stroke:"#ffe152"};
+  const st={"stroke-width":2*r,fill:"none",stroke:categories[info(state.active).kind][1]};
+  const peer=info(state.active).peer;
+  if(peer){
+    const d=pathData(state.base.shapes[peer],state.points[peer]);
+    vector("path",{...st,d,stroke:"#303238","stroke-width":3*r});
+    vector("path",{...st,d,"stroke-dasharray":5*r+" "+3*r});
+  }
   const line=(a,b)=>vector("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"#ffffed","stroke-dasharray":4*r+" "+3*r,"stroke-width":1.3*r});
   function dot(p,i,end,axis){
     const chosen=i===state.selected;
@@ -190,13 +215,16 @@ function draw(){
 }
 function display(){
   const f=state.frame;
-  $("paint").setAttribute("href",state.compare?state.base.frame.picture:f.picture);
+  $("paint").setAttribute("href",state.without||(state.compare?state.base.frame.picture:f.picture));
   const summary=f.layers.reused?"重画 "+f.layers.replayed+" 层，沿用 "+f.layers.reused+" 层":"从空白重放";
   message(state.compare?"原始画稿，关闭对照后可继续编辑":summary+(f.plan.length?" · 改动 "+f.plan.length+" 笔":" · 保持原稿"));
   text("elapsed",f.strokes+" 笔  ·  "+f.ms+" ms");
   text("total",Object.keys(state.points).length+" 条");
-  for(const btn of $("rails").children)btn.setAttribute("aria-pressed",String(btn.textContent===state.active));
-  for(const [id,val] of [["compare",state.compare],["zoom",state.zoom],["toggle",state.show],["trace",state.trace]])pressed(id,val);
+  const meta=info(state.active);
+  text("legend",[categories[meta.kind][0],meta.material,meta.peer?state.active+" ↔ "+meta.peer:state.active].filter(Boolean).join(" / "));
+  if(state.without)message("仅预览 · 已撤掉「"+meta.label+"」关联笔画");
+  for(const btn of $("rails").children)btn.setAttribute("aria-pressed",String(btn.dataset.name===state.active));
+  for(const [id,val] of [["compare",state.compare&&!state.without],["without",!!state.without],["zoom",state.zoom],["toggle",state.show],["trace",state.trace]])pressed(id,val);
   view();fields();strokes();draw();
 }
 async function commit(before,op="edit"){
@@ -218,7 +246,7 @@ async function commit(before,op="edit"){
   }finally{lock(false)}
 }
 function switchGuide(name){
-  if(state.drag||state.busy)return;
+  if(state.drag||state.busy||state.compare)return;
   state.active=name;
   state.selected=active().kind==="path"&&active().degrees[0]>1?1:0;
   state.show=true;state.trace=false;
@@ -280,6 +308,17 @@ $("toggle").onclick=()=>{if(!state.busy&&!state.drag){state.show=!state.show;dis
 $("zoom").onclick=()=>{if(!state.busy&&!state.drag){state.zoom=!state.zoom;display()}};
 $("trace").onclick=()=>{if(!state.busy&&!state.drag){state.trace=!state.trace;display()}};
 $("compare").onclick=()=>compare(!state.compare);
+$("without").onclick=async()=>{
+  if(state.busy||state.drag)return;
+  if(state.without){state.without=null;compare(false);return}
+  lock(true);
+  try{
+    state.without=(await post("without",{points:state.points,guide:state.active})).picture;
+    state.compare=true;
+    display();
+  }catch(e){message(e.message,true)}
+  finally{lock(false)}
+};
 $("id").onchange=()=>{plotInfo();draw()};
 $("save").onclick=()=>{if(!state.drag)download("drawing.svg",state.frame.source,"image/svg+xml")};
 $("export-lines").onclick=()=>{if(!state.drag)download("guides.svg",state.frame.guides,"image/svg+xml")};
@@ -317,10 +356,28 @@ async function start(){
   text("name",data.title+"  /  "+w+" × "+h);
   text("mode","线稿只含引导线。请保留 ID、方向和控制点数量。"+(data.standalone?"「保存 SVG」可同时保存笔画。":"完整重放请导出画稿 ZIP。"));
   const names=Object.keys(data.shapes);
+  const typed=Object.keys(data.lines).length>0;
+  $("kind").hidden=$("legend").hidden=!typed;
+  $("kind").add(new Option("全部引导线",""));
+  for(const [kind,[label]] of Object.entries(categories)){
+    const count=names.filter(n=>info(n).kind===kind).length;
+    if(count)$("kind").add(new Option(label+" · "+count,kind));
+  }
   for(const name of names){
-    const btn=document.createElement("button");btn.textContent=name;
+    const meta=info(name);
+    const btn=document.createElement("button");btn.textContent=meta.label;
+    btn.dataset.name=name;btn.title=name;
+    if(typed){
+      btn.dataset.kind=meta.kind;
+      btn.style.setProperty("--kind",categories[meta.kind][1]);
+    }
     btn.onclick=()=>switchGuide(name);$("rails").append(btn);
   }
+  $("kind").onchange=()=>{
+    const kind=$("kind").value;
+    for(const btn of $("rails").children)btn.hidden=!!kind&&btn.dataset.kind!==kind;
+    if(kind&&info(state.active).kind!==kind)switchGuide(names.find(n=>info(n).kind===kind));
+  };
   lock(false);switchGuide(names.find(n=>data.shapes[n].degrees?.some(k=>k>1))||names[0]);
 }
 start().catch(e=>message(e.message,true));
