@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>守岸人 · 转头对照 ｜ 画皮</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0e131c;
+        --panel: #171f2c;
+        --rule: #303b4b;
+        --paper: #edf1f9;
+        --muted: #abb8cc;
+        --a: #ffdf63;
+        --b: #81e2d6;
+        --ink: #101722;
+        --mono: 'SF Mono', Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--paper);
+        font:
+          15px/1.6 'PingFang SC',
+          'Microsoft YaHei',
+          system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        width: min(100% - 52px, 1510px);
+        margin: auto;
+        padding-bottom: 30px;
+      }
+      button,
+      a,
+      select {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      select,
+      .link {
+        cursor: pointer;
+        white-space: nowrap;
+        border: 1px solid var(--rule);
+        background: #1c2636;
+        color: var(--paper);
+        border-radius: 5px;
+        padding: 7px 13px;
+        line-height: 1.4;
+        text-decoration: none;
+      }
+      button:hover,
+      .link:hover {
+        background: #293548;
+        border-color: #6a798e;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button[aria-pressed='true'],
+      button.primary {
+        color: var(--ink);
+        background: var(--a);
+        border-color: var(--a);
+        font-weight: 650;
+      }
+      :focus-visible {
+        outline: 3px solid var(--b);
+        outline-offset: 4px;
+      }
+      input[type='range'] {
+        accent-color: var(--a);
+        width: 100%;
+        cursor: pointer;
+        min-width: 0;
+        margin: 0;
+      }
+      a {
+        color: var(--b);
+        text-underline-offset: 5px;
+      }
+      a:hover {
+        color: white;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      table {
+        margin: 0;
+      }
+      h1 {
+        font-size: 22px;
+        letter-spacing: 0.035em;
+        font-weight: 620;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      h3 {
+        font-size: 17px;
+      }
+      .mono,
+      output,
+      td,
+      .digit {
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+      small,
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .a {
+        color: var(--a);
+      }
+      .b {
+        color: var(--b);
+      }
+      .row,
+      .group,
+      .bar,
+      header,
+      nav,
+      .split,
+      .tags {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .group {
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+      .split,
+      header,
+      .tags {
+        justify-content: space-between;
+      }
+      header {
+        min-height: 78px;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 13px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .badge {
+        background: var(--a);
+        color: var(--ink);
+        display: inline-block;
+        transform: skew(-9deg);
+        padding: 2px 12px;
+      }
+      .badge b {
+        display: inline-block;
+        transform: skew(9deg);
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.45;
+        letter-spacing: 0.13em;
+      }
+      header .mono {
+        font-size: 12px;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+      nav {
+        border-block: 1px solid var(--rule);
+        gap: 22px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 0 2px;
+        margin-bottom: 18px;
+      }
+      nav button,
+      nav button:hover,
+      nav button[aria-pressed='true'] {
+        font-size: 16px;
+        background: none;
+        position: relative;
+        padding: 13px 1px;
+        border: 0;
+        border-radius: 0;
+        color: var(--muted);
+        flex: 0 0 auto;
+      }
+      nav button[aria-pressed='true'] {
+        color: var(--a);
+        box-shadow: inset 0 -3px var(--a);
+      }
+      nav button:hover {
+        color: white;
+      }
+      nav button:focus-visible {
+        outline-offset: -3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .stack,
+      .rail {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+        min-width: 0;
+      }
+      .panel,
+      .deck {
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        overflow: hidden;
+        min-width: 0;
+      }
+      .panel {
+        padding: 19px;
+      }
+      .panel > * + *,
+      .section > * + * {
+        margin-top: 12px;
+      }
+      video {
+        background: #080d14;
+        width: 100%;
+        display: block;
+        height: min(65svh, 842px);
+        object-fit: contain;
+      }
+      #frameShell {
+        background: #080d14;
+      }
+      #viewer {
+        position: relative;
+      }
+      #lens {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        gap: 4px;
+        background: #080d14;
+        cursor: pointer;
+      }
+      #lens figure {
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      #lens figcaption {
+        font-weight: 650;
+        text-align: center;
+        padding-block: 7px;
+        background: #182230;
+      }
+      #lens canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        min-height: 0;
+      }
+      #lens.single #lensB,
+      #lens.single figcaption {
+        display: none;
+      }
+      #lens.single figure {
+        grid-template-rows: minmax(0, 1fr);
+      }
+      #viewer.mask {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 958 / 960;
+        width: min(100%, 62svh, 842px);
+        margin: auto;
+      }
+      /* One synchronized encoded pair. Reveal exactly one native pane at a time. */
+      #viewer.mask video {
+        position: absolute;
+        top: -7.5%;
+        left: 0;
+        width: calc(100% * 1920 / 958);
+        height: 112.5%;
+        min-height: 0;
+        max-height: none;
+        object-fit: fill;
+      }
+      #viewer.mask.second video {
+        left: auto;
+        right: 0;
+      }
+      #viewer.mask.waiting video {
+        opacity: 0;
+      }
+      #viewer.mask:not(.second) #stillB,
+      #viewer.mask.second #stillA {
+        visibility: hidden;
+      }
+      #trial {
+        justify-content: center;
+        padding: 10px;
+        gap: 8px;
+      }
+      #trial button {
+        padding: 6px 12px;
+      }
+      #trial select {
+        font-size: 14px;
+        max-width: 100%;
+      }
+      #assumption {
+        width: 100%;
+      }
+      #variants {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .bar {
+        padding: 13px 17px;
+        background: #182230;
+        gap: 15px;
+      }
+      .bar .timeline {
+        flex: 1;
+        min-width: 115px;
+      }
+      .bar .mono {
+        font-size: 13px;
+      }
+      .bar output {
+        white-space: nowrap;
+        color: var(--a);
+        min-width: 84px;
+        text-align: center;
+      }
+      .seek {
+        height: 30px;
+        display: flex;
+        align-items: center;
+      }
+      .hint {
+        padding: 2px 1px;
+        line-height: 1.65;
+        color: #b9c5d8;
+        font-size: 14px;
+      }
+      .between {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 326px;
+        gap: 16px;
+        align-items: start;
+      }
+      #angles {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      #marks {
+        display: flex;
+        flex: 1;
+        justify-content: space-between;
+        gap: 5px;
+      }
+      #marks button {
+        font-family: var(--mono);
+        font-size: 14px;
+        min-width: 48px;
+        padding: 7px 10px;
+        flex: 1;
+      }
+      #angleText {
+        color: var(--a);
+        min-width: 119px;
+        text-align: right;
+        font-size: 14px;
+      }
+      .tags {
+        font-size: 14px;
+        background: #182230;
+        min-height: 42px;
+        padding: 7px 14px;
+        font-weight: 650;
+      }
+      #mat,
+      #scene {
+        height: clamp(350px, calc(100svh - 310px), 900px);
+        display: grid;
+        place-items: center;
+        background: #090f18;
+        overflow: hidden;
+      }
+      #compare {
+        position: relative;
+        overflow: hidden;
+        user-select: none;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      #compare:focus-visible {
+        outline-offset: -3px;
+      }
+      .pane,
+      .pane img {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        -webkit-user-drag: none;
+        max-width: none;
+      }
+      .pane {
+        overflow: hidden;
+      }
+      #rightImage {
+        clip-path: inset(0 0 0 var(--pos, 50%));
+      }
+      #divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--pos, 50%);
+        width: 2px;
+        background: white;
+        transform: translateX(-1px);
+        box-shadow: 0 0 3px #08142680;
+      }
+      #divider span {
+        position: absolute;
+        top: 12%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: grid;
+        place-items: center;
+        width: 31px;
+        height: 31px;
+        color: #101924;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 10px #09162b44;
+        font: 700 17px var(--mono);
+      }
+      #divide {
+        flex: 1;
+      }
+      .wide button {
+        flex: 1;
+      }
+      .readout {
+        padding: 12px 0;
+        display: grid;
+        gap: 9px;
+        border-block: 1px solid var(--rule);
+      }
+      .readout output {
+        font-size: 15px;
+      }
+      .control-label {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      #eyes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      #crossings {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        text-align: center;
+        gap: 9px;
+      }
+      #crossings button {
+        display: block;
+        padding: 0 0 7px;
+        overflow: hidden;
+        font-size: clamp(12px, 1.2vw, 16px);
+      }
+      #crossings img {
+        margin-bottom: 7px;
+      }
+      @media (max-width: 680px) {
+        #lens:not(.single) {
+          grid-auto-flow: row;
+          grid-template-rows: repeat(2, minmax(0, 1fr));
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #lens figcaption {
+          padding-block: 3px;
+          font-size: 13px;
+        }
+        #viewer.pair-detail video {
+          height: min(63svh, 155vw);
+        }
+        #videoBar button,
+        #videoBar select {
+          padding-inline: 6px;
+        }
+        #scope span {
+          display: none;
+        }
+        #crossings {
+          grid-template-columns: 1fr 1fr;
+        }
+        #crossings figure {
+          display: none;
+        }
+      }
+      .eye img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 276 / 191;
+        background: #101722;
+      }
+      .value {
+        font: 600 24px var(--mono);
+      }
+      .eye .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+        padding: 14px;
+        flex-wrap: wrap;
+      }
+      #graph {
+        display: block;
+        width: 100%;
+        max-height: 240px;
+        overflow: visible;
+      }
+      #scene {
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        background-color: #111925;
+        background-image: radial-gradient(#405065 0.7px, transparent 1px);
+        background-size: 18px 18px;
+      }
+      #surface {
+        display: block;
+        min-width: 0;
+        min-height: 0;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+        object-fit: contain;
+      }
+      #surface:active {
+        cursor: grabbing;
+      }
+      #camera {
+        flex: 1 1 70px;
+      }
+      .key {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 100%;
+        background: currentColor;
+        margin-right: 5px;
+      }
+      #findings {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      #findings h2 {
+        font-size: 20px;
+      }
+      #findings p,
+      .copy {
+        color: #c6d0e0;
+        line-height: 1.8;
+      }
+      .table {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--rule);
+        text-align: right;
+        padding: 8px 6px;
+      }
+      th {
+        font-weight: 550;
+        color: var(--muted);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      #notice {
+        color: #ffbf9e;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      #frameShell:fullscreen {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        background: #070a10;
+      }
+      #frameShell:fullscreen #viewer:not(.mask) {
+        flex: 1;
+        min-height: 0;
+      }
+      #frameShell:fullscreen #viewer:not(.mask) video {
+        height: 100%;
+        max-height: 100%;
+      }
+      #frameShell:fullscreen #viewer.mask {
+        width: min(100%, calc(100svh - 160px));
+      }
+      @media (max-width: 990px) {
+        main {
+          width: calc(100% - 26px);
+        }
+        .cols {
+          grid-template-columns: 1fr;
+        }
+        .rail {
+          grid-template-columns: 1fr 1fr;
+        }
+        header .mono {
+          display: none;
+        }
+        #mat,
+        #scene {
+          height: min(67svh, 750px);
+        }
+        nav {
+          gap: 18px;
+        }
+        #findings {
+          grid-template-columns: 1fr;
+        }
+        #angleText {
+          display: none;
+        }
+        video {
+          height: auto;
+          max-height: 70svh;
+          min-height: 29svh;
+        }
+      }
+      @media (max-width: 680px) {
+        main {
+          width: calc(100% - 20px);
+        }
+        body {
+          font-size: 14px;
+        }
+        header {
+          min-height: 64px;
+          padding: 12px 2px;
+        }
+        h1,
+        .badge b {
+          font-size: 18px;
+        }
+        .brand {
+          gap: 11px;
+        }
+        nav {
+          gap: clamp(6px, calc((100vw - 310px) / 4), 17px);
+          margin-bottom: 12px;
+        }
+        nav button,
+        nav button[aria-pressed='true'],
+        nav button:hover {
+          font-size: 14px;
+          padding: 10px 0;
+        }
+        button,
+        select,
+        .link {
+          font-size: 14px;
+          padding: 7px 10px;
+        }
+        .group {
+          gap: 5px;
+        }
+        #trial {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
+        }
+        #trial select {
+          grid-column: 1/-1;
+          text-align: center;
+          text-align-last: center;
+        }
+        #trial button {
+          padding-inline: 4px;
+        }
+        #movieMode {
+          display: grid;
+          width: 100%;
+          grid-template-columns: 1.15fr 1fr 1.15fr 1fr;
+        }
+        #movieMode button {
+          padding-inline: 2px;
+          font-size: clamp(11px, 3.48vw, 14px);
+        }
+        .rail {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 14px;
+        }
+        #angles {
+          margin-bottom: 12px;
+        }
+        #marks {
+          gap: 3px;
+        }
+        #marks button {
+          font-size: 12px;
+          min-width: 0;
+          padding: 8px 1px;
+        }
+        #angles small {
+          display: none;
+        }
+        .bar {
+          flex-wrap: wrap;
+          gap: 8px;
+          padding: 10px;
+        }
+        .bar .timeline {
+          flex: 1 1 100%;
+          order: -1;
+        }
+        .bar .mono {
+          font-size: 12px;
+        }
+        .bar output {
+          min-width: auto;
+          margin-left: auto;
+        }
+        #elapsed {
+          display: none;
+        }
+        #mat,
+        #scene {
+          height: min(52svh, 110vw);
+        }
+        #eyes {
+          gap: 8px;
+        }
+        .tags {
+          padding: 6px 10px;
+          font-size: 13px;
+        }
+        .eye .foot {
+          padding: 8px;
+          gap: 4px;
+        }
+        .value {
+          font-size: 20px;
+        }
+        .tags small {
+          display: none;
+        }
+        .hint {
+          font-size: 13px;
+        }
+        #graph {
+          min-height: 110px;
+        }
+        #graph text {
+          font-size: 17px;
+        }
+        .eye .foot small {
+          font-size: 11px;
+        }
+        #findings h2 {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span class="badge"><b>画皮</b></span>
+          <h1>守岸人 · 转头对照</h1>
+        </div>
+        <span class="mono">3,696 笔　/　65 层　/　1,727 × 2,428</span>
+      </header>
+      <nav aria-label="查看方式">
+        <button data-page="play">同步转头</button>
+        <button data-page="wipe">拖动对比</button>
+        <button data-page="eye">拨开发束</button>
+        <button data-page="model">白模剖面</button>
+        <button data-page="findings">测量结果</button>
+      </nav>
+      <div id="angles" hidden>
+        <small>向画面左侧</small>
+        <div id="marks" aria-label="相对起始画稿的转角"></div>
+        <small>向画面右侧</small>
+        <span id="angleText"></span>
+      </div>
+      <section id="play" class="stack" hidden>
+        <div id="frameShell" class="deck">
+          <div id="viewer">
+            <video
+              id="film"
+              muted
+              playsinline
+              loop
+              preload="metadata"
+              poster="preview.png"
+              aria-label="同步转头动画"
+            ></video>
+            <div id="stillA" hidden class="pane"><img alt="无损定格" draggable="false" /></div>
+            <div id="stillB" hidden class="pane"><img alt="无损定格" draggable="false" /></div>
+            <div id="lens" hidden>
+              <figure>
+                <figcaption class="a">A　纯二维</figcaption>
+                <canvas width="276" height="191" aria-label="眼睛与发梢"></canvas>
+              </figure>
+              <figure id="lensB">
+                <figcaption class="b">B　局部白模</figcaption>
+                <canvas width="276" height="191" aria-label="白模版眼睛与发梢"></canvas>
+              </figure>
+            </div>
+          </div>
+          <div class="group" id="trial" hidden>
+            <select id="trialAngle" aria-label="连续播放或选择无损定格">
+              <option value="live">连续转头</option>
+            </select>
+            <button data-choice="0">第一版</button>
+            <button data-choice="1">第二版</button>
+            <button id="reveal">揭晓</button>
+          </div>
+          <div id="videoBar" class="bar">
+            <button id="pause" class="primary">播放</button>
+            <select id="speed" aria-label="播放速度">
+              <option value=".25">0.25 ×</option>
+              <option value=".5">0.5 ×</option>
+              <option value="1" selected>1.0 ×</option>
+              <option value="1.5">1.5 ×</option>
+            </select>
+            <div class="timeline">
+              <input id="progress" type="range" aria-label="动画进度" min="0" max="479" value="0" />
+            </div>
+            <span class="mono" id="elapsed"></span>
+            <output id="where"></output>
+            <button id="scope" aria-pressed="false" aria-label="放大画面左眼与发梢">
+              眼部<span>特写</span>
+            </button>
+            <button id="fullscreen">全屏</button>
+          </div>
+        </div>
+        <div class="between">
+          <div class="group" id="movieMode">
+            <button data-movie="pair">双画面对照</button>
+            <button data-movie="blind">盲看切换</button>
+            <button data-movie="solo">白模版全幅</button>
+            <button data-movie="swing" id="swing" hidden>发梢回摆</button>
+          </div>
+          <div class="group">
+            <button id="jump">看最近的无损姿态</button>
+            <a class="link" href="turn.mp4" download id="getMovie">下载视频</a>
+          </div>
+        </div>
+        <p class="hint" id="screenNotes">
+          留意画面左眼。转向右侧时，发束先越过睫毛，再挡住反光。左右两版共用转角、光向和原笔序。空格可暂停，方向键可逐帧查看。
+        </p>
+        <div id="notice" hidden>浏览器未能播放本地 MP4。可直接下载视频，或在“拖动对比”查看无损全幅。</div>
+        <div class="panel" id="returnPass" hidden>
+          <h3>同一个角度，发梢落在哪里？</h3>
+          <p class="note" id="lagNote"></p>
+          <div class="eye" id="crossings">
+            <button data-frame="0"><img alt="转向画面右侧时经过起点" />向右经过 0°</button>
+            <figure>
+              <img alt="原画稿发梢" />
+              <figcaption>起始稿 · 发束静止</figcaption>
+            </figure>
+            <button data-frame="120"><img alt="转向画面左侧时经过起点" />向左经过 0°</button>
+          </div>
+        </div>
+      </section>
+      <section id="wipe" class="cols" hidden>
+        <div class="deck">
+          <div class="tags">
+            <span class="a" id="leftTag">A　纯二维</span>
+            <small>沿白线拖动</small>
+            <span class="b">B　局部白模</span>
+          </div>
+          <div id="mat">
+            <div
+              id="compare"
+              tabindex="0"
+              role="slider"
+              aria-label="左右画面分界"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div id="leftImage" class="pane"><img alt="左图" draggable="false" /></div>
+              <div id="rightImage" class="pane"><img alt="右图" draggable="false" /></div>
+              <div id="divider"><span>‹›</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <button data-cut="100" id="allLeft">只看 A</button>
+            <input id="divide" type="range" min="0" max="100" value="50" aria-label="分界线位置" />
+            <button data-cut="0">只看 B</button>
+            <button data-cut="50">居中</button>
+          </div>
+        </div>
+        <aside class="rail">
+          <div class="panel">
+            <h3>观察位置</h3>
+            <div class="group wide" id="crops">
+              <button data-crop="head">头部</button>
+              <button data-crop="glint">眼睛</button>
+              <button data-crop="shadow">脸颊</button>
+              <button data-crop="full">全幅</button>
+            </div>
+            <p class="note">两侧使用同一画布坐标。选右转 9°，把白线慢慢拖过画面左眼。</p>
+            <div class="readout" id="readout"></div>
+            <div class="group wide">
+              <a class="link" id="getA" href="#" download>下载 A</a>
+              <a class="link" id="getB" href="#" download>下载 B</a>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>三张关键稿够用吗？</h3>
+            <p class="note">
+              只留白模的左转、起始、右转三稿，用二维笔画补出中间角度。原位和两个端点完全相同，另测六个中间角度。
+            </p>
+            <button id="bake">把左图换成三稿插值</button>
+            <p class="note" id="bakeNote"></p>
+          </div>
+        </aside>
+      </section>
+      <section id="eye" class="cols" hidden>
+        <div class="stack">
+          <div id="eyes">
+            <div class="deck eye">
+              <div class="tags">
+                <span class="a">A　纯二维</span>
+                <small>画面左眼</small>
+              </div>
+              <img id="flatEye" alt="纯二维眼部" />
+              <div class="foot">
+                <span id="va" class="a value"></span>
+                <small id="ca"></small>
+              </div>
+            </div>
+            <div class="deck eye">
+              <div class="tags">
+                <span class="b">B　局部白模</span>
+                <small>画面左眼</small>
+              </div>
+              <img id="volumeEye" alt="局部白模眼部" />
+              <div class="foot">
+                <span id="vb" class="b value"></span>
+                <small id="cb"></small>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="between">
+              <h3 id="graphTitle">成画里还剩多少眼神光</h3>
+              <small id="graphLegend">与同角度拨开发束后的结果相比</small>
+            </div>
+            <svg id="graph" viewBox="0 0 720 215" role="img" aria-label="九个姿态的眼神光保留量"></svg>
+            <p id="curveNote" class="note" hidden>
+              圆点取自九个全幅姿态。曲线单独重放眼色、睫毛、投影和发束四层，覆盖 241 个采样角度。
+            </p>
+            <p id="stripNote" class="note" hidden></p>
+          </div>
+        </div>
+        <aside class="rail">
+          <div class="panel">
+            <h3>逐层检查</h3>
+            <div class="group wide" id="variants">
+              <button data-pass="covered">成画</button>
+              <button data-pass="revealed">拨开发束</button>
+              <button data-pass="omitted">撤下高光</button>
+              <button data-pass="source">都撤下</button>
+            </div>
+            <p id="variantNote" class="note"></p>
+            <p class="note">眼睛下方的数字始终对应成画。角度相同的 A、B 共用眼神光的四个笔画 ID。</p>
+          </div>
+          <div class="panel" id="shadowPanel" hidden>
+            <h3>单独检查脸颊投影</h3>
+            <div class="group wide" id="shadowPass">
+              <button data-pass="unlit">只撤投影</button>
+              <button data-pass="fixed">固定影距</button>
+              <button data-pass="pigment">还原影色</button>
+            </div>
+            <div class="readout" id="shadowStats"></div>
+            <p class="note">
+              数值取下眼睑以下的 276 × 81 区域。逐像素与成画比较，列出 RGB 通道中的最大差值，满刻度为 255。
+            </p>
+          </div>
+          <div class="panel">
+            <h3>如何读数</h3>
+            <p class="note">
+              撤掉四笔主反光，按像素取 RGBA
+              通道差的最大值。把这些差值加起来，再除以相同角度下撤掉发束与投影后的差值总和。
+            </p>
+            <p class="note">
+              像素数只统计通道差大于 8 的位置。百分比衡量四笔反光对成画的影响，不能直接当作面积或质量评分。
+            </p>
+            <a href="glints.png">打开四个姿态的对照图</a>
+          </div>
+        </aside>
+      </section>
+      <section id="model" hidden class="cols">
+        <div class="deck">
+          <div class="tags">
+            <span class="b">
+              <i class="key"></i>
+              发束控制点
+            </span>
+            <small>拖动白模侧看间距</small>
+            <span class="a">
+              <i class="key"></i>
+              光线与落点
+            </span>
+          </div>
+          <div id="scene">
+            <canvas
+              id="surface"
+              width="1180"
+              height="1180"
+              aria-label="可拖动的脸部局部白模和七条投影线"
+            ></canvas>
+          </div>
+          <div class="bar">
+            <button id="front">正看</button>
+            <input type="range" id="camera" min="-65" max="70" value="55" aria-label="检查相机角度" />
+            <button id="side">侧看</button>
+            <output id="camValue">55°</output>
+          </div>
+        </div>
+        <aside class="rail">
+          <div class="panel">
+            <h3>一束头发，七个落点</h3>
+            <p class="note">
+              上方改变头的转角。下方只移动检查相机，方便看清发束与脸颊的间隔。白模用原画的正交尺度，青色带宽和网格用于辨认位置。
+            </p>
+            <div class="group wide">
+              <button id="wire" aria-pressed="true">网格</button>
+              <button id="rays" aria-pressed="true">光线</button>
+              <button id="zoom">看全脸</button>
+            </div>
+            <div id="castStats" class="readout"></div>
+          </div>
+          <div class="panel" id="assumptions" hidden>
+            <h3>同一张起始稿还能怎么解释？</h3>
+            <select id="assumption" aria-label="检查时假设的面部起伏和投影深度差">
+              <option value="">成画设定　起伏 100% · 深度差 60</option>
+            </select>
+            <p class="note">
+              深度差指发束到影子沿观察方向相隔多少画布单位。换一组起伏、深度差和光向，起始稿的七个落点保持一致。两份成画始终不变。
+            </p>
+            <p id="assumptionResult" class="note"></p>
+          </div>
+          <div class="panel">
+            <h3>这套白模的边界</h3>
+            <p class="note">
+              脸颊、眼窝和鼻梁来自为这幅画设定的曲面。画笔用连续曲面求交，检查页用 7,344
+              个三角形复核。两者共用形体假设。
+            </p>
+            <p class="note">
+              白模没有头部背面，无法据此推出更大的转角。成画只重放压感笔，检查用的网格、灯光和阴影都不会进入画布。
+            </p>
+            <a href="cheek.obj" download>下载起始白模和七条光线 · OBJ</a>
+          </div>
+        </aside>
+      </section>
+      <section id="findings" hidden></section>
+    </main>
+    <script id="data" type="application/json">
+      __STUDY_DATA__
+    </script>
+    <script>
+      __MESH_JS__;
+    </script>
+    <script>
+      __CONTROLS_JS__;
+    </script>
+  </body>
+</html>

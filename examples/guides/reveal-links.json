@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "bindings": [
+    {"guide":"left","strokes":["eye_Lbody","eye_Lblue","eye_Lblue2","eye_Lcrest","eye_Lroot","eye_Lwing","eye_Lfold","iris_band","lid_leftBlue","R48_0021","R49_0057","R49_0058","joint_eyel_02","relit_leftiris_10","relit_leftcorner_01","relit_edgeL_05","moth_wet_lash_l","relit_leftiris_06"]},
+    {"guide":"left","strokes":["eye_Lash1","eye_Lash3"],"anchor":0},
+    {"guide":"left","strokes":["eye_Lash2"],"anchor":-1},
+    {"guide":"opening","strokes":["lid_sweep"]},
+    {"guide":"lock","strokes":["s0194","lock_under","relit_edgeL_11","relit_leftcorner_00","bang_edge_a","bang_edge_b","relit_leftcorner_05"]},
+    {"guide":"cast","strokes":["lock_cast"]},
+    {"guide":"rim","strokes":["lock_lustre"]},
+    {"guide":"catch","strokes":["eye_Lshine","relit_edgeL_09","R49_0060","lustre_arcL_06"]},
+    {"guide":"catch","strokes":["moth_spark_l"],"weight":0.05}
+  ]
+}

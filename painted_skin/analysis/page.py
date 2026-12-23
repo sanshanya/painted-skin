@@ -62,12 +62,12 @@ def sheet(doc, images, file, skip=0):
     for i, q in enumerate(batch):
         x, y = q["point"]
         col = "#ffcf7a" if q["polarity"] == "light" else "#8fd6ff"
-        l, t = 30 + (i % 3) * stride, 102 + (i // 3) * step
+        left, top = 30 + (i % 3) * stride, 102 + (i // 3) * step
         title = f"{q['batch']:02d}   {POLARITY[q['polarity']]}  ·  {TYPES[q['kind']]}"
-        d.text((l, t), title, font=font(17), fill=col)
-        d.text((l + 404, t + 1), f"({x}, {y})", anchor="ra", font=font(15), fill="#afbfcb")
+        d.text((left, top), title, font=font(17), fill=col)
+        d.text((left + 404, top + 1), f"({x}, {y})", anchor="ra", font=font(15), fill="#afbfcb")
         for j, frame in enumerate(images):
-            X, Y = l + 204 * j, t + 33
+            X, Y = left + 204 * j, top + 33
             crop = frame.crop((x - 37, y - 28, x + 38, y + 29))
             patch = crop.resize((200, 152), Image.Resampling.BICUBIC)
             canvas.paste(patch, (X, Y))
@@ -84,13 +84,13 @@ def sheet(doc, images, file, skip=0):
                         width=width,
                     )
         d.text(
-            (l, t + 193),
+            (left, top + 193),
             f"{FAMILIES[q['family']]}    {BANDS[q['band']]}反差",
             font=font(14),
             fill="#9eb0c5",
         )
         d.text(
-            (l + 403, t + 193),
+            (left + 403, top + 193),
             f"{q['source']:.1f}  →  {q['observed']:.1f}",
             font=font(15),
             fill="#edf3f6",
@@ -274,6 +274,14 @@ def compact(doc):
     return result
 
 
+def write_slider(path, *, size, pairs, regions, assets, start=None, title=None):
+    """Use the same portable viewer for a reference or two native replays."""
+    slider = Path(__file__).with_name("slider.html").read_text(encoding="utf8")
+    payload = dict(pairs=pairs, regions=regions, size=size, assets=assets, start=start, title=title)
+    js = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    path.write_text(slider.replace("@DATA@", js.replace("<", r"\u003c")), encoding="utf8")
+
+
 def package(folder, reference, painting, previous=None, stages=None):
     folder = Path(folder)
     doc = json.loads((folder / "analysis.json").read_text())
@@ -311,12 +319,12 @@ def package(folder, reference, painting, previous=None, stages=None):
                     box=[x - 90, y - 80, x + 90, y + 80],
                 )
             )
-    slider = Path(__file__).with_name("slider.html").read_text()
-    payload = dict(
-        pairs=pairs, regions=regions, size=doc["size"], assets=data["images"][: 2 + bool(previous)]
-    )
-    (folder / "full.html").write_text(
-        slider.replace("@DATA@", json.dumps(payload).replace("</", "<\\/"))
+    write_slider(
+        folder / "full.html",
+        pairs=pairs,
+        regions=regions,
+        size=doc["size"],
+        assets=data["images"][: 2 + bool(previous)],
     )
     template = Path(__file__).with_name("viewer.html").read_text()
     assert template.count("@DATA@") == 1

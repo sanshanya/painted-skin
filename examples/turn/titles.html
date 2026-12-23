@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #0e1420;
+        color: #f4f5fc;
+        font:
+          600 28px/1 'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      header {
+        display: flex;
+        width: 1920px;
+        height: 72px;
+      }
+      section,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      section {
+        width: 960px;
+        background: #161f2f;
+        box-shadow: inset 0 -2px #344257;
+        padding: 0 30px;
+        gap: 20px;
+      }
+      section + section {
+        border-left: 3px solid #0e1420;
+      }
+      strong {
+        font:
+          800 23px/1 Menlo,
+          monospace;
+        background: #ffdf63;
+        color: #0e1420;
+        padding: 6px 13px;
+        border-radius: 3px;
+      }
+      section + section strong {
+        background: #81e2d6;
+      }
+      small {
+        font-size: 20px;
+        color: #b6c5d9;
+        margin-left: auto;
+        letter-spacing: 1px;
+        font-weight: 500;
+      }
+      footer {
+        position: relative;
+        height: 48px;
+        padding: 0 26px;
+        gap: 14px;
+        color: #aab8cf;
+        font-size: 18px;
+      }
+      b {
+        color: #ffdf63;
+        font-size: 20px;
+        letter-spacing: 4px;
+      }
+      i {
+        width: 1280px;
+        height: 3px;
+        background: #3a4659;
+        position: absolute;
+        left: 320px;
+        top: 23px;
+      }
+      i:before,
+      i:after {
+        position: absolute;
+        top: -6px;
+        height: 15px;
+        border-left: 3px solid #aab8cf;
+        content: '';
+      }
+      i:after {
+        right: 0;
+      }
+      span {
+        position: absolute;
+        font:
+          600 17px/1 Menlo,
+          monospace;
+        color: #dee5f0;
+        right: 1623px;
+      }
+      span + span {
+        left: 1623px;
+        right: auto;
+      }
+      em {
+        position: absolute;
+        width: 2px;
+        height: 14px;
+        background: #aab8cf;
+        top: 17px;
+        left: 959px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <section>
+        <strong>A</strong>
+        纯二维
+        <small>分区控制点 · 分侧调色</small>
+      </section>
+      <section>
+        <strong>B</strong>
+        局部白模
+        <small>曲面投影 · 固定主光</small>
+      </section>
+    </header>
+    <footer>
+      <b>画皮</b>
+      守岸人
+      <span>−12°</span>
+      <span>+12°</span>
+      <i></i>
+      <em></em>
+      <small>3,696 笔</small>
+    </footer>
+  </body>
+</html>
