@@ -358,7 +358,7 @@ function records() {
     if (!isPen(e)) return;
     n++;
     const title = names[e.preset] + " · " + layerName(e.layer);
-    if (!(pad(n) + " " + title + " " + e.id + " " + stage(e)).toLowerCase().includes(query)) return;
+    if (![pad(n), title, e.id, stage(e), e.owner].join(" ").toLowerCase().includes(query)) return;
     const b = button(box, "record", e.id, () => seek(i + 1));
     node("b", b, pad(n));
     node("i", b).style.background = e.color || "var(--chip)";
@@ -371,7 +371,7 @@ function records() {
   const e = current();
   $("edit").hidden = !isPen(e);
   $("details").textContent = isPen(e)
-    ? [stage(e), e.id, e.diameter_px + " px", e.color, e.intent].filter(Boolean).join("  /  ")
+    ? [stage(e), e.owner, e.id, e.diameter_px + " px", e.color, e.intent].filter(Boolean).join("  /  ")
     : "";
   selected?.scrollIntoView({ block: "nearest" });
 }
@@ -399,6 +399,7 @@ async function render(data, position = data.events.length, reset = false) {
     $("analysis").hidden = true;
     $("refname").textContent = "选择和画稿尺寸一致的参考图，拖动分界线查看差异。";
     $("search").value = "";
+    $("owner").value = "";
     setMode("draw");
     fit();
   }
@@ -489,7 +490,7 @@ function dialog(tag, title, fields, ok, fn) {
   for (const [key, label, value, min, max] of fields) {
     const input = node("input", node("label", form, label));
     input.name = key;
-    input.required = true;
+    input.required = key !== "owner";
     input.value = value;
     if (min != null) {
       input.type = "number";
@@ -551,9 +552,12 @@ $("editPen").onclick = () => {
     0,
     100,
   ]);
+  fields.push(["owner", "物件归属（留空取消）", e.owner || ""]);
   dialog("STROKES", "修改这笔", fields, "应用并重放", (d) => {
     const revised = { ...e, diameter_px: +d.width, [m ? "strength" : "opacity"]: d.amount / 100 };
     if (d.color) revised.color = d.color;
+    if (d.owner) revised.owner = d.owner;
+    else delete revised.owner;
     if (m) {
       const key = e.preset === "blur" ? "blur_radius_px" : "drag_px";
       revised[key] = Math.min(e[key], d.width / 2);
@@ -852,6 +856,8 @@ view.onpointerup = async (e) => {
   }
   const [diameter_px, amount, edge] = params[brush];
   const stroke = { op: "stroke", layer, preset: brush, diameter_px, control_points: controls(g.pts) };
+  const owner = $("owner").value.trim();
+  if (owner) stroke.owner = owner;
   if (mix(brush)) {
     stroke.strength = amount / 100;
     stroke[brush === "blur" ? "blur_radius_px" : "drag_px"] = edge;

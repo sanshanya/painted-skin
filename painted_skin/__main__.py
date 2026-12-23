@@ -69,8 +69,17 @@ def parser():
     draw.add_argument("out", type=Path)
     draw.add_argument("--until", metavar="EVENT_ID")
     draw.add_argument("--omit", action="append", default=[], metavar="STROKE_ID")
+    obj = draw.add_mutually_exclusive_group()
+    obj.add_argument("--only-object", metavar="PATH", help="replay only this owner and its parts")
+    obj.add_argument("--omit-object", metavar="PATH", help="skip this owner and its parts")
     draw.add_argument("--stages", action="store_true", help="export at each stage transition")
     draw.add_argument("--expect", metavar="SHA256", help="verify the final PNG bytes")
+
+    check = commands.add_parser("check-object", help="inspect an object and its occlusions")
+    check.add_argument("project", type=Path)
+    check.add_argument("spec", type=Path)
+    check.add_argument("out", type=Path)
+    check.add_argument("--strict", action="store_true", help="fail after writing evidence on mismatch")
     scan = commands.add_parser("analyze", help="find local light/shadow errors in aligned images")
     scan.add_argument("reference", type=Path)
     scan.add_argument("candidate", type=Path)
@@ -198,8 +207,18 @@ def run(a):
     elif a.command == "revise":
         project.revise(a.project, a.plan, a.destination)
         print(a.destination / "events.jsonl")
+    elif a.command == "check-object":
+        from .analysis.objects import inspect_object
+
+        report = inspect_object(a.project, json.loads(a.spec.read_text(encoding="utf8")), a.out)
+        print("PASS" if report["passed"] else "FAIL", a.out / "index.html", flush=True)
+        if a.strict and not report["passed"]:
+            raise ValueError("object checks failed")
     elif a.command == "render":
-        info = project.render(a.project, a.out, a.until, a.omit, a.stages)
+        info = project.render(
+            a.project, a.out, a.until, a.omit, a.stages,
+            only_object=a.only_object, omit_object=a.omit_object,
+        )
         print(info["rendered"], "strokes", info["final_sha256"], a.out / "final.png")
         if a.expect and info["final_sha256"] != a.expect.lower():
             raise ValueError("PNG digest mismatch")

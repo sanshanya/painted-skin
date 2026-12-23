@@ -70,6 +70,24 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             project.render(base, self.tmp / "image")
 
+    def test_in_memory_edits_isolate_parent_and_plan_even_on_failure(self):
+        original = [dict(id="a", op="stroke", control_points=[[1, 2, 1]])]
+        plan = [
+            dict(op="insert", after="a", event=dict(id="b", op="stroke")),
+            dict(op="patch", id="b", values=dict(control_points=[[4, 5, 1]])),
+            dict(op="move", id="b", after=None),
+        ]
+        result = project.apply_plan(original, plan)
+        self.assertEqual([e["id"] for e in result], ["b", "a"])
+        for e in result:
+            e["control_points"][0][0] = 15
+        self.assertEqual(original[0]["control_points"][0][0], 1)
+        self.assertEqual(plan[1]["values"]["control_points"][0][0], 4)
+        self.assertNotIn("control_points", plan[0]["event"])
+        with self.assertRaisesRegex(ValueError, "unknown"):
+            project.apply_plan(original, [dict(op="delete", id="a"), dict(op="delete", id="a")])
+        self.assertEqual(len(original), 1)
+
     def test_revise_omit_and_fixed_positions(self):
         draft, done, variant, scan = [self.tmp / k for k in ("draft", "done", "v2", "scan")]
         base = project.digest(HARBOR / "events.jsonl")

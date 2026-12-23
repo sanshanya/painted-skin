@@ -729,6 +729,13 @@ footer .spacer {
   display: flex;
   flex-direction: column;
 }
+.owner {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+#owner,
 #search,
 #form input,
 select {

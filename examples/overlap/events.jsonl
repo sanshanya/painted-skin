@@ -1,0 +1,6 @@
+{"op":"layer.create","id":"a","layer":"底色"}
+{"op":"layer.create","id":"b","layer":"前景"}
+{"op":"stroke","id":"handle","owner":"团扇/柄","layer":"底色","stage":"结构","preset":"flat","diameter_px":9,"hardness":1,"color":"#875739","control_points":[[80,40,1],[80,122,1]]}
+{"op":"stroke","id":"face","owner":"团扇/扇面","layer":"底色","stage":"结构","preset":"flat","diameter_px":64,"hardness":1,"color":"#F9E9DA","control_points":[[70,40,1],[90,40,1]]}
+{"op":"stroke","id":"grip","owner":"手/前指","layer":"前景","stage":"遮挡","preset":"flat","diameter_px":22,"hardness":1,"color":"#DB9984","control_points":[[59,92,1],[99,92,1]]}
+{"op":"stroke","id":"tip","owner":"团扇/红穗","layer":"前景","stage":"细化","preset":"taper","diameter_px":12,"hardness":0.95,"color":"#BA5351","control_points":[[80,121,0.35],[80,134,0.97],[82,146,0.65]]}

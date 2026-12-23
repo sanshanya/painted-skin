@@ -1,0 +1,9 @@
+{
+  "target": "团扇",
+  "required": ["团扇/扇面", "团扇/柄", "团扇/红穗"],
+  "regions": {
+    "扇面中心": {"box": [68,28,92,52], "min_changed": 400},
+    "手指压住扇柄": {"box": [78,88,82,96], "min_solo": 30, "max_changed": 0, "cover": "手/前指", "min_revealed": 30},
+    "穗子": {"box": [71,125,90,151], "min_changed": 40}
+  }
+}

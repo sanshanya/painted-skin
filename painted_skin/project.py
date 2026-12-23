@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import math
+from copy import deepcopy
 
 from PIL import Image
 
@@ -55,6 +56,28 @@ def load(folder):
     return size, events
 
 
+def owner_path(value):
+    """Object paths are labels, never filesystem paths or rendering commands."""
+    if (
+        not isinstance(value, str)
+        or not value.isprintable()
+        or any(p.strip() != p or p in ("", ".", "..") for p in value.split("/"))
+    ):
+        raise ValueError("expected owner path like fan/handle")
+    return value
+
+
+def object_ids(events, path):
+    owner_path(path)
+    return {
+        e["id"]
+        for e in events
+        if e["op"] == "stroke"
+        and "owner" in e
+        and (e["owner"] == path or e["owner"].startswith(path + "/"))
+    }
+
+
 def compile_score(events, size):
     """Only compact, whitelisted controls reach the player. Recompute all lifts."""
     controls, notes = [], {}
@@ -62,6 +85,10 @@ def compile_score(events, size):
         e = dict(raw)
         uid = e["id"]
         stage, intent = e.pop("stage", "paint"), e.pop("intent", "")
+        if "owner" in e:
+            if e["op"] != "stroke":
+                raise ValueError(f"{uid}: only strokes have an owner")
+            owner_path(e.pop("owner"))
         if not isinstance(stage, str) or not stage or not isinstance(intent, str):
             raise ValueError(f"{uid}: invalid stage or intent")
         notes[uid] = (stage, intent)
@@ -93,12 +120,11 @@ def compile_score(events, size):
     return score, notes, stats
 
 
-def revise(source, plan, destination):
-    """Apply ordered edits to stable IDs without changing the parent project."""
-    size, events = load(source)
-    edits = json.loads(plan.read_text(encoding="utf8"))
+def apply_plan(events, edits):
+    """Edit compact events in memory. As with load(), compile before replay."""
     if not isinstance(edits, list) or not edits:
         raise ValueError("a plan is a non-empty JSON array")
+    events = deepcopy(events)
     ids = {e["id"] for e in events}
     if len(ids) != len(events):
         raise ValueError("duplicate event id")
@@ -120,7 +146,7 @@ def revise(source, plan, destination):
         if fields.get(kind) != set(op):
             raise ValueError(f"invalid edit {kind}")
         if kind == "insert":
-            event = op["event"]
+            event = deepcopy(op["event"])
             if event["id"] in ids:
                 raise ValueError("use a new ID for insert")
             ids.add(event["id"])
@@ -129,13 +155,21 @@ def revise(source, plan, destination):
             if kind == "patch":
                 if not isinstance(op["values"], dict) or {"id", "op"} & op["values"].keys():
                     raise ValueError("patch preserves id and op")
-                events[i].update(op["values"])
+                events[i].update(deepcopy(op["values"]))
                 continue
             event = events.pop(i)
             if kind == "delete":
                 continue
         at = 0 if op["after"] is None else index(op["after"]) + 1
         events.insert(at, event)
+    return events
+
+
+def revise(source, plan, destination):
+    """Apply ordered edits to stable IDs without changing the parent project."""
+    size, parent = load(source)
+    edits = json.loads(plan.read_text(encoding="utf8"))
+    events = apply_plan(parent, edits)
     compile_score(events, size)
     save(destination, size, events)
     write_json(destination / "plan.json", edits)
@@ -149,7 +183,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def render(source, destination, until=None, omit=(), snapshots=False):
+def render(
+    source, destination, until=None, omit=(), snapshots=False, *, only_object=None, omit_object=None
+):
     size, events = load(source)
     score, notes, stats = compile_score(events, size)
     strokes = {e["id"] for e in score if e["op"] == "stroke"}
@@ -159,13 +195,24 @@ def render(source, destination, until=None, omit=(), snapshots=False):
         if until not in notes:
             raise ValueError(f"unknown checkpoint {until}")
         score = score[: next(i for i, e in enumerate(score) if e["id"] == until) + 1]
+    if only_object is not None and omit_object is not None:
+        raise ValueError("choose only one object filter")
+    target = only_object if only_object is not None else omit_object
+    owners = {e["id"]: e["owner"] for e in events if "owner" in e}
+    if target is not None:
+        active = {e["id"] for e in score if e["op"] == "stroke"}
+        selected = object_ids(events, target) & active
+        if not selected:
+            raise ValueError(f"no strokes for object {target} at this checkpoint")
+        omit = sorted(set(omit) | (active - selected if only_object is not None else selected))
+    skipped = set(omit)
     destination.mkdir(parents=True, exist_ok=False)
     rows, previous, stages = [], {}, []
     with Canvas(*size) as canvas:
         for i, e in enumerate(score):
             uid = e["id"]
             stage, intent = notes[uid]
-            if uid not in omit:
+            if uid not in skipped:
                 canvas.apply_event(e)
                 if e["op"] == "stroke":
                     points = e["samples"]
@@ -185,6 +232,7 @@ def render(source, destination, until=None, omit=(), snapshots=False):
                             points[-1][3],
                             "" if gap is None else round(gap, 3),
                             intent,
+                            owners.get(uid, ""),
                         ]
                     )
             if i + 1 == len(score) or notes[score[i + 1]["id"]][0] != stage:
@@ -209,6 +257,7 @@ def render(source, destination, until=None, omit=(), snapshots=False):
                 "duration_ms",
                 "lift_in_stage_layer_px",
                 "intent",
+                "owner",
             ]
         )
         for row in rows:
