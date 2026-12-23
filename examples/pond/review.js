@@ -107,7 +107,7 @@ function drawRig(r) {
   const { points, ink } = r[fish].selected
   line(points, "#ffe441", 2.8)
   points.forEach(([x, y, p]) => dot([x, y], 2 + p * 6, "#ffe441"))
-  $("brush").textContent = fish + "_veil_014"
+  $("brush").textContent = r[fish].selected.id
   const polygon = points
     .map((p, i) => [(i * 84) / (points.length - 1) + 1, 23 - 22 * p[2]].join(","))
     .join(" ")
@@ -152,7 +152,7 @@ function detail() {
       ? [640, 360, 1]
       : trials[test][3]
     : mode === "rig"
-      ? [...r.selected.points[3].slice(0, 2), 2.45]
+      ? [...r.selected.points[Math.floor(r.selected.points.length / 2)].slice(0, 2), 2.45]
       : mode === "water"
         ? [...r.fronts[3].slice(0, 2), 2.45]
         : [...r.pin, 2.3]

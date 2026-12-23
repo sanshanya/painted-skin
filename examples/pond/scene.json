@@ -6,6 +6,24 @@
   "fps": 60,
   "track": {"rx": 384, "ry": 172, "round_x": 0.048, "round_y": 0.033, "start": 0.435},
   "cues": [],
+  "anchors": {
+    "gold": {
+      "eye_left": {"pupil": "gold_022", "glint": "gold_023"},
+      "eye_right": {"pupil": "gold_031", "glint": "gold_032"},
+      "tail_left": "gold_veil_003", "tail_right": "gold_veil_013",
+      "pectoral_left": "gold_veil_023", "pectoral_right": "gold_veil_033",
+      "pelvic_left": "gold_veil_031", "pelvic_right": "gold_veil_041",
+      "barbels": ["gold_024", "gold_033"], "dorsal": "gold_092", "probe": "gold_veil_014"
+    },
+    "pearl": {
+      "eye_left": {"pupil": "pearl_024", "glint": "pearl_025"},
+      "eye_right": {"pupil": "pearl_033", "glint": "pearl_034"},
+      "tail_left": "pearl_veil_003", "tail_right": "pearl_veil_013",
+      "pectoral_left": "pearl_veil_023", "pectoral_right": "pearl_veil_033",
+      "pelvic_left": "pearl_veil_031", "pelvic_right": "pearl_veil_041",
+      "barbels": ["pearl_026", "pearl_035"], "dorsal": "pearl_094", "probe": "pearl_veil_014"
+    }
+  },
   "fish": {
     "gold": {"length": 811, "width": 0.96, "beats": 11, "phase": 0.82, "offset": 0.0, "depth": 39, "tint": "#ffcd73"},
     "pearl": {"length": 844, "width": 0.945, "beats": 10, "phase": 3.38, "offset": 0.499, "depth": 51, "tint": "#aefffc"}

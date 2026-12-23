@@ -32,10 +32,7 @@ def sample_model(scene, step=1):
         cross.append(np.stack((width, 14 * taper), -1).round(3).tolist())
     rigs = []
     for body in scene.bodies.values():
-        fins = [f"{body.name}_veil_{n:03}" for n in (3, 13, 23, 33, 31, 41)]
-        whiskers = [uid for uid, role in zip(body.ids, body.role) if role == "barbel"]
-        dorsal = next(uid for uid, role in zip(body.ids, body.role) if role == "dorsal")
-        lines = fins + whiskers + [dorsal]
+        lines = body.outline
         sizes = [body.spans[uid].stop - body.spans[uid].start for uid in lines]
         width = []
         for uid in lines:
@@ -99,7 +96,7 @@ def sample_model(scene, step=1):
             rays = np.column_stack((xy(z[select]), center_z + relief))
             depths = body.depth + 2.8 * np.sin(sway - 2 * np.pi * body.u)
             eyes = []
-            for pupil, _ in body.sparks:
+            for pupil in body.pupils:
                 p = z[pupil].mean()
                 eyes.extend([p.real, p.imag, -depths[pupil].mean() + 1])
             model.append(

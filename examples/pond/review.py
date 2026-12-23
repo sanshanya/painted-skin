@@ -5,7 +5,7 @@ import base64
 import json
 from pathlib import Path
 
-from .swim import Pond
+from .swim import Pond, read_scene
 from .volume import sample_model
 
 WEB = Path(__file__).parent
@@ -43,8 +43,12 @@ def package(folder, out):
                 result["frames"] = len(result["frames"])
             data[tag] = result
     scene = Pond()
-    if scene.config != load("settings.json"):
+    if scene.config != read_scene(folder / "settings.json"):
         raise ValueError("review needs the same settings as the spatial preview")
+    # Older reports stored the selected geometry but omitted its label.
+    for pose in rig:
+        for name, body in scene.bodies.items():
+            pose[name]["selected"].setdefault("id", body.probe)
     template = (WEB / "review.html").read_text(encoding="utf8")
     for marker, extension in (("STYLE", "css"), ("SCRIPT", "js")):
         source = "\n".join(

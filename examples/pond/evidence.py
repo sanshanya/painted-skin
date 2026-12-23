@@ -43,12 +43,9 @@ def outline(scene, i, poses, placements, events):
     for name, b in scene.bodies.items():
         spine, sway = poses[name]
         _, z, _, _ = placements[name]
-        rays = []
-        # Draw the actual paths of load-bearing and reflected strokes.
-        for k in ("_veil_003", "_veil_013", "_veil_023", "_veil_033", "_veil_031", "_veil_041"):
-            rays.append(path(z[b.spans[name + k]]))
+        rays = [path(z[b.spans[uid]]) for uid in b.fins]
         hinges = [spine.place(u, root * b.width) for _, u, _, root, _ in b.paddles]
-        active = strokes[name + "_veil_014"]
+        active = strokes[b.probe]
         data[name] = dict(
             axis=path(spine.frame(np.linspace(0.04, 0.988, 37))[0]),
             pin=path(spine.frame(PIN)[0]),
@@ -60,7 +57,10 @@ def outline(scene, i, poses, placements, events):
                 for f in history[name]
             ],
             selected=dict(
-                ink=active["color"], opacity=active["opacity"], points=active["control_points"]
+                id=b.probe,
+                ink=active["color"],
+                opacity=active["opacity"],
+                points=active["control_points"],
             ),
         )
     return data

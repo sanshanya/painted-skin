@@ -18,13 +18,13 @@ python3 -m examples.pond.studio
 2. 点击「看原稿」对照同一帧。按左右键逐帧走，按住 Shift 每次走十帧。转向点可叠加、删除、撤销和保存。单帧由 CPU 原生笔刷重画。
 3. 点「空间预演」转动白模，检查尾鳍转折、构图和光位。点击下方的数字会跳到该处。把主光方向带回画稿可以看见鳞片、眼神光和投影重新落笔。相机仅用于检查形体，成画的构图保持俯视。
 4. 有 FFmpeg 和 ffprobe 时可点「试播 6 秒」。程序按当前改动重画前 1.5 秒到后 4.5 秒的画面。区间跨过片尾时自动绕回。可下载 MP4，也可暂停后回到对应的原画稿帧。预览为 720p，有已构建的 GPU 工具时使用 20 fps，否则使用 CPU 的 10 fps。加 `--cpu-preview` 可指定 CPU。画面上的极值只统计这次抽取的帧。
-5. 点「导出本帧」得到可以独立复查的 ZIP。根目录的 `canvas.json`、`events.jsonl` 是改后画稿，`still.png` 是重放结果。`base/` 是同一帧的原稿，`plan.json` 可以用 `revise` 重建这一帧。`changes.json` 可以交给动态画室或整段渲染器，保留时间关系。
+5. 点「导出本帧」得到可以独立复查的 ZIP。根目录的 `canvas.json`、`events.jsonl` 是改后画稿，`still.png` 是重放结果。`base/` 是同一帧的原稿。本帧有变化时，`plan.json` 可以用 `revise` 重建这一帧。如果 `pose.json` 中的 `changed` 为 0，包里会省略 `plan.json`。两种情况都保留整段指令 `changes.json`，可交给动态画室或整段渲染器。
 
 画室只监听本机回环地址。关闭网页前请保存指令，终端按 Ctrl+C 退出。已有的成片和复查网页不随编辑自动改写。
 
 ### 不用浏览器也能复查
 
-指定新的输出目录。第一条命令仅需要 CPU。最后两条假定已把画室的导出文件解压到 `work/pose-export`。
+指定新的输出目录。第一条命令仅需要 CPU。最后两条假定已把含有 `plan.json` 的画室导出包解压到 `work/pose-export`。如果本帧无变化，直接对 `work/pose-export` 运行 `render` 即可。
 
 ```sh
 python3 -m examples.pond.render work/pose-0260 --pose 260 --changes examples/pond/direction.json
@@ -35,6 +35,8 @@ python3 -m painted_skin render work/rebuilt work/rebuilt-check
 看 `work/rebuilt-check/final.png` 和导出包里的 `still.png` 是否逐像素相同。命令行也可用 `--pose 350` 或 `--pose 595` 查看后续的变化。
 
 ## 画面里有什么关系
+
+[场景配置](scene.json)的 `owners` 登记部位，`anchors` 按 ID 指定有特殊用途的笔。丹鲤左眼的 `gold_022` 定位瞳孔，`gold_023` 随光位移动。添加普通反光只需登记部位。去掉随光反光时一起移除 `glint`，可保留瞳孔。白模和预览共用六根指定鳍条，`probe` 决定放大哪一笔尾鳍。笔序仍决定颜料覆盖。旧版原片的配置缺少 `anchors` 时沿用初始绑定。
 
 - **造型**　[SVG 线稿](../guides/README.md)中的 471 笔保留稳定 ID。[场景配置](scene.json)把每层的笔画分配到体色、鳞片、眼、鳍、投影、月轮等部位。增加一层 48 笔游痕，每帧重放 8 层、519 笔、2,526 个控制点。被覆盖、极淡的笔也计入重放数。
 - **运动**　[游动程序](swim.py)用 400 段等长线段构成每条脊线。转向改变朝向并沿身体延迟传递，鳍根有自己的支点，尾鳍内侧随转弯收拢。波动向后传播、后段摆幅增大的处理参考 [Di Santo 等对多种鱼游动的研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC8670443/)。这幅画的频率、弯曲上限和延迟由作者设定，未做锦鲤实测标定。

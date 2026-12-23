@@ -16,7 +16,7 @@ from painted_skin import project
 from .evidence import bounds, digest, score_hash
 from .render import probe, profile, reference
 from .study import DRAFT, SOFT
-from .swim import PIN, Pond
+from .swim import PIN, Pond, read_scene
 
 CHANGE = Path(__file__).with_name("direction.json")
 BEGIN = 150
@@ -177,7 +177,7 @@ def stills(out):
 
 def compare(folder, workers):
     info = json.loads((folder / "render.json").read_text(encoding="utf8"))
-    config = json.loads((folder / "settings.json").read_text(encoding="utf8"))
+    config = read_scene(folder / "settings.json")
     scene = Pond()
     if (
         config != scene.config

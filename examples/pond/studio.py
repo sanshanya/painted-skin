@@ -95,7 +95,8 @@ def archive(scene, i, base, events, options, pic):
                 ),
             )
         put("changes.json", options)
-        put("plan.json", plan)
+        if plan:
+            put("plan.json", plan)
         put(
             "pose.json",
             dict(

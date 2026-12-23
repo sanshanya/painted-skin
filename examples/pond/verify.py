@@ -10,7 +10,7 @@ from painted_skin import project
 
 from .evidence import digest
 from .render import ordered_frames
-from .swim import Pond
+from .swim import Pond, read_scene
 
 
 def timing(path, n):
@@ -53,7 +53,7 @@ def verify(folder, workers=2, options=None):
     count = release["frames"]
     if (
         not release["full_loop"]
-        or scene.config != load("settings.json")
+        or scene.config != read_scene(folder / "settings.json")
         or len(events) != count
         or release["original_sha256"] != digest(scene.source.read_bytes())
     ):

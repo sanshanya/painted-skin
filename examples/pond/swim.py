@@ -25,6 +25,7 @@ from .water import group_marks, marks, sheet, wake_strokes
 SCENE = Path(__file__).with_name("scene.json")
 PIN = 0.125
 BONES = 400
+FINS = ("tail_left", "tail_right", "pectoral_left", "pectoral_right", "pelvic_left", "pelvic_right")
 ROLES = {
     "depth",
     "current",
@@ -35,12 +36,7 @@ ROLES = {
     "star",
     "surface_line",
     "shadow",
-    "tail_left",
-    "tail_right",
-    "pectoral_left",
-    "pectoral_right",
-    "pelvic_left",
-    "pelvic_right",
+    *FINS,
     "volume",
     "pigment",
     "brow",
@@ -56,6 +52,14 @@ ROLES = {
 }
 
 
+def read_scene(file):
+    """The original shot predates named attachments. Resolve it once on input."""
+    data = json.loads(Path(file).read_text(encoding="utf8"))
+    if "anchors" not in data:
+        data["anchors"] = json.loads(SCENE.read_text(encoding="utf8"))["anchors"]
+    return data
+
+
 def validate(config):
     """Keep the artist's knobs separate from the files that may be read."""
 
@@ -66,6 +70,8 @@ def validate(config):
 
     if set(config["fish"]) != {"gold", "pearl"}:
         raise ValueError("this drawing uses gold and pearl")
+    if not isinstance(config["anchors"], dict) or config["anchors"].keys() != config["fish"].keys():
+        raise ValueError("each fish needs its own anchors")
     for key, maximum in [("seconds", 300), ("fps", 240)]:
         bounded(config, key, 1, maximum)
         if type(config[key]) is not int:
@@ -236,14 +242,7 @@ class Body:
             | np.char.startswith(self.role, "pelvic")
         )
         self.eyes = np.char.startswith(self.role, "eye_")
-        self.sparks = []
-        for role in ("eye_left", "eye_right"):
-            indices = np.flatnonzero(self.role == role)
-            if len(indices) != 5:
-                raise ValueError("expected five brushes per eye")
-            self.sparks.append(
-                (self.spans[self.ids[indices[-2]]], self.spans[self.ids[indices[-1]]])
-            )
+        self.bind(scene.config["anchors"][name], scene.roles)
         half = self.half_width(self.u)
         self.cross = np.clip(self.dy / half, -1, 1)
         self.depth = (
@@ -254,6 +253,46 @@ class Body:
         self.spring = spring(
             self.beats / self.seconds, self.settings["fin_rate"], self.settings["damping"]
         )
+
+    def bind(self, anchors, roles):
+        """Pick the authored strokes by identity. Paint order only controls stacking."""
+        eye_roles = ("eye_left", "eye_right")
+        if not isinstance(anchors, dict) or set(anchors) != {
+            *FINS,
+            *eye_roles,
+            "barbels",
+            "dorsal",
+            "probe",
+        }:
+            raise ValueError(f"{self.name}: check the named anchors")
+
+        def check(uid, *allowed):
+            if not isinstance(uid, str) or uid not in self.spans or roles[uid] not in allowed:
+                raise ValueError(f"{self.name}: expected {' or '.join(allowed)}, got {uid}")
+            return uid
+
+        self.pupils, self.sparks = [], []
+        for role in eye_roles:
+            eye = anchors[role]
+            if not isinstance(eye, dict) or set(eye) not in ({"pupil"}, {"pupil", "glint"}):
+                raise ValueError(f"{self.name}: {role} needs a pupil and optional glint")
+            pupil = self.spans[check(eye["pupil"], role)]
+            self.pupils.append(pupil)
+            if "glint" in eye:
+                spark = self.spans[check(eye["glint"], role)]
+                if spark == pupil:
+                    raise ValueError(f"{self.name}: a pupil cannot be its own glint")
+                self.sparks.append((pupil, spark))
+        whiskers = anchors["barbels"]
+        if not isinstance(whiskers, list) or len(whiskers) != 2 or whiskers[0] == whiskers[1]:
+            raise ValueError(f"{self.name}: expected a pair of distinct barbels")
+        self.fins = [check(anchors[k], k) for k in FINS]
+        self.outline = (
+            self.fins
+            + [check(uid, "barbel") for uid in whiskers]
+            + [check(anchors["dorsal"], "dorsal")]
+        )
+        self.probe = check(anchors["probe"], "tail_left", "tail_right")
 
     @staticmethod
     def half_width(s):
@@ -401,7 +440,7 @@ class Body:
 class Pond:
     def __init__(self, file=SCENE, options=None):
         self.file = Path(file)
-        self.config = json.loads(self.file.read_text(encoding="utf8"))
+        self.config = read_scene(self.file)
         for family, values in (options or {}).items():
             if family == "cues":
                 self.config[family] = values
@@ -432,7 +471,7 @@ class Pond:
         for e in self.events:
             if e["op"] == "stroke" and self.origins[e["id"]] not in self.bodies:
                 self.background[e["id"]] = (
-                    np.array([complex(x, y) for x, y, p in e["control_points"]])
+                    np.array([complex(x, y) for x, y, *_ in e["control_points"]])
                     + self.center
                     - complex(*self.rest_size) / 2
                 )
